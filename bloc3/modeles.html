@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modèles de livrables | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Des modèles en Markdown à copier dans le dossier docs/ de votre dépôt : journal de bord, demande de changement, plan de bascule, procès-verbal de recette, fiche d&#x27;exploitation, journal des modificatio">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/style.css">
+<script src="../acces.js"></script>
+</head>
+<body class="kind-page">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="lab.html">Le lab</a>
+    <a href="memo.html">Aide-mémoire</a>
+    <a href="glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="cours/s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d&#x27;une infrastructure virtualisée</span></a><a class="nav-tp" href="tp/tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="cours/s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="tp/tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="cours/s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="tp/tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="cours/s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="tp/tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="cours/s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L&#x27;infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="tp/tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="cours/s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="tp/tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="cours/s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="tp/tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="cours/s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="tp/tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="cours/s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="tp/tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="cours/s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="tp/tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="cours/s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="tp/tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="cours/s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="tp/tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="cours/s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="tp/tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="cours/s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="tp/tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="cours/s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="glossaire.html"><span>Glossaire</span></a></div><div class="nav-item active"><a class="nav-link" href="modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="index.html">Accueil</a><span class="sep">›</span><span>Modèles de livrables</span></div>
+<header class="hero">
+  <span class="surtitre">Ressources</span>
+  <h1>Modèles de livrables</h1>
+  <p class="lead">Des modèles en Markdown à copier dans le dossier docs/ de votre dépôt : journal de bord, demande de changement, plan de bascule, procès-verbal de recette, fiche d'exploitation, journal des modifications et plan du dossier technique. Le squelette du dossier de conception est dans le TP 9.</p>
+  
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#journal-de-bord">Journal de bord</a></li><li><a href="#demande-de-changement-rfc">Demande de changement (RFC)</a></li><li><a href="#plan-de-bascule-minuté">Plan de bascule minuté</a></li><li><a href="#procès-verbal-de-recette">Procès-verbal de recette</a></li><li><a href="#fiche-dexploitation">Fiche d’exploitation</a></li><li><a href="#journal-des-modifications">Journal des modifications</a></li><li><a href="#dossier-technique">Dossier technique</a></li></ul></nav>
+<article class="content">
+<h2 id="journal-de-bord">Journal de bord</h2>
+<p>À tenir à <strong>chaque séance</strong>, dans <code>docs/journal.md</code>. Il vous sert de mémoire et il est évalué.</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : docs/journal.md</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="fu"># Journal de bord, BLOC 3</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">## Séance N : titre (date)</span></span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">### Fait</span></span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="ss">- </span>…</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="fu">### Mesures et résultats</span></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a>| Mesure | Valeur |</span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a>|---|---|</span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a><span class="fu">### Problèmes rencontrés et solutions</span></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a>| Symptôme | Cause | Solution |</span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a>|---|---|---|</span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a><span class="fu">### Réponses aux questions du TP</span></span>
+<span id="cb1-13"><a aria-hidden="true" href="#cb1-13" tabindex="-1"></a><span class="ss">1. </span>…</span></code></pre></div></div>
+<h2 id="demande-de-changement-rfc">Demande de changement (RFC)</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : docs/rfc-AAAA-NNN.md</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu"># RFC-AAAA-NNN : titre</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a></span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>| Rubrique | Contenu |</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a>|---|---|</span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a>| Demandeur, date | |</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a>| Type | standard / normal / urgent |</span>
+<span id="cb2-7"><a aria-hidden="true" href="#cb2-7" tabindex="-1"></a>| Description | |</span>
+<span id="cb2-8"><a aria-hidden="true" href="#cb2-8" tabindex="-1"></a>| Justification | |</span>
+<span id="cb2-9"><a aria-hidden="true" href="#cb2-9" tabindex="-1"></a>| Périmètre et impact | services, utilisateurs, durée d'indisponibilité |</span>
+<span id="cb2-10"><a aria-hidden="true" href="#cb2-10" tabindex="-1"></a>| Risques et parades | |</span>
+<span id="cb2-11"><a aria-hidden="true" href="#cb2-11" tabindex="-1"></a>| Fenêtre | date, heure de début, durée maximale |</span>
+<span id="cb2-12"><a aria-hidden="true" href="#cb2-12" tabindex="-1"></a>| Plan de mise en œuvre | renvoi au plan minuté |</span>
+<span id="cb2-13"><a aria-hidden="true" href="#cb2-13" tabindex="-1"></a>| Plan de tests | |</span>
+<span id="cb2-14"><a aria-hidden="true" href="#cb2-14" tabindex="-1"></a>| Plan de retour arrière | déclencheur, étapes, durée, conséquences |</span>
+<span id="cb2-15"><a aria-hidden="true" href="#cb2-15" tabindex="-1"></a>| Approbations | demandeur, responsable technique, métier |</span>
+<span id="cb2-16"><a aria-hidden="true" href="#cb2-16" tabindex="-1"></a>| Résultat | réussi / échoué / retour arrière ; date de clôture |</span></code></pre></div></div>
+<h2 id="plan-de-bascule-minuté">Plan de bascule minuté</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : docs/plan-bascule.md</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb3"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="fu"># Plan de bascule (RFC-AAAA-NNN)</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a></span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a>| N° | Heure prévue | Étape | Machine | Commande ou action | Critère de réussite | Heure réelle |</span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a>|---|---|---|---|---|---|---|</span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a>| 1 | H+0 | | | | | |</span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a></span>
+<span id="cb3-7"><a aria-hidden="true" href="#cb3-7" tabindex="-1"></a><span class="fu">## Critères de go / no go</span></span>
+<span id="cb3-8"><a aria-hidden="true" href="#cb3-8" tabindex="-1"></a><span class="ss">- </span>No go si …</span>
+<span id="cb3-9"><a aria-hidden="true" href="#cb3-9" tabindex="-1"></a></span>
+<span id="cb3-10"><a aria-hidden="true" href="#cb3-10" tabindex="-1"></a><span class="fu">## Point de non-retour</span></span>
+<span id="cb3-11"><a aria-hidden="true" href="#cb3-11" tabindex="-1"></a>…</span>
+<span id="cb3-12"><a aria-hidden="true" href="#cb3-12" tabindex="-1"></a></span>
+<span id="cb3-13"><a aria-hidden="true" href="#cb3-13" tabindex="-1"></a><span class="fu">## Retour arrière</span></span>
+<span id="cb3-14"><a aria-hidden="true" href="#cb3-14" tabindex="-1"></a>Déclencheur : … · Étapes : … · Durée prévue : … · Durée mesurée : … · Conséquences : …</span></code></pre></div></div>
+<h2 id="procès-verbal-de-recette">Procès-verbal de recette</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : docs/pv-recette.md</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb4"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="fu"># Procès-verbal de recette : objet</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a>Date : … · Version livrée : … · Environnement : …</span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a></span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a>| N° | Niveau | Test | Résultat attendu | Résultat obtenu | Conforme |</span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a>|---|---|---|---|---|---|</span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a>| 1 | Technique | | | | oui / non |</span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a>| 2 | Données | | | | |</span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a>| 3 | Fonctionnel | | | | |</span>
+<span id="cb4-10"><a aria-hidden="true" href="#cb4-10" tabindex="-1"></a>| 4 | Exploitation | | | | |</span>
+<span id="cb4-11"><a aria-hidden="true" href="#cb4-11" tabindex="-1"></a></span>
+<span id="cb4-12"><a aria-hidden="true" href="#cb4-12" tabindex="-1"></a>Réserves : …</span>
+<span id="cb4-13"><a aria-hidden="true" href="#cb4-13" tabindex="-1"></a>Décision : go / no go · Heure : … · Décideur : …</span>
+<span id="cb4-14"><a aria-hidden="true" href="#cb4-14" tabindex="-1"></a>Signatures : responsable technique, représentant du métier.</span></code></pre></div></div>
+<h2 id="fiche-dexploitation">Fiche d’exploitation</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : docs/exploitation-SERVICE.md</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb5"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="fu"># Fiche d'exploitation : service</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="fu">## Architecture (schéma)</span></span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="fu">## Où sont les choses</span></span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a>| Élément | Emplacement | Qui y a accès |</span>
+<span id="cb5-6"><a aria-hidden="true" href="#cb5-6" tabindex="-1"></a>|---|---|---|</span>
+<span id="cb5-7"><a aria-hidden="true" href="#cb5-7" tabindex="-1"></a>| Code | | |</span>
+<span id="cb5-8"><a aria-hidden="true" href="#cb5-8" tabindex="-1"></a>| Secrets | | |</span>
+<span id="cb5-9"><a aria-hidden="true" href="#cb5-9" tabindex="-1"></a>| État d'OpenTofu | | |</span>
+<span id="cb5-10"><a aria-hidden="true" href="#cb5-10" tabindex="-1"></a><span class="fu">## Vérifier que tout va bien</span></span>
+<span id="cb5-11"><a aria-hidden="true" href="#cb5-11" tabindex="-1"></a><span class="fu">## Redémarrer</span></span>
+<span id="cb5-12"><a aria-hidden="true" href="#cb5-12" tabindex="-1"></a><span class="fu">## Déployer une nouvelle version</span></span>
+<span id="cb5-13"><a aria-hidden="true" href="#cb5-13" tabindex="-1"></a><span class="fu">## Sauvegarder, restaurer</span></span>
+<span id="cb5-14"><a aria-hidden="true" href="#cb5-14" tabindex="-1"></a><span class="fu">## Revenir sur site</span></span>
+<span id="cb5-15"><a aria-hidden="true" href="#cb5-15" tabindex="-1"></a><span class="fu">## Contacts et escalade</span></span></code></pre></div></div>
+<h2 id="journal-des-modifications">Journal des modifications</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : docs/journal-modifications.md</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb6"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="fu"># Journal des modifications</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a></span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a>| Date | Auteur | RFC | Description | Environnements | Résultat |</span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a>|---|---|---|---|---|---|</span></code></pre></div></div>
+<h2 id="dossier-technique">Dossier technique</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : docs/dossier-technique.md</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb7"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="fu"># Dossier technique : infrastructure d'Hexalog</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="fu">## 1. Vue d'ensemble (schéma : cloud privé, AWS, point d'entrée)</span></span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a><span class="fu">## 2. Inventaire (renvoi à inventaire-serveurs.md)</span></span>
+<span id="cb7-5"><a aria-hidden="true" href="#cb7-5" tabindex="-1"></a><span class="fu">## 3. Organisation du dépôt</span></span>
+<span id="cb7-6"><a aria-hidden="true" href="#cb7-6" tabindex="-1"></a><span class="fu">## 4. Secrets : où, qui, comment les renouveler</span></span>
+<span id="cb7-7"><a aria-hidden="true" href="#cb7-7" tabindex="-1"></a><span class="fu">## 5. Procédures : reconstruire, déployer, sauvegarder, restaurer, revenir sur site</span></span>
+<span id="cb7-8"><a aria-hidden="true" href="#cb7-8" tabindex="-1"></a><span class="fu">## 6. Supervision et alarmes</span></span>
+<span id="cb7-9"><a aria-hidden="true" href="#cb7-9" tabindex="-1"></a><span class="fu">## 7. Sécurité : droits, chiffrement, pare-feu</span></span>
+<span id="cb7-10"><a aria-hidden="true" href="#cb7-10" tabindex="-1"></a><span class="fu">## 8. Reprise : durées mesurées (RTO), pertes possibles (RPO)</span></span>
+<span id="cb7-11"><a aria-hidden="true" href="#cb7-11" tabindex="-1"></a><span class="fu">## 9. Limites connues et améliorations</span></span></code></pre></div></div>
+
+</article>
+<nav class="prevnext"><a class="prev" href="glossaire.html"><span class="dir">‹ Page précédente</span><span class="titre">Glossaire</span></a><span></span></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

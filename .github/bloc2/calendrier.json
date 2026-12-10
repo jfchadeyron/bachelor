@@ -1,0 +1,72 @@
+{
+  "commentaire": "Date de chaque séance (AAAA-MM-JJ). DATES PROVISOIRES (planning du 4 janvier au 12 février 2027 pas encore fixé) : les corriger dès que le planning est connu. Le cours et le TP d'une séance sont mis en ligne tôt le matin de sa date (heure de Paris), avec en plus « avance » séance(s) suivante(s) : avec 1, la séance suivante est toujours déjà en ligne.",
+  "provisoire": false,
+  "avance": 1,
+  "seances": [
+    {
+      "numero": 1,
+      "date": "2027-01-04",
+      "titre": "Superviser et maintenir : les enjeux"
+    },
+    {
+      "numero": 2,
+      "date": "2027-01-07",
+      "titre": "Collecter les mesures : ICMP, SNMP, agents"
+    },
+    {
+      "numero": 3,
+      "date": "2027-01-12",
+      "titre": "Nagios Core : hôtes, services, états"
+    },
+    {
+      "numero": 4,
+      "date": "2027-01-14",
+      "titre": "Zabbix : architecture et agents"
+    },
+    {
+      "numero": 5,
+      "date": "2027-01-19",
+      "titre": "Zabbix : déclencheurs, alertes, tableaux de bord"
+    },
+    {
+      "numero": 6,
+      "date": "2027-01-21",
+      "titre": "PRTG et le choix d'un outil"
+    },
+    {
+      "numero": 7,
+      "date": "2027-01-26",
+      "titre": "Journaux centralisés et maintenance préventive"
+    },
+    {
+      "numero": 8,
+      "date": "2027-01-28",
+      "titre": "Gestion des incidents"
+    },
+    {
+      "numero": 9,
+      "date": "2027-02-02",
+      "titre": "Exercice d'astreinte"
+    },
+    {
+      "numero": 10,
+      "date": "2027-02-04",
+      "titre": "Sauvegarder et restaurer"
+    },
+    {
+      "numero": 11,
+      "date": "2027-02-09",
+      "titre": "Plan de reprise d'activité"
+    },
+    {
+      "numero": 12,
+      "date": "2027-02-11",
+      "titre": "Documenter le MCO et réviser"
+    },
+    {
+      "numero": 13,
+      "date": "2027-02-12",
+      "titre": "Évaluation finale"
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le lab du BLOC 3 | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="La référence du lab du bloc : votre espace sur le serveur Proxmox, les machines, les adresses, l'accès depuis votre PC par SSH et par tunnels, le poste de contrôle, le cloud privé imbriqué et le cloud">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/style.css">
+<script src="../acces.js"></script>
+</head>
+<body class="kind-page">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="lab.html">Le lab</a>
+    <a href="memo.html">Aide-mémoire</a>
+    <a href="glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="index.html"><span>Accueil et progression</span></a></div><div class="nav-item active"><a class="nav-link" href="lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="cours/s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d'une infrastructure virtualisée</span></a><a class="nav-tp" href="tp/tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="cours/s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="tp/tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="cours/s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="tp/tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="cours/s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="tp/tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="cours/s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L'infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="tp/tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="cours/s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="tp/tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="cours/s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="tp/tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="cours/s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="tp/tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="cours/s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="tp/tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="cours/s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="tp/tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="cours/s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="tp/tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="cours/s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="tp/tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="cours/s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="tp/tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="cours/s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="tp/tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="cours/s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="index.html">Accueil</a><span class="sep">›</span><span>Le lab du BLOC 3</span></div>
+<header class="hero">
+  <span class="surtitre">Référence du lab</span>
+  <h1>Le lab du BLOC 3</h1>
+  <p class="lead">La référence du lab du bloc : votre espace sur le serveur Proxmox, les machines, les adresses, l'accès depuis votre PC par SSH et par tunnels, le poste de contrôle, le cloud privé imbriqué et le cloud public émulé. À garder ouvert pendant les TP.</p>
+  
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#votre-espace-sur-le-serveur-proxmox">Votre espace sur le serveur Proxmox</a></li><li><a href="#architecture-du-lab">Architecture du lab</a></li><li><a href="#les-machines">Les machines</a></li><li><a href="#accéder-à-vos-machines-depuis-votre-pc">Accéder à vos machines depuis votre PC</a></li><li><a href="#le-poste-de-contrôle">Le poste de contrôle</a></li><li><a href="#le-cloud-privé-votre-cluster-imbriqué">Le cloud privé : votre cluster imbriqué</a></li><li><a href="#le-cloud-public-émulé">Le cloud public émulé</a></li><li><a href="#conventions">Conventions</a></li><li><a href="#dépannage">Dépannage</a></li></ul></nav>
+<article class="content">
+<h2 id="votre-espace-sur-le-serveur-proxmox">Votre espace sur le serveur Proxmox</h2>
+<p>Vous retrouvez le serveur <strong>Proxmox VE</strong> du BLOC 2 et votre espace, inchangés :</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Valeur</th>
+<th>Exemple pour l’étudiant 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Votre numéro</td>
+<td><strong>N</strong>, le même qu’au BLOC 2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Interface d’administration</td>
+<td><code>https://PROXMOX:8006</code>, identifiant = votre prénom (domaine <em>Proxmox VE authentication server</em>)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Pool (dossier de vos VM)</td>
+<td>votre prénom</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Réseau virtuel (VNet)</td>
+<td><code>hexaN</code>, réseau <code>10.20.N.0/24</code>, passerelle et NAT <code>10.20.N.1</code></td>
+<td><code>hexa3</code>, <code>10.20.3.0/24</code></td>
+</tr>
+<tr class="odd">
+<td>DNS</td>
+<td><code>DNS-SECOURS</code>, le DNS de secours du BLOC 2 (rappelé en séance 1)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Stockage des disques</td>
+<td>le même qu’au BLOC 2 (<code>san-vm</code> ou <code>san-vm2</code>)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Point d’entrée SSH</td>
+<td>port <code>1N022</code> du serveur, qui mène à sup-lnx-01 (<code>10.20.N.40</code>)</td>
+<td><code>13022</code></td>
+</tr>
+<tr class="even">
+<td>Clé SSH</td>
+<td>la clé du BLOC 2, <code>id_bloc2</code>, sur votre PC</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout warn"><div class="callout-body"><p class="callout-titre"><strong>Dans tous les TP, remplacez N par votre numéro</strong></p>
+<p>Une adresse notée <code>10.20.N.50</code> s’écrit <code>10.20.3.50</code> pour l’étudiant 3 ; un port noté <code>1N022</code> s’écrit <code>13022</code> ; une VM notée <code>N50</code> porte le numéro <code>350</code>.</p>
+</div></div>
+<h2 id="architecture-du-lab">Architecture du lab</h2>
+<p>Vous allez construire, dans votre réseau <code>hexaN</code>, un <strong>cloud privé</strong> (un cluster de trois nœuds Proxmox, installés dans des VM : on parle de virtualisation <strong>imbriquée</strong>) et un <strong>poste de contrôle</strong>, d’où vous piloterez tout le reste par le code, y compris un <strong>cloud public émulé</strong>.</p>
+<div class="diagram"><div class="mermaid-svg"><svg id="mmd0-984380" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 1887.71875px;" viewBox="0 0 1887.71875 532" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd0-984380{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd0-984380 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd0-984380 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd0-984380 .error-icon{fill:#f5f6f8;}#mmd0-984380 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd0-984380 .edge-thickness-normal{stroke-width:1px;}#mmd0-984380 .edge-thickness-thick{stroke-width:3.5px;}#mmd0-984380 .edge-pattern-solid{stroke-dasharray:0;}#mmd0-984380 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd0-984380 .edge-pattern-dashed{stroke-dasharray:3;}#mmd0-984380 .edge-pattern-dotted{stroke-dasharray:2;}#mmd0-984380 .marker{fill:#4a5563;stroke:#4a5563;}#mmd0-984380 .marker.cross{stroke:#4a5563;}#mmd0-984380 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd0-984380 p{margin:0;}#mmd0-984380 .label{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2530;}#mmd0-984380 .cluster-label text{fill:#1f3a5f;}#mmd0-984380 .cluster-label span{color:#1f3a5f;}#mmd0-984380 .cluster-label span p{background-color:transparent;}#mmd0-984380 .label text,#mmd0-984380 span{fill:#1d2530;color:#1d2530;}#mmd0-984380 .node rect,#mmd0-984380 .node circle,#mmd0-984380 .node ellipse,#mmd0-984380 .node polygon,#mmd0-984380 .node path{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1px;}#mmd0-984380 .rough-node .label text,#mmd0-984380 .node .label text,#mmd0-984380 .image-shape .label,#mmd0-984380 .icon-shape .label{text-anchor:middle;}#mmd0-984380 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd0-984380 .rough-node .label,#mmd0-984380 .node .label,#mmd0-984380 .image-shape .label,#mmd0-984380 .icon-shape .label{text-align:center;}#mmd0-984380 .node.clickable{cursor:pointer;}#mmd0-984380 .root .anchor path{fill:#4a5563!important;stroke-width:0;stroke:#4a5563;}#mmd0-984380 .arrowheadPath{fill:#000000;}#mmd0-984380 .edgePath .path{stroke:#4a5563;stroke-width:1px;}#mmd0-984380 .flowchart-link{stroke:#4a5563;fill:none;}#mmd0-984380 .edgeLabel{background-color:#ffffff;text-align:center;}#mmd0-984380 .edgeLabel p{background-color:#ffffff;}#mmd0-984380 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-984380 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd0-984380 .cluster rect{fill:#f5f6f8;stroke:#9aa5b4;stroke-width:1px;}#mmd0-984380 .cluster text{fill:#1f3a5f;}#mmd0-984380 .cluster span{color:#1f3a5f;}#mmd0-984380 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:12px;background:#f5f6f8;border:1px solid #9aa5b4;border-radius:2px;pointer-events:none;z-index:100;}#mmd0-984380 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1d2530;}#mmd0-984380 rect.text{fill:none;stroke-width:0;}#mmd0-984380 .icon-shape,#mmd0-984380 .image-shape{background-color:#ffffff;text-align:center;}#mmd0-984380 .icon-shape p,#mmd0-984380 .image-shape p{background-color:#ffffff;padding:2px;}#mmd0-984380 .icon-shape .label rect,#mmd0-984380 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-984380 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd0-984380 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd0-984380 .node .neo-node{stroke:#1f3a5f;}#mmd0-984380 [data-look="neo"].node rect,#mmd0-984380 [data-look="neo"].cluster rect,#mmd0-984380 [data-look="neo"].node polygon{stroke:url(#mmd0-984380-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-984380 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd0-984380 [data-look="neo"].node path{stroke:url(#mmd0-984380-gradient);stroke-width:1px;}#mmd0-984380 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-984380 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd0-984380 [data-look="neo"].node circle{stroke:url(#mmd0-984380-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-984380 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd0-984380 [data-look="neo"].icon-shape .icon{fill:url(#mmd0-984380-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-984380 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd0-984380-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-984380 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g><marker id="mmd0-984380_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-984380_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-984380_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-984380_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd0-984380_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-984380_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-984380_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-984380_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-984380_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-984380_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-984380_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd0-984380_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster " id="mmd0-984380-PVE" data-look="classic"><rect style="" x="331.890625" y="8" width="1547.828125" height="516"></rect><g class="cluster-label " transform="translate(981.3203125, 8)"><foreignObject width="248.96875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Serveur Proxmox du lycée (PROXMOX)</p></span></div></foreignObject></g></g><g class="cluster " id="mmd0-984380-NET" data-look="classic"><rect style="" x="356.890625" y="28" width="1497.828125" height="476"></rect><g class="cluster-label " transform="translate(998.0078125, 28)"><foreignObject width="215.59375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Votre réseau hexaN : 10.20.N.0/24</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M165.172,283L248.531,283L331.891,283L356.891,283L377.891,283" id="mmd0-984380-L_PC_SUP_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_PC_SUP_0" data-points="W3sieCI6MTY1LjE3MTg3NSwieSI6MjgzfSx7IngiOjI0OC41MzEyNSwieSI6MjgzfSx7IngiOjMzMS44OTA2MjUsInkiOjI4M30seyJ4IjozNTYuODkwNjI1LCJ5IjoyODN9LHsieCI6MzgxLjg5MDYyNSwieSI6MjgzfV0=" data-look="classic" marker-end="url(#mmd0-984380_flowchart-v2-pointEnd)"></path><path d="M554.984,283L618.125,283L677.266,283" id="mmd0-984380-L_SUP_CTL_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_SUP_CTL_0" data-points="W3sieCI6NTU0Ljk4NDM3NSwieSI6MjgzfSx7IngiOjYxOC4xMjUsInkiOjI4M30seyJ4Ijo2ODEuMjY1NjI1LCJ5IjoyODN9XQ==" data-look="classic" marker-end="url(#mmd0-984380_flowchart-v2-pointEnd)"></path><path d="M853.268,339L977.43,434L1367.539,434" id="mmd0-984380-L_CTL_K8S_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CTL_K8S_0" data-points="W3sieCI6ODUzLjI2ODEwODQ0MzcwODYsInkiOjMzOX0seyJ4Ijo5NzcuNDI5Njg3NSwieSI6NDM0fSx7IngiOjEzNzEuNTM5MDYyNSwieSI6NDM0fV0=" data-look="classic" marker-end="url(#mmd0-984380_flowchart-v2-pointEnd)"></path><path d="M878.891,293.264L977.43,303.5L1365.195,303.5" id="mmd0-984380-L_CTL_L1_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CTL_L1_0" data-points="W3sieCI6ODc4Ljg5MDYyNSwieSI6MjkzLjI2NDIwMTczMzg5ODF9LHsieCI6OTc3LjQyOTY4NzUsInkiOjMwMy41fSx7IngiOjEzNjkuMTk1MzEyNSwieSI6MzAzLjV9XQ==" data-look="classic" marker-end="url(#mmd0-984380_flowchart-v2-pointEnd)"></path><path d="M839.496,227L977.43,97L1071.982,104.657" id="mmd0-984380-L_CTL_CL_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CTL_CL_0" data-points="W3sieCI6ODM5LjQ5NTc5OTczMTE4MjgsInkiOjIyN30seyJ4Ijo5NzcuNDI5Njg3NSwieSI6OTd9LHsieCI6MTA3NS45Njg3NSwieSI6MTA0Ljk3OTg5NDE3MTE5OTQ1fV0=" data-look="classic" marker-end="url(#mmd0-984380_flowchart-v2-pointEnd)"></path><path d="M878.891,240.942L977.43,199L1072.004,186.368" id="mmd0-984380-L_CTL_CL_2" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CTL_CL_2" data-points="W3sieCI6ODc4Ljg5MDYyNSwieSI6MjQwLjk0MTgwNzUyOTM5MzE1fSx7IngiOjk3Ny40Mjk2ODc1LCJ5IjoxOTl9LHsieCI6MTA3NS45Njg3NSwieSI6MTg1LjgzODM1NjM2Njk4Mjc0fV0=" data-look="classic" marker-end="url(#mmd0-984380_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(248.53125, 283)"><g class="label" data-id="L_PC_SUP_0" transform="translate(-58.359375, -10.5)"><foreignObject width="116.71875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>PROXMOX:1N022</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(618.125, 283)"><g class="label" data-id="L_SUP_CTL_0" transform="translate(-38.140625, -10.5)"><foreignObject width="76.28125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>rebond SSH</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(977.4296875, 434)"><g class="label" data-id="L_CTL_K8S_0" transform="translate(-40.46875, -10.5)"><foreignObject width="80.9375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>SSH, kubectl</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(977.4296875, 303.5)"><g class="label" data-id="L_CTL_L1_0" transform="translate(-61.4921875, -10.5)"><foreignObject width="122.984375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>export des données</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(977.4296875, 97)"><g class="label" data-id="L_CTL_CL_0" transform="translate(-29.5703125, -10.5)"><foreignObject width="59.140625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>API, SSH</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(977.4296875, 199)"><g class="label" data-id="L_CTL_CL_2" transform="translate(-73.5390625, -10.5)"><foreignObject width="147.078125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>NFS : stockage partagé</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="root" transform="translate(1067.96875, 55)"><g class="clusters"><g class="cluster " id="mmd0-984380-CL" data-look="classic"><rect style="" x="8" y="8" width="753.75" height="145"></rect><g class="cluster-label " transform="translate(247.15625, 8)"><foreignObject width="275.4375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Cluster Proxmox imbriqué : votre cloud privé</p></span></div></foreignObject></g></g></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g class="node default  " id="mmd0-984380-flowchart-P1-5" data-look="classic" transform="translate(108.359375, 80.5)"><rect class="basic label-container" style="" x="-65.359375" y="-24.5" width="130.71875" height="49"></rect><g class="label" style="" transform="translate(-37.359375, -10.5)"><rect></rect><foreignObject width="74.71875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>pve-01 · .61</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-984380-flowchart-P2-6" data-look="classic" transform="translate(289.078125, 80.5)"><rect class="basic label-container" style="" x="-65.359375" y="-24.5" width="130.71875" height="49"></rect><g class="label" style="" transform="translate(-37.359375, -10.5)"><rect></rect><foreignObject width="74.71875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>pve-02 · .62</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-984380-flowchart-P3-7" data-look="classic" transform="translate(469.796875, 80.5)"><rect class="basic label-container" style="" x="-65.359375" y="-24.5" width="130.71875" height="49"></rect><g class="label" style="" transform="translate(-37.359375, -10.5)"><rect></rect><foreignObject width="74.71875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>pve-03 · .63</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-984380-flowchart-VMS-8" data-look="classic" transform="translate(655.953125, 80.5)"><rect class="basic label-container" style="" x="-70.796875" y="-35" width="141.59375" height="70"></rect><g class="label" style="" transform="translate(-42.796875, -21)"><rect></rect><foreignObject width="85.59375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>VM du cluster<br>.80 à .89</p></span></div></foreignObject></g></g></g></g><g class="node default  " id="mmd0-984380-flowchart-PC-0" data-look="classic" transform="translate(86.5859375, 283)"><rect class="basic label-container" style="" x="-78.5859375" y="-35" width="157.171875" height="70"></rect><g class="label" style="" transform="translate(-50.5859375, -21)"><rect></rect><foreignObject width="101.171875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Votre PC<br>navigateur, SSH</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-984380-flowchart-SUP-1" data-look="classic" transform="translate(468.4375, 283)"><rect class="basic label-container" style="" x="-86.546875" y="-45.5" width="173.09375" height="91"></rect><g class="label" style="" transform="translate(-58.546875, -31.5)"><rect></rect><foreignObject width="117.09375" height="63"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>sup-lnx-01 · .40<br>point d'entrée SSH<br>(BLOC 2)</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-984380-flowchart-L1-2" data-look="classic" transform="translate(1452.84375, 303.5)"><rect class="basic label-container" style="" x="-83.6484375" y="-45.5" width="167.296875" height="91"></rect><g class="label" style="" transform="translate(-55.6484375, -31.5)"><rect></rect><foreignObject width="111.296875" height="63"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>srv-lnx-01 · .20<br>intranet historique<br>(BLOC 2)</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-984380-flowchart-CTL-3" data-look="classic" transform="translate(780.078125, 283)"><rect class="basic label-container" style="" x="-98.8125" y="-56" width="197.625" height="112"></rect><g class="label" style="" transform="translate(-70.8125, -42)"><rect></rect><foreignObject width="141.625" height="84"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>ctl-lnx-01 · .50<br>poste de contrôle<br>Git, Docker, OpenTofu,<br>Ansible, cloud émulé</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-984380-flowchart-K8S-4" data-look="classic" transform="translate(1452.84375, 434)"><rect class="basic label-container" style="" x="-81.3046875" y="-35" width="162.609375" height="70"></rect><g class="label" style="" transform="translate(-53.3046875, -21)"><rect></rect><foreignObject width="106.609375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>k8s-lnx-01 · .70<br>Kubernetes (k3s)</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd0-984380-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd0-984380-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd0-984380-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f3a5f" stop-opacity="1"></stop><stop offset="100%" stop-color="#2d6a3e" stop-opacity="1"></stop></linearGradient></svg></div></div>
+<h2 id="les-machines">Les machines</h2>
+<div class="table-wrap"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Machine</th>
+<th>Rôle</th>
+<th>Adresse</th>
+<th>N° de VM</th>
+<th>Processeurs, mémoire, disque</th>
+<th>Créée en séance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sup-lnx-01</code></td>
+<td>point d’entrée SSH (bastion)</td>
+<td><code>10.20.N.40</code></td>
+<td><code>N40</code></td>
+<td>celle du BLOC 2</td>
+<td>BLOC 2</td>
+</tr>
+<tr class="even">
+<td><code>srv-lnx-01</code></td>
+<td>intranet historique d’Hexalog, à migrer</td>
+<td><code>10.20.N.20</code></td>
+<td><code>N20</code></td>
+<td>celle du BLOC 2</td>
+<td>BLOC 2</td>
+</tr>
+<tr class="odd">
+<td><code>ctl-lnx-01</code></td>
+<td>poste de contrôle : dépôt Git, Docker, OpenTofu, Ansible, émulateurs du cloud, partage NFS du cluster</td>
+<td><code>10.20.N.50</code></td>
+<td><code>N50</code></td>
+<td>4 cœurs, 8 Go, 40 Go</td>
+<td>1 (clone du modèle)</td>
+</tr>
+<tr class="even">
+<td><code>pve-01</code>, <code>pve-02</code>, <code>pve-03</code></td>
+<td>nœuds du cluster Proxmox imbriqué</td>
+<td><code>10.20.N.61</code> à <code>.63</code></td>
+<td><code>N61</code> à <code>N63</code></td>
+<td>4 cœurs (type <code>host</code>), 6 Go, 32 Go</td>
+<td>1 (image ISO)</td>
+</tr>
+<tr class="odd">
+<td><code>k8s-lnx-01</code></td>
+<td>nœud Kubernetes (k3s)</td>
+<td><code>10.20.N.70</code></td>
+<td><code>N70</code></td>
+<td>2 cœurs, 4 Go, 20 Go</td>
+<td>4 (clone du modèle)</td>
+</tr>
+<tr class="even">
+<td>VM du cluster</td>
+<td>créées <strong>dans</strong> votre cluster (séances 2, 5 à 7)</td>
+<td><code>10.20.N.80</code> à <code>.89</code></td>
+<td><code>1xx</code> dans le cluster (180 pour <code>.80</code>)</td>
+<td>petites (1 cœur, 768 Mo)</td>
+<td>2, 5, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les autres VM du BLOC 2 (srv-win-01, srv-lnx-02, sup-win-01) restent <strong>éteintes</strong> : la mémoire du serveur sert au cluster.</p>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Votre lab du BLOC 2 n'existe plus ?</strong></p>
+<p>Prévenez M. CHADEYRON. Il vous suffit de sup-lnx-01 et srv-lnx-01 : clonez le modèle du serveur (comme ctl-lnx-01 au TP 1), adresses <code>.40</code> et <code>.20</code>, puis installez l’intranet sur srv-lnx-01 avec le script du BLOC 2 (<code>installer-intranet.sh</code>).</p>
+</div></div>
+<h3 id="ce-qui-doit-être-allumé">Ce qui doit être allumé</h3>
+<p>La mémoire du serveur est partagée par toute la classe. N’allumez que ce dont la séance a besoin :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Séances</th>
+<th>Allumées</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 et 2</td>
+<td>sup-lnx-01, ctl-lnx-01, pve-01 à pve-03</td>
+</tr>
+<tr class="even">
+<td>3 et 4</td>
+<td>sup-lnx-01, ctl-lnx-01, srv-lnx-01, k8s-lnx-01 (séance 4)</td>
+</tr>
+<tr class="odd">
+<td>5 à 7</td>
+<td>sup-lnx-01, ctl-lnx-01, pve-01 à pve-03</td>
+</tr>
+<tr class="even">
+<td>8 à 13</td>
+<td>sup-lnx-01, ctl-lnx-01, srv-lnx-01</td>
+</tr>
+<tr class="odd">
+<td>14 et 15</td>
+<td>selon le besoin</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="accéder-à-vos-machines-depuis-votre-pc">Accéder à vos machines depuis votre PC</h2>
+<p>Tout passe par SSH : le point d’entrée sup-lnx-01, puis un <strong>rebond</strong> vers ctl-lnx-01. Les interfaces web internes (Proxmox des nœuds imbriqués, applications) s’ouvrent par des <strong>tunnels</strong> SSH : tant que la connexion à ctl-lnx-01 est ouverte, un port de votre PC mène à une machine du lab.</p>
+<p>Complétez le fichier de configuration SSH de votre PC (sous Windows <code>C:\Users\&lt;vous&gt;\.ssh\config</code>, sous Linux <code>~/.ssh/config</code>), où se trouvent déjà les entrées <code>sup-lnx-01</code> et <code>srv-lnx-01</code> du BLOC 2. Remplacez <code>PROXMOX</code> et <code>N</code> :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/.ssh/config (votre PC)</span><button class="copy" type="button">Copier</button></div><pre class="sshconfig"><code>Host sup-lnx-01
+    HostName PROXMOX
+    Port 1N022
+    User sysadmin
+    IdentityFile ~/.ssh/id_bloc2
+
+Host ctl-lnx-01
+    HostName 10.20.N.50
+    User sysadmin
+    IdentityFile ~/.ssh/id_bloc2
+    ProxyJump sup-lnx-01
+    # Interfaces web des nœuds du cluster (séances 1, 2, 5 à 7)
+    LocalForward 8061 10.20.N.61:8006
+    LocalForward 8062 10.20.N.62:8006
+    LocalForward 8063 10.20.N.63:8006
+    # Applications publiées sur le poste de contrôle et sur k3s
+    LocalForward 8080 localhost:8080
+    LocalForward 8090 localhost:8090
+    LocalForward 8070 10.20.N.70:30080</code></pre></div>
+<p>Puis, depuis votre PC : <code>ssh ctl-lnx-01</code>. Laissez cette fenêtre ouverte et utilisez votre navigateur :</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Sur votre PC</th>
+<th>Mène à</th>
+<th>Séances</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>https://localhost:8061</code> (8062, 8063)</td>
+<td>l’interface web de pve-01 (pve-02, pve-03) ; certificat autosigné à accepter</td>
+<td>1, 2, 5 à 7</td>
+</tr>
+<tr class="even">
+<td><code>http://localhost:8080</code></td>
+<td>l’intranet conteneurisé avec Docker Compose sur ctl-lnx-01</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><code>http://localhost:8070</code></td>
+<td>l’intranet sur Kubernetes (service exposé sur le port 30080 de k8s-lnx-01)</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><code>http://localhost:8090</code></td>
+<td>l’intranet dans le cloud AWS émulé, derrière son répartiteur de charge</td>
+<td>10 à 12</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout tip"><div class="callout-body"><p class="callout-titre"><strong>Un message « bind: Address already in use » ?</strong></p>
+<p>Une autre fenêtre <code>ssh ctl-lnx-01</code> est déjà ouverte et tient ces ports : c’est sans gravité, la connexion fonctionne. Les tunnels sont dans la première fenêtre ouverte.</p>
+</div></div>
+<h2 id="le-poste-de-contrôle">Le poste de contrôle</h2>
+<p>ctl-lnx-01 est votre <strong>station d’administration</strong> : on y écrit le code, on y lance les outils, on n’y installe rien de « production ». Les outils arrivent au fil des séances :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Séance</th>
+<th>Installé sur ctl-lnx-01</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Git, clé SSH du poste de contrôle (<code>~/.ssh/id_ed25519</code>)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>serveur NFS : le stockage partagé du cluster (<code>/srv/partage</code>)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Docker, Docker Compose, un registre d’images privé (port 5000)</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>OpenTofu</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Ansible</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>AWS CLI, émulateur Floci</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>émulateurs Azure et Google Cloud</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tout votre code est rangé dans <strong>un dépôt Git</strong>, <code>~/hexalog</code> :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (~/hexalog)</span><button class="copy" type="button">Copier</button></div><pre class="text"><code>hexalog/
+├── conteneurs/   Dockerfile, compose.yaml, application (séance 3)
+├── kubernetes/   manifestes (séance 4)
+├── proxmox/      code OpenTofu du cloud privé (séances 5 et 7)
+├── ansible/      inventaire, playbooks, rôles (séances 6 et 7)
+├── aws/          code OpenTofu du cloud public (séances 8 à 12)
+├── azure/  gcp/  (séance 13)
+└── docs/         schémas, dossier de conception, plans (séances 9 à 14)</code></pre></div>
+<div class="callout warn"><div class="callout-body"><p class="callout-titre"><strong>Aucun secret dans le dépôt</strong></p>
+<p>Mots de passe, jetons d’API et fichiers d’état d’OpenTofu (<code>*.tfstate</code>, qui contiennent des secrets) ne sont jamais validés dans Git : ils sont listés dans <code>.gitignore</code> dès le TP 1. Les secrets d’Ansible sont chiffrés avec Ansible Vault (séance 7).</p>
+</div></div>
+<h2 id="le-cloud-privé-votre-cluster-imbriqué">Le cloud privé : votre cluster imbriqué</h2>
+<p>Les nœuds <code>pve-01</code> à <code>pve-03</code> sont des VM du serveur du lycée dans lesquelles vous installez Proxmox VE : c’est la <strong>virtualisation imbriquée</strong>. Les VM que vous créez <strong>dans</strong> le cluster sont branchées sur le pont <code>vmbr0</code> de leur nœud, donc dans votre réseau <code>hexaN</code> : elles reçoivent une adresse de <code>10.20.N.80</code> à <code>.89</code>.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Élément du cluster</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nom du cluster</td>
+<td><code>hexalog-N</code></td>
+</tr>
+<tr class="even">
+<td>Mot de passe <code>root</code> des nœuds</td>
+<td>choisi par vous au TP 1, noté dans votre gestionnaire de mots de passe (jamais dans le journal)</td>
+</tr>
+<tr class="odd">
+<td>Stockage partagé</td>
+<td><code>partage</code> : NFS, servi par ctl-lnx-01 (<code>/srv/partage</code>)</td>
+</tr>
+<tr class="even">
+<td>Modèle cloud-init</td>
+<td>VM <code>9000</code>, <code>tpl-debian13</code> (Debian 13, image cloud), créé au TP 2</td>
+</tr>
+<tr class="odd">
+<td>Numéros des VM</td>
+<td>100 + dernier octet de l’adresse : <code>web-ha</code> (<code>.80</code>) = 180, <code>app-01</code> (<code>.81</code>) = 181…</td>
+</tr>
+<tr class="even">
+<td>Accès à l’API</td>
+<td>jeton <code>root@pam!opentofu</code> (séance 5)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Pourquoi des nœuds Proxmox dans des VM ?</strong></p>
+<p>Une vraie salle de serveurs n’est pas disponible pour chacun ; la virtualisation imbriquée donne à chaque étudiant trois « serveurs physiques » à installer, mettre en cluster et faire tomber sans risque. Les performances sont modestes (deux niveaux de virtualisation, disques sur un stockage réseau) : c’est normal, et sans importance pour apprendre.</p>
+</div></div>
+<h2 id="le-cloud-public-émulé">Le cloud public émulé</h2>
+<p>Ouvrir un compte chez AWS, Azure ou Google demande une carte bancaire. Dans ce bloc, le cloud public est <strong>émulé</strong> sur ctl-lnx-01 par les émulateurs libres <strong>Floci</strong> : ils répondent aux mêmes API que les vrais clouds, si bien que l’AWS CLI, OpenTofu et Ansible les utilisent sans savoir que ce n’est pas le vrai. Les services qui exécutent quelque chose (conteneurs, bases de données, répartiteur de charge) tournent dans des conteneurs Docker de ctl-lnx-01.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Émulateur</th>
+<th>Imite</th>
+<th>Port sur ctl-lnx-01</th>
+<th>Séances</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>floci</code></td>
+<td>AWS : VPC, EC2, S3, IAM, ECR, ECS, RDS, ELB, KMS, Secrets Manager, CloudWatch, budgets…</td>
+<td><code>4566</code> (API), <code>8090</code> (répartiteur de charge)</td>
+<td>8 à 14</td>
+</tr>
+<tr class="even">
+<td><code>floci-az</code></td>
+<td>Azure : groupes de ressources, réseaux, groupes de sécurité, stockage</td>
+<td><code>4577</code> (HTTPS)</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td><code>floci-gcp</code></td>
+<td>Google Cloud : stockage, réseau VPC, pare-feu, Compute Engine</td>
+<td><code>4588</code></td>
+<td>13</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout warn"><div class="callout-body"><p class="callout-titre"><strong>Ce que l'émulateur ne fait pas</strong></p>
+<p>Il n’y a pas de console web comme celle d’AWS : on travaille avec la ligne de commande et OpenTofu (c’est d’ailleurs ainsi qu’on travaille en entreprise). Les droits IAM sont enregistrés et peuvent être simulés, mais pas appliqués. Les « instances » EC2 sont des conteneurs, pas de vraies VM. Rien n’est facturé : on calcule les coûts à part, avec le simulateur de prix du fournisseur.</p>
+</div></div>
+<p>Pour voir les vraies consoles, sans carte bancaire : les labos guidés gratuits d’<a href="https://aws.amazon.com/education/awseducate/" rel="noopener" target="_blank">AWS Educate</a> (n’importe quelle adresse mail) et de <a href="https://www.skills.google/" rel="noopener" target="_blank">Google Skills</a> (un compte Google). Ils sont facultatifs : tout le bloc se fait sur les émulateurs.</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li><strong>Noms</strong> : <code>rôle-système-numéro</code> comme aux BLOC 1 et 2 (<code>ctl-lnx-01</code>, <code>app-01</code> dans le cluster) ; dans le cloud, <code>hexalog-…</code> suivi de <code>etuN</code> quand un nom doit être unique (seau S3).</li>
+<li><strong>Étiquettes</strong> (<em>tags</em>) sur toutes les ressources créées par le code : <code>projet</code>, <code>environnement</code>, <code>proprietaire</code> (<code>etuN</code>). Elles servent au tri, aux droits et au calcul des coûts.</li>
+<li><strong>Snapshots</strong> : <code>NN-sujet</code> (<code>01-cluster</code>, <code>05-opentofu</code>…), sur ctl-lnx-01 et les nœuds en fin de TP.</li>
+<li><strong>Commits</strong> : un commit par étape qui fonctionne, message à l’impératif (<code>Ajoute le rôle intranet</code>).</li>
+</ul>
+<h2 id="dépannage">Dépannage</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Symptôme</th>
+<th>Piste</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ssh ctl-lnx-01</code> : <em>Connection refused</em> ou <em>timed out</em></td>
+<td>sup-lnx-01 ou ctl-lnx-01 éteint ; <code>ssh sup-lnx-01</code> fonctionne-t-il ?</td>
+</tr>
+<tr class="even">
+<td><code>https://localhost:8061</code> ne répond pas</td>
+<td>la fenêtre <code>ssh ctl-lnx-01</code> est-elle ouverte ? pve-01 démarré ? Essayez <code>https://localhost:8061</code> (avec <code>https</code>)</td>
+</tr>
+<tr class="odd">
+<td>Installation de Proxmox dans pve-0X : <em>No support for hardware-accelerated KVM virtualization detected</em></td>
+<td>type de processeur de la VM : il doit être <code>host</code> (VM → Matériel → Processeurs) ; sinon prévenir M. CHADEYRON</td>
+</tr>
+<tr class="even">
+<td>Les VM du cluster ne joignent pas le réseau</td>
+<td>carte réseau de pve-0X : la case <strong>Pare-feu</strong> doit être décochée (le pare-feu du serveur bloquerait les adresses des VM imbriquées)</td>
+</tr>
+<tr class="odd">
+<td><code>apt</code> ou <code>docker pull</code> échoue (pas d’Internet)</td>
+<td><code>ip route</code> (passerelle <code>10.20.N.1</code> ?), <code>cat /etc/resolv.conf</code> (DNS ?) ; si toute la classe est touchée, prévenir M. CHADEYRON</td>
+</tr>
+<tr class="even">
+<td>Plus de mémoire sur le serveur (VM qui ne démarre pas)</td>
+<td>éteignez ce qui n’est pas utile à la séance (tableau ci-dessus)</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="prevnext"><a class="prev" href="index.html"><span class="dir">‹ Page précédente</span><span class="titre">Accueil</span></a><a class="next" href="cours/s01-architecture.html" data-seance="1"><span class="dir">Page suivante ›</span><span class="titre">Séance 1 : Architecture d'une infrastructure virtualisée</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="assets/app.js"></script>
+
+
+</body></html>

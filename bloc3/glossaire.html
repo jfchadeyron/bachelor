@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossaire | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Les termes techniques du bloc, avec une définition courte et le numéro de la séance où ils sont expliqués en détail.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/style.css">
+<script src="../acces.js"></script>
+</head>
+<body class="kind-page">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="lab.html">Le lab</a>
+    <a href="memo.html">Aide-mémoire</a>
+    <a href="glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="cours/s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d&#x27;une infrastructure virtualisée</span></a><a class="nav-tp" href="tp/tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="cours/s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="tp/tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="cours/s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="tp/tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="cours/s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="tp/tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="cours/s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L&#x27;infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="tp/tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="cours/s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="tp/tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="cours/s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="tp/tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="cours/s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="tp/tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="cours/s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="tp/tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="cours/s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="tp/tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="cours/s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="tp/tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="cours/s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="tp/tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="cours/s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="tp/tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="cours/s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="tp/tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="cours/s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item active"><a class="nav-link" href="glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="index.html">Accueil</a><span class="sep">›</span><span>Glossaire</span></div>
+<header class="hero">
+  <span class="surtitre">Ressources</span>
+  <h1>Glossaire</h1>
+  <p class="lead">Les termes techniques du bloc, avec une définition courte et le numéro de la séance où ils sont expliqués en détail.</p>
+  
+</header>
+
+<article class="content">
+<p><a href="#a">A</a> | <a href="#b">B</a> | <a href="#c">C</a> | <a href="#d">D</a> | <a href="#e">E</a> | <a href="#f">F</a> | <a href="#g">G</a> | <a href="#h">H</a> | <a href="#i">I</a> | <a href="#k">K</a> | <a href="#m">M</a> | <a href="#o">O</a> | <a href="#p">P</a> | <a href="#q">Q</a> | <a href="#r">R</a> | <a href="#s">S</a> | <a href="#t">T</a> | <a href="#v">V</a> | <a href="#z">Z</a></p>
+<h2 id="a">A</h2>
+<dl>
+<dt>Ansible</dt>
+<dd>
+Outil de configuration sans agent : il applique par SSH des tâches idempotentes décrites en YAML. (S6, S7)
+</dd>
+<dt>Ansible Vault</dt>
+<dd>
+Chiffrement de fichiers de variables d’Ansible ; seule la phrase du coffre permet de les lire. (S7)
+</dd>
+<dt>ARN</dt>
+<dd>
+<em>Amazon Resource Name</em> : identifiant unique d’une ressource AWS, utilisé dans les politiques IAM. (S8)
+</dd>
+</dl>
+<h2 id="b">B</h2>
+<dl>
+<dt>Bascule (cutover)</dt>
+<dd>
+Moment où le point d’entrée d’un service passe de l’ancien environnement au nouveau. (S10, S11)
+</dd>
+<dt>Bleu-vert (blue-green)</dt>
+<dd>
+Stratégie de bascule avec deux environnements complets ; le retour arrière consiste à rebasculer l’entrée. (S10)
+</dd>
+</dl>
+<h2 id="c">C</h2>
+<dl>
+<dt>CAB</dt>
+<dd>
+Comité des changements, qui approuve les changements normaux. (S11)
+</dd>
+<dt>cloud-init</dt>
+<dd>
+Programme qui personnalise une VM à son premier démarrage (nom, compte, clé, adresse) à partir de paramètres fournis par l’hyperviseur ou le cloud. (S1, S2, S5)
+</dd>
+<dt>Cluster</dt>
+<dd>
+Ensemble de nœuds administrés ensemble, qui partagent configuration et stockage pour migrer ou redémarrer les VM. (S2)
+</dd>
+<dt>Conteneur</dt>
+<dd>
+Processus isolé de l’hôte qui partage son noyau, lancé à partir d’une image. (S3)
+</dd>
+</dl>
+<h2 id="d">D</h2>
+<dl>
+<dt>Data Act</dt>
+<dd>
+Règlement européen sur les données ; il facilite notamment le changement de fournisseur de cloud. (S13)
+</dd>
+<dt>Déclaratif</dt>
+<dd>
+On décrit l’état voulu, l’outil calcule les actions pour l’atteindre. Opposé à impératif. (S4, S5)
+</dd>
+<dt>Deployment</dt>
+<dd>
+Objet Kubernetes qui maintient N pods identiques et gère leurs mises à jour. (S4)
+</dd>
+<dt>Dérive (drift)</dt>
+<dd>
+Écart entre l’infrastructure réelle et son code, causé par une modification faite à la main. (S5)
+</dd>
+</dl>
+<h2 id="e">E</h2>
+<dl>
+<dt>ECR, ECS</dt>
+<dd>
+Registre d’images et service d’exécution de conteneurs d’AWS. (S8, S10)
+</dd>
+<dt>Empreinte</dt>
+<dd>
+Résumé calculé d’un contenu (MD5, SHA-256) : deux contenus identiques ont la même empreinte. (S10)
+</dd>
+<dt>État (state)</dt>
+<dd>
+Fichier dans lequel OpenTofu note la correspondance entre le code et les ressources réelles. (S5)
+</dd>
+</dl>
+<h2 id="f">F</h2>
+<dl>
+<dt>Fournisseur (provider)</dt>
+<dd>
+Extension d’OpenTofu qui traduit les ressources du code en appels à l’API d’une plateforme. (S5)
+</dd>
+</dl>
+<h2 id="g">G</h2>
+<dl>
+<dt>Go / no go</dt>
+<dd>
+Décision de poursuivre ou d’abandonner une mise en production, prise sur des critères écrits à l’avance. (S11)
+</dd>
+<dt>Groupe de ressources</dt>
+<dd>
+Conteneur logique de toute ressource Azure. (S13)
+</dd>
+<dt>Groupe de sécurité</dt>
+<dd>
+Pare-feu avec état attaché à des ressources d’un VPC (AWS) ; NSG sur Azure. (S8, S13)
+</dd>
+</dl>
+<h2 id="h">H</h2>
+<dl>
+<dt>Haute disponibilité (HA)</dt>
+<dd>
+Redémarrage automatique d’une VM sur un autre nœud quand le sien tombe ; réduit la coupure sans la supprimer. (S2)
+</dd>
+<dt>Handler</dt>
+<dd>
+Tâche Ansible déclenchée seulement si une autre a changé quelque chose. (S6)
+</dd>
+<dt>Hyperviseur de type 1</dt>
+<dd>
+Hyperviseur installé directement sur le matériel : Proxmox VE, VMware ESXi, Hyper-V. (S1)
+</dd>
+</dl>
+<h2 id="i">I</h2>
+<dl>
+<dt>IaC (infrastructure en code)</dt>
+<dd>
+Description de l’infrastructure dans des fichiers versionnés, relus et rejoués. (S5)
+</dd>
+<dt>IAM</dt>
+<dd>
+Gestion des identités et des droits dans un cloud : utilisateurs, groupes, rôles, politiques. (S8, S12)
+</dd>
+<dt>Idempotent</dt>
+<dd>
+Qui donne le même résultat qu’on l’applique une ou plusieurs fois. (S5, S6)
+</dd>
+<dt>Image</dt>
+<dd>
+Modèle en lecture seule d’un conteneur, fait de couches. (S3)
+</dd>
+<dt>Ingress</dt>
+<dd>
+Objet Kubernetes qui dirige les requêtes HTTP vers des services selon le nom ou le chemin. (S4)
+</dd>
+</dl>
+<h2 id="k">K</h2>
+<dl>
+<dt>KMS</dt>
+<dd>
+Service de gestion des clés de chiffrement d’un cloud. (S12)
+</dd>
+<dt>Kubernetes (k8s, k3s)</dt>
+<dd>
+Orchestrateur de conteneurs ; k3s en est une distribution légère. (S4)
+</dd>
+</dl>
+<h2 id="m">M</h2>
+<dl>
+<dt>Migration à chaud</dt>
+<dd>
+Déplacement d’une VM allumée d’un nœud à un autre, sans coupure perceptible. (S2)
+</dd>
+<dt>Moindre privilège</dt>
+<dd>
+Principe qui consiste à n’accorder que les droits strictement nécessaires. (S5, S8, S12)
+</dd>
+</dl>
+<h2 id="o">O</h2>
+<dl>
+<dt>OpenTofu</dt>
+<dd>
+Outil libre d’infrastructure en code, issu de Terraform, géré par la Linux Foundation. (S5)
+</dd>
+<dt>Orchestrateur</dt>
+<dd>
+Logiciel qui répartit, surveille, met à jour et redémarre des conteneurs sur plusieurs serveurs. (S4)
+</dd>
+</dl>
+<h2 id="p">P</h2>
+<dl>
+<dt>Plan (OpenTofu)</dt>
+<dd>
+Liste des actions qu’OpenTofu va effectuer : créer, modifier, détruire, remplacer. (S5)
+</dd>
+<dt>Pod</dt>
+<dd>
+Plus petite unité de Kubernetes : un ou quelques conteneurs qui partagent une adresse. (S4)
+</dd>
+<dt>Point de non-retour</dt>
+<dd>
+Moment d’une mise en production après lequel le retour arrière coûte cher. (S11)
+</dd>
+<dt>PV de recette</dt>
+<dd>
+Procès-verbal qui consigne les tests réalisés, leurs résultats et la décision. (S11)
+</dd>
+</dl>
+<h2 id="q">Q</h2>
+<dl>
+<dt>Quorum</dt>
+<dd>
+Majorité stricte des nœuds d’un cluster ; sans elle, le cluster se bloque pour éviter que deux moitiés agissent seules. (S2)
+</dd>
+</dl>
+<h2 id="r">R</h2>
+<dl>
+<dt>Région, zone de disponibilité</dt>
+<dd>
+Zone géographique d’un cloud, et centre(s) de données indépendant(s) dans une région. (S8)
+</dd>
+<dt>Registre</dt>
+<dd>
+Serveur qui stocke et distribue des images de conteneur. (S3, S10)
+</dd>
+<dt>Rehost, replatform (7 R)</dt>
+<dd>
+Migrer une application telle quelle, ou en l’adaptant pour utiliser des services gérés. (S9)
+</dd>
+<dt>Réversibilité</dt>
+<dd>
+Capacité à quitter un fournisseur en récupérant applications et données. (S10, S12, S13)
+</dd>
+<dt>RFC</dt>
+<dd>
+Demande de changement. (S11)
+</dd>
+<dt>Rôle (Ansible)</dt>
+<dd>
+Ensemble réutilisable de tâches, modèles, fichiers et variables. (S7)
+</dd>
+<dt>Rôle (IAM)</dt>
+<dd>
+Identité sans mot de passe, endossée temporairement par un service ou une personne. (S8, S12)
+</dd>
+<dt>RTO, RPO</dt>
+<dd>
+Durée maximale d’interruption, et quantité maximale de données perdues (en temps), acceptables. (S9, S12)
+</dd>
+</dl>
+<h2 id="s">S</h2>
+<dl>
+<dt>SecNumCloud</dt>
+<dd>
+Qualification de l’ANSSI pour les offres de cloud, avec des exigences de sécurité et de protection contre les lois extraterritoriales. (S9, S13)
+</dd>
+<dt>Secret (Kubernetes)</dt>
+<dd>
+Objet qui transmet une donnée sensible aux pods ; encodé, pas chiffré par défaut. (S4)
+</dd>
+<dt>Service (Kubernetes)</dt>
+<dd>
+Nom et adresse stables devant des pods, qui répartissent le trafic. (S4)
+</dd>
+<dt>Sonde (Kubernetes)</dt>
+<dd>
+Vérification de disponibilité (<em>readiness</em>) ou de vie (<em>liveness</em>) d’un conteneur. (S4)
+</dd>
+<dt>Stockage partagé</dt>
+<dd>
+Stockage accessible par tous les nœuds d’un cluster (NFS, Ceph, SAN) ; indispensable à la migration à chaud et à la HA. (S1, S2)
+</dd>
+</dl>
+<h2 id="t">T</h2>
+<dl>
+<dt>TCO</dt>
+<dd>
+Coût total de possession sur une durée donnée, tous coûts compris. (S9)
+</dd>
+</dl>
+<h2 id="v">V</h2>
+<dl>
+<dt>VPC</dt>
+<dd>
+Réseau privé virtuel d’un cloud, découpé en sous-réseaux publics et privés. (S8)
+</dd>
+</dl>
+<h2 id="z">Z</h2>
+<dl>
+<dt>Zone de disponibilité</dt>
+<dd>
+Voir Région.
+</dd>
+</dl>
+
+</article>
+<nav class="prevnext"><a class="prev" href="memo.html"><span class="dir">‹ Page précédente</span><span class="titre">Aide-mémoire des commandes</span></a><a class="next" href="modeles.html"><span class="dir">Page suivante ›</span><span class="titre">Modèles de livrables</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

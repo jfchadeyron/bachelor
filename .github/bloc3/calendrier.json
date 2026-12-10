@@ -1,0 +1,82 @@
+{
+  "commentaire": "Date de chaque séance (AAAA-MM-JJ), du 14 juin au 2 juillet 2027. Le cours et le TP d'une séance sont mis en ligne tôt le matin de sa date (heure de Paris), avec en plus « avance » séance(s) suivante(s) : avec 1, la séance suivante est toujours déjà en ligne.",
+  "provisoire": false,
+  "avance": 1,
+  "seances": [
+    {
+      "numero": 1,
+      "date": "2027-06-14",
+      "titre": "Architecture d'une infrastructure virtualisée"
+    },
+    {
+      "numero": 2,
+      "date": "2027-06-15",
+      "titre": "Cluster et haute disponibilité"
+    },
+    {
+      "numero": 3,
+      "date": "2027-06-16",
+      "titre": "Conteneurs : Docker et registres"
+    },
+    {
+      "numero": 4,
+      "date": "2027-06-17",
+      "titre": "Orchestrer : Kubernetes et DevOps"
+    },
+    {
+      "numero": 5,
+      "date": "2027-06-18",
+      "titre": "L'infrastructure en code : OpenTofu"
+    },
+    {
+      "numero": 6,
+      "date": "2027-06-21",
+      "titre": "Configurer en code : Ansible"
+    },
+    {
+      "numero": 7,
+      "date": "2027-06-22",
+      "titre": "Rôles, secrets et chaîne complète"
+    },
+    {
+      "numero": 8,
+      "date": "2027-06-23",
+      "titre": "Le cloud public : AWS, Azure, GCP"
+    },
+    {
+      "numero": 9,
+      "date": "2027-06-24",
+      "titre": "Concevoir une évolution"
+    },
+    {
+      "numero": 10,
+      "date": "2027-06-25",
+      "titre": "Migrer : machines, conteneurs, données"
+    },
+    {
+      "numero": 11,
+      "date": "2027-06-28",
+      "titre": "Mettre en production"
+    },
+    {
+      "numero": 12,
+      "date": "2027-06-29",
+      "titre": "Exploiter et sécuriser le cloud"
+    },
+    {
+      "numero": 13,
+      "date": "2027-06-30",
+      "titre": "Azure, GCP et souveraineté"
+    },
+    {
+      "numero": 14,
+      "date": "2027-07-01",
+      "titre": "Projet de synthèse"
+    },
+    {
+      "numero": 15,
+      "date": "2027-07-02",
+      "titre": "Évaluation finale"
+    }
+  ]
+}

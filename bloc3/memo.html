@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aide-mémoire des commandes | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Les commandes utilisées dans le bloc, regroupées par outil. Pour le détail, voir le cours et le TP correspondants. Dans les adresses, remplacez N par votre numéro.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/style.css">
+<script src="../acces.js"></script>
+</head>
+<body class="kind-page">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="lab.html">Le lab</a>
+    <a href="memo.html">Aide-mémoire</a>
+    <a href="glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="cours/s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d&#x27;une infrastructure virtualisée</span></a><a class="nav-tp" href="tp/tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="cours/s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="tp/tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="cours/s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="tp/tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="cours/s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="tp/tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="cours/s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L&#x27;infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="tp/tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="cours/s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="tp/tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="cours/s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="tp/tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="cours/s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="tp/tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="cours/s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="tp/tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="cours/s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="tp/tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="cours/s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="tp/tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="cours/s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="tp/tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="cours/s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="tp/tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="cours/s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="tp/tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="cours/s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item active"><a class="nav-link" href="memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="index.html">Accueil</a><span class="sep">›</span><span>Aide-mémoire des commandes</span></div>
+<header class="hero">
+  <span class="surtitre">Ressources</span>
+  <h1>Aide-mémoire des commandes</h1>
+  <p class="lead">Les commandes utilisées dans le bloc, regroupées par outil. Pour le détail, voir le cours et le TP correspondants. Dans les adresses, remplacez N par votre numéro.</p>
+  
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#proxmox-ve-et-cluster">Proxmox VE et cluster</a></li><li><a href="#docker-et-compose">Docker et Compose</a></li><li><a href="#kubernetes-kubectl">Kubernetes (kubectl)</a></li><li><a href="#opentofu">OpenTofu</a></li><li><a href="#ansible">Ansible</a></li><li><a href="#aws-cli-profil-floci">AWS CLI (profil floci)</a></li><li><a href="#données-et-disques">Données et disques</a></li></ul></nav>
+<article class="content">
+<h2 id="proxmox-ve-et-cluster">Proxmox VE et cluster</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>Commande ou menu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>État du cluster et du quorum</td>
+<td><code>pvecm status</code> ; <code>pvecm nodes</code></td>
+</tr>
+<tr class="even">
+<td>Stockages</td>
+<td><code>pvesm status</code></td>
+</tr>
+<tr class="odd">
+<td>VM d’un nœud</td>
+<td><code>qm list</code> ; <code>qm config 181</code></td>
+</tr>
+<tr class="even">
+<td>Cloner le modèle</td>
+<td><code>qm clone 9000 180 --name web-ha --full --storage partage --target pve-02</code></td>
+</tr>
+<tr class="odd">
+<td>Paramètres cloud-init</td>
+<td><code>qm set 180 --ipconfig0 ip=10.20.N.80/24,gw=10.20.N.1</code> ; <code>qm cloudinit dump 180 network</code></td>
+</tr>
+<tr class="even">
+<td>Migration à chaud</td>
+<td><code>qm migrate 180 pve-02 --online</code></td>
+</tr>
+<tr class="odd">
+<td>Haute disponibilité</td>
+<td><code>ha-manager add vm:180 --state started</code> ; <code>ha-manager status</code></td>
+</tr>
+<tr class="even">
+<td>Maintenance d’un nœud</td>
+<td><code>ha-manager crm-command node-maintenance enable pve-03</code> (puis <code>disable</code>)</td>
+</tr>
+<tr class="odd">
+<td>Compte et jeton pour OpenTofu</td>
+<td><code>pveum user add tofu@pve</code> ; <code>pveum acl modify /vms --users tofu@pve --roles PVEVMAdmin</code> ; <code>pveum user token add tofu@pve opentofu --privsep 0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="docker-et-compose">Docker et Compose</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>Commande</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lancer, lister, arrêter</td>
+<td><code>docker run -d --name web -p 8085:80 nginx:1.29</code> ; <code>docker ps</code> ; <code>docker rm -f web</code></td>
+</tr>
+<tr class="even">
+<td>Construire une image</td>
+<td><code>docker build -t intranet:1.0 .</code> ; <code>docker build --build-arg APP_VERSION=1.1 -t …:1.1 .</code></td>
+</tr>
+<tr class="odd">
+<td>Couches, contenu</td>
+<td><code>docker history intranet:1.0</code> ; <code>docker inspect intranet:1.0</code></td>
+</tr>
+<tr class="even">
+<td>Journaux, shell</td>
+<td><code>docker logs web</code> ; <code>docker exec -it web sh</code></td>
+</tr>
+<tr class="odd">
+<td>Application Compose</td>
+<td><code>docker compose up -d</code> ; <code>docker compose ps</code> ; <code>docker compose logs base</code> ; <code>docker compose down</code> (garder les volumes)</td>
+</tr>
+<tr class="even">
+<td>Registre</td>
+<td><code>docker tag intranet:1.0 10.20.N.50:5000/hexalog/intranet:1.0</code> ; <code>docker push …</code> ; <code>curl -s http://10.20.N.50:5000/v2/_catalog</code></td>
+</tr>
+<tr class="odd">
+<td>Analyse de vulnérabilités</td>
+<td><code>docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --severity HIGH,CRITICAL intranet:1.0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="kubernetes-kubectl">Kubernetes (kubectl)</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>Commande</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Appliquer, comparer</td>
+<td><code>kubectl apply -f intranet.yaml</code> ; <code>kubectl diff -f intranet.yaml</code></td>
+</tr>
+<tr class="even">
+<td>Observer</td>
+<td><code>kubectl -n hexalog get pods -o wide</code> ; <code>get deploy,rs,svc,pvc</code> ; <code>get events --sort-by=.lastTimestamp</code></td>
+</tr>
+<tr class="odd">
+<td>Diagnostiquer</td>
+<td><code>kubectl -n hexalog describe pod NOM</code> ; <code>logs NOM</code> ; <code>exec -it NOM -- sh</code></td>
+</tr>
+<tr class="even">
+<td>Secret, ConfigMap</td>
+<td><code>kubectl -n hexalog create secret generic NOM --from-literal=cle=valeur</code> ; <code>create configmap NOM --from-file=… --dry-run=client -o yaml</code></td>
+</tr>
+<tr class="odd">
+<td>Mettre à jour, revenir</td>
+<td><code>kubectl -n hexalog set image deployment/intranet web=…:1.1</code> ; <code>rollout status</code> ; <code>rollout history</code> ; <code>rollout undo</code></td>
+</tr>
+<tr class="even">
+<td>Répliques</td>
+<td><code>kubectl -n hexalog scale deployment/intranet --replicas=3</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="opentofu">OpenTofu</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>Commande</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Préparer</td>
+<td><code>tofu init</code> (<code>-upgrade</code> après un ajout de fournisseur) ; <code>tofu fmt</code> ; <code>tofu validate</code></td>
+</tr>
+<tr class="even">
+<td>Planifier, appliquer</td>
+<td><code>tofu plan -out=plan.tfplan</code> ; <code>tofu apply plan.tfplan</code></td>
+</tr>
+<tr class="odd">
+<td>Remplacer une ressource</td>
+<td><code>tofu apply -replace='proxmox_virtual_environment_vm.app["app-02"]'</code></td>
+</tr>
+<tr class="even">
+<td>Cibler (dépannage)</td>
+<td><code>tofu apply -target=…</code> ; <code>tofu destroy -target=…</code></td>
+</tr>
+<tr class="odd">
+<td>État</td>
+<td><code>tofu state list</code> ; <code>tofu state show ADRESSE</code> ; <code>tofu import ADRESSE IDENTIFIANT</code></td>
+</tr>
+<tr class="even">
+<td>Sorties</td>
+<td><code>tofu output</code> ; <code>tofu output -raw base_port</code></td>
+</tr>
+<tr class="odd">
+<td>Secrets</td>
+<td>variables d’environnement <code>TF_VAR_nom</code>, chargées par <code>source ~/.config/hexalog/….env</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ansible">Ansible</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>Commande</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inventaire</td>
+<td><code>ansible-inventory --graph</code></td>
+</tr>
+<tr class="even">
+<td>Commandes ponctuelles</td>
+<td><code>ansible all -m ping</code> ; <code>ansible web -a "uptime"</code> ; <code>ansible all -m apt -a "name=htop" -b</code> ; <code>ansible app-02 -m setup -a "filter=ansible_memtotal_mb"</code></td>
+</tr>
+<tr class="odd">
+<td>Playbook</td>
+<td><code>ansible-playbook site.yml --syntax-check</code> ; <code>--check --diff</code> ; <code>--limit app-01</code></td>
+</tr>
+<tr class="even">
+<td>Coffre</td>
+<td><code>ansible-vault create</code>, <code>view</code>, <code>edit</code>, <code>rekey</code> ; <code>vault_password_file</code> dans <code>ansible.cfg</code></td>
+</tr>
+<tr class="odd">
+<td>Relecture</td>
+<td><code>ansible-lint site.yml</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aws-cli-profil-floci">AWS CLI (profil floci)</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>Commande</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identité, zones</td>
+<td><code>aws sts get-caller-identity</code> ; <code>aws ec2 describe-availability-zones</code></td>
+</tr>
+<tr class="even">
+<td>S3</td>
+<td><code>aws s3 mb s3://…</code> ; <code>aws s3 cp</code> ; <code>aws s3 sync</code> ; <code>aws s3api list-object-versions</code></td>
+</tr>
+<tr class="odd">
+<td>IAM</td>
+<td><code>aws iam create-group</code>, <code>put-group-policy</code>, <code>create-user</code>, <code>add-user-to-group</code> ; <code>aws iam simulate-principal-policy …</code></td>
+</tr>
+<tr class="even">
+<td>EC2</td>
+<td><code>aws ec2 import-key-pair</code> ; <code>run-instances</code> ; <code>describe-instances</code> ; <code>terminate-instances</code></td>
+</tr>
+<tr class="odd">
+<td>ECR</td>
+<td><code>aws ecr get-login-password | docker login --username AWS --password-stdin REGISTRE</code> ; <code>describe-images</code></td>
+</tr>
+<tr class="even">
+<td>ECS, répartiteur</td>
+<td><code>aws ecs describe-services --cluster hexalog --services intranet</code> ; <code>list-tasks</code> ; <code>stop-task</code> ; <code>aws elbv2 describe-target-health</code></td>
+</tr>
+<tr class="odd">
+<td>RDS</td>
+<td><code>aws rds describe-db-instances</code> ; <code>create-db-snapshot</code> ; <code>restore-db-instance-from-db-snapshot</code> ; <code>delete-db-instance</code></td>
+</tr>
+<tr class="even">
+<td>Secrets, clés</td>
+<td><code>aws secretsmanager get-secret-value</code> ; <code>aws kms list-aliases</code></td>
+</tr>
+<tr class="odd">
+<td>Supervision, coûts</td>
+<td><code>aws cloudwatch describe-alarms</code> ; <code>set-alarm-state</code> ; <code>put-metric-data</code> ; <code>aws budgets describe-budgets</code> ; <code>aws resourcegroupstaggingapi get-resources</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="données-et-disques">Données et disques</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>Commande</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exporter, importer une base</td>
+<td><code>mariadb-dump --single-transaction intranet expeditions &gt; fichier.sql</code> ; <code>mariadb -h 127.0.0.1 -P 7001 -u … intranet &lt; fichier.sql</code></td>
+</tr>
+<tr class="even">
+<td>Vérifier l’intégrité</td>
+<td><code>SELECT COUNT(*), MD5(GROUP_CONCAT(reference, client, destination, statut, date_prevue ORDER BY reference)) FROM expeditions</code></td>
+</tr>
+<tr class="odd">
+<td>Convertir un disque de VM</td>
+<td><code>qemu-img info</code> ; <code>qemu-img convert -f qcow2 -O vmdk -o subformat=streamOptimized</code> ; <code>-O vpc -o subformat=fixed,force_size</code> ; <code>-O raw</code></td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="prevnext"><a class="prev" href="cours/s15-evaluation.html" data-seance="15"><span class="dir">‹ Page précédente</span><span class="titre">Séance 15 : Évaluation finale</span></a><a class="next" href="glossaire.html"><span class="dir">Page suivante ›</span><span class="titre">Glossaire</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>
