@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Séance 13 : Azure, GCP et souveraineté | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="AWS n'est pas le seul cloud. Azure et Google Cloud reprennent les mêmes concepts sous d'autres noms et d'autres hiérarchies ; OpenTofu les décrit tous avec le même langage. Choisir un fournisseur, c'e">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-cours">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d'une infrastructure virtualisée</span></a><a class="nav-tp" href="../tp/tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="../tp/tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="../tp/tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="../tp/tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L'infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="../tp/tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="../tp/tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="../tp/tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="../tp/tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="../tp/tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="../tp/tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="../tp/tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="../tp/tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item active" data-seance="13"><a class="nav-link" href="s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="../tp/tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="../tp/tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module E : Exploiter le cloud, multi-cloud</span><span class="sep">›</span><span>Séance 13</span></div>
+<header class="hero">
+  <span class="surtitre">Cours de la séance 13</span>
+  <h1>Azure, Google Cloud, multi-cloud et souveraineté</h1>
+  <p class="lead">AWS n'est pas le seul cloud. Azure et Google Cloud reprennent les mêmes concepts sous d'autres noms et d'autres hiérarchies ; OpenTofu les décrit tous avec le même langage. Choisir un fournisseur, c'est aussi choisir sous quel droit vivent ses données : RGPD, lois extraterritoriales, qualification SecNumCloud, règlement européen sur les données. Le TP écrit la même architecture pour Azure et Google Cloud, et produit une note de recommandation sur la souveraineté.</p>
+  <table class="fiche-seance"><tbody><tr><th>Durée</th><td>4 h</td></tr><tr><th>Prérequis</th><td>séances 8 et 12 (AWS, exploitation du cloud)</td></tr><tr><th>Travaux pratiques</th><td><a href="../tp/tp13-multi-cloud.html" data-seance="13">TP 13 : La même architecture sur Azure et Google Cloud</a></td></tr></tbody></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#objectifs-de-la-séance">Objectifs de la séance</a></li><li><a href="#hierarchies">1. Trois façons d’organiser un compte</a></li><li><a href="#equivalences">2. Mêmes besoins, autres noms</a></li><li><a href="#multicloud">3. Multi-cloud et hybride</a></li><li><a href="#souverainete">4. Souveraineté des données</a></li><li><a href="#à-retenir">5. À retenir</a></li><li><a href="#quiz">Quiz</a></li></ul></nav>
+<article class="content">
+<h2 id="objectifs-de-la-séance">Objectifs de la séance</h2>
+<ul>
+<li>Retrouver dans Azure et Google Cloud les concepts vus sur AWS : organisation, réseau, calcul, stockage, droits.</li>
+<li>Décrire une même architecture pour trois fournisseurs avec OpenTofu ; mesurer ce qui change et ce qui reste.</li>
+<li>Expliquer les raisons et les coûts d’une stratégie multi-cloud ou hybride.</li>
+<li>Situer les enjeux de souveraineté : RGPD, lois extraterritoriales, SecNumCloud, réversibilité.</li>
+</ul>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>30 min</td>
+<td>Cours</td>
+</tr>
+<tr class="even">
+<td>3 h 30</td>
+<td><a data-seance="13" href="../tp/tp13-multi-cloud.html">TP 13 : La même architecture sur Azure et Google Cloud</a></td>
+</tr>
+<tr class="odd">
+<td>Chez vous</td>
+<td>Quiz (10 min)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hierarchies">1. Trois façons d’organiser un compte</h2>
+<div class="diagram"><div class="mermaid-svg"><svg id="mmd0-96440" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 2682.171875px;" viewBox="0 0 2682.171875 156" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd0-96440{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd0-96440 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd0-96440 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd0-96440 .error-icon{fill:#f5f6f8;}#mmd0-96440 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd0-96440 .edge-thickness-normal{stroke-width:1px;}#mmd0-96440 .edge-thickness-thick{stroke-width:3.5px;}#mmd0-96440 .edge-pattern-solid{stroke-dasharray:0;}#mmd0-96440 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd0-96440 .edge-pattern-dashed{stroke-dasharray:3;}#mmd0-96440 .edge-pattern-dotted{stroke-dasharray:2;}#mmd0-96440 .marker{fill:#4a5563;stroke:#4a5563;}#mmd0-96440 .marker.cross{stroke:#4a5563;}#mmd0-96440 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd0-96440 p{margin:0;}#mmd0-96440 .label{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2530;}#mmd0-96440 .cluster-label text{fill:#1f3a5f;}#mmd0-96440 .cluster-label span{color:#1f3a5f;}#mmd0-96440 .cluster-label span p{background-color:transparent;}#mmd0-96440 .label text,#mmd0-96440 span{fill:#1d2530;color:#1d2530;}#mmd0-96440 .node rect,#mmd0-96440 .node circle,#mmd0-96440 .node ellipse,#mmd0-96440 .node polygon,#mmd0-96440 .node path{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1px;}#mmd0-96440 .rough-node .label text,#mmd0-96440 .node .label text,#mmd0-96440 .image-shape .label,#mmd0-96440 .icon-shape .label{text-anchor:middle;}#mmd0-96440 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd0-96440 .rough-node .label,#mmd0-96440 .node .label,#mmd0-96440 .image-shape .label,#mmd0-96440 .icon-shape .label{text-align:center;}#mmd0-96440 .node.clickable{cursor:pointer;}#mmd0-96440 .root .anchor path{fill:#4a5563!important;stroke-width:0;stroke:#4a5563;}#mmd0-96440 .arrowheadPath{fill:#000000;}#mmd0-96440 .edgePath .path{stroke:#4a5563;stroke-width:1px;}#mmd0-96440 .flowchart-link{stroke:#4a5563;fill:none;}#mmd0-96440 .edgeLabel{background-color:#ffffff;text-align:center;}#mmd0-96440 .edgeLabel p{background-color:#ffffff;}#mmd0-96440 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-96440 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd0-96440 .cluster rect{fill:#f5f6f8;stroke:#9aa5b4;stroke-width:1px;}#mmd0-96440 .cluster text{fill:#1f3a5f;}#mmd0-96440 .cluster span{color:#1f3a5f;}#mmd0-96440 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:12px;background:#f5f6f8;border:1px solid #9aa5b4;border-radius:2px;pointer-events:none;z-index:100;}#mmd0-96440 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1d2530;}#mmd0-96440 rect.text{fill:none;stroke-width:0;}#mmd0-96440 .icon-shape,#mmd0-96440 .image-shape{background-color:#ffffff;text-align:center;}#mmd0-96440 .icon-shape p,#mmd0-96440 .image-shape p{background-color:#ffffff;padding:2px;}#mmd0-96440 .icon-shape .label rect,#mmd0-96440 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-96440 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd0-96440 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd0-96440 .node .neo-node{stroke:#1f3a5f;}#mmd0-96440 [data-look="neo"].node rect,#mmd0-96440 [data-look="neo"].cluster rect,#mmd0-96440 [data-look="neo"].node polygon{stroke:url(#mmd0-96440-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-96440 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd0-96440 [data-look="neo"].node path{stroke:url(#mmd0-96440-gradient);stroke-width:1px;}#mmd0-96440 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-96440 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd0-96440 [data-look="neo"].node circle{stroke:url(#mmd0-96440-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-96440 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd0-96440 [data-look="neo"].icon-shape .icon{fill:url(#mmd0-96440-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-96440 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd0-96440-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-96440 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g><marker id="mmd0-96440_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-96440_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-96440_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-96440_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd0-96440_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-96440_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-96440_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-96440_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-96440_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-96440_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-96440_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd0-96440_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g class="root" transform="translate(0, 0)"><g class="clusters"><g class="cluster " id="mmd0-96440-GCP" data-look="classic"><rect style="" x="8" y="8" width="775.359375" height="140"></rect><g class="cluster-label " transform="translate(352.8671875, 8)"><foreignObject width="85.625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Google Cloud</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M180.891,78L218.391,78L251.891,78" id="mmd0-96440-L_O3_F3_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_O3_F3_0" data-points="W3sieCI6MTgwLjg5MDYyNSwieSI6Nzh9LHsieCI6MjE4LjM5MDYyNSwieSI6Nzh9LHsieCI6MjU1Ljg5MDYyNSwieSI6Nzh9XQ==" data-look="classic" marker-end="url(#mmd0-96440_flowchart-v2-pointEnd)"></path><path d="M366.359,78L403.859,78L437.359,78" id="mmd0-96440-L_F3_P3_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_F3_P3_0" data-points="W3sieCI6MzY2LjM1OTM3NSwieSI6Nzh9LHsieCI6NDAzLjg1OTM3NSwieSI6Nzh9LHsieCI6NDQxLjM1OTM3NSwieSI6Nzh9XQ==" data-look="classic" marker-end="url(#mmd0-96440_flowchart-v2-pointEnd)"></path><path d="M540.938,78L578.438,78L611.938,78" id="mmd0-96440-L_P3_R3_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P3_R3_0" data-points="W3sieCI6NTQwLjkzNzUsInkiOjc4fSx7IngiOjU3OC40Mzc1LCJ5Ijo3OH0seyJ4Ijo2MTUuOTM3NSwieSI6Nzh9XQ==" data-look="classic" marker-end="url(#mmd0-96440_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_O3_F3_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_F3_P3_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P3_R3_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="mmd0-96440-flowchart-O3-8" data-look="classic" transform="translate(113.1953125, 78)"><rect class="basic label-container" style="" x="-67.6953125" y="-24.5" width="135.390625" height="49"></rect><g class="label" style="" transform="translate(-39.6953125, -10.5)"><rect></rect><foreignObject width="79.390625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Organisation</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-96440-flowchart-F3-9" data-look="classic" transform="translate(311.125, 78)"><rect class="basic label-container" style="" x="-55.234375" y="-24.5" width="110.46875" height="49"></rect><g class="label" style="" transform="translate(-27.234375, -10.5)"><rect></rect><foreignObject width="54.46875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Dossiers</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-96440-flowchart-P3-10" data-look="classic" transform="translate(491.1484375, 78)"><rect class="basic label-container" style="" x="-49.7890625" y="-24.5" width="99.578125" height="49"></rect><g class="label" style="" transform="translate(-21.7890625, -10.5)"><rect></rect><foreignObject width="43.578125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Projets</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-96440-flowchart-R3-11" data-look="classic" transform="translate(680.8984375, 78)"><rect class="basic label-container" style="" x="-64.9609375" y="-35" width="129.921875" height="70"></rect><g class="label" style="" transform="translate(-36.9609375, -21)"><rect></rect><foreignObject width="73.921875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Ressources<br>(libellés)</p></span></div></foreignObject></g></g></g></g><g class="root" transform="translate(825.359375, 0)"><g class="clusters"><g class="cluster " id="mmd0-96440-AZ" data-look="classic"><rect style="" x="8" y="8" width="1098.96875" height="140"></rect><g class="cluster-label " transform="translate(539.1953125, 8)"><foreignObject width="36.578125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Azure</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M214.344,78L251.844,78L285.344,78" id="mmd0-96440-L_T2_M2_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_T2_M2_0" data-points="W3sieCI6MjE0LjM0Mzc1LCJ5Ijo3OH0seyJ4IjoyNTEuODQzNzUsInkiOjc4fSx7IngiOjI4OS4zNDM3NSwieSI6Nzh9XQ==" data-look="classic" marker-end="url(#mmd0-96440_flowchart-v2-pointEnd)"></path><path d="M442.969,78L480.469,78L513.969,78" id="mmd0-96440-L_M2_S2_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_M2_S2_0" data-points="W3sieCI6NDQyLjk2ODc1LCJ5Ijo3OH0seyJ4Ijo0ODAuNDY4NzUsInkiOjc4fSx7IngiOjUxNy45Njg3NSwieSI6Nzh9XQ==" data-look="classic" marker-end="url(#mmd0-96440_flowchart-v2-pointEnd)"></path><path d="M660.375,78L697.875,78L731.375,78" id="mmd0-96440-L_S2_G2_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S2_G2_0" data-points="W3sieCI6NjYwLjM3NSwieSI6Nzh9LHsieCI6Njk3Ljg3NSwieSI6Nzh9LHsieCI6NzM1LjM3NSwieSI6Nzh9XQ==" data-look="classic" marker-end="url(#mmd0-96440_flowchart-v2-pointEnd)"></path><path d="M864.547,78L902.047,78L935.547,78" id="mmd0-96440-L_G2_R2_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_G2_R2_0" data-points="W3sieCI6ODY0LjU0Njg3NSwieSI6Nzh9LHsieCI6OTAyLjA0Njg3NSwieSI6Nzh9LHsieCI6OTM5LjU0Njg3NSwieSI6Nzh9XQ==" data-look="classic" marker-end="url(#mmd0-96440_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_T2_M2_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_M2_S2_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S2_G2_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_G2_R2_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="mmd0-96440-flowchart-T2-3" data-look="classic" transform="translate(129.921875, 78)"><rect class="basic label-container" style="" x="-84.421875" y="-24.5" width="168.84375" height="49"></rect><g class="label" style="" transform="translate(-56.421875, -10.5)"><rect></rect><foreignObject width="112.84375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Locataire Entra ID</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-96440-flowchart-M2-4" data-look="classic" transform="translate(366.15625, 78)"><rect class="basic label-container" style="" x="-76.8125" y="-35" width="153.625" height="70"></rect><g class="label" style="" transform="translate(-48.8125, -21)"><rect></rect><foreignObject width="97.625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Groupes<br>d'administration</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-96440-flowchart-S2-5" data-look="classic" transform="translate(589.171875, 78)"><rect class="basic label-container" style="" x="-71.203125" y="-24.5" width="142.40625" height="49"></rect><g class="label" style="" transform="translate(-43.203125, -10.5)"><rect></rect><foreignObject width="86.40625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Abonnements</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-96440-flowchart-G2-6" data-look="classic" transform="translate(799.9609375, 78)"><rect class="basic label-container" style="" x="-64.5859375" y="-35" width="129.171875" height="70"></rect><g class="label" style="" transform="translate(-36.5859375, -21)"><rect></rect><foreignObject width="73.171875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Groupes de<br>ressources</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-96440-flowchart-R2-7" data-look="classic" transform="translate(1004.5078125, 78)"><rect class="basic label-container" style="" x="-64.9609375" y="-24.5" width="129.921875" height="49"></rect><g class="label" style="" transform="translate(-36.9609375, -10.5)"><rect></rect><foreignObject width="73.921875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Ressources</p></span></div></foreignObject></g></g></g></g><g class="root" transform="translate(1974.328125, 0)"><g class="clusters"><g class="cluster " id="mmd0-96440-AWS" data-look="classic"><rect style="" x="8" y="8" width="691.84375" height="140"></rect><g class="cluster-label " transform="translate(338.234375, 8)"><foreignObject width="31.375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>AWS</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M180.891,78L218.391,78L251.891,78" id="mmd0-96440-L_O1_C1_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_O1_C1_0" data-points="W3sieCI6MTgwLjg5MDYyNSwieSI6Nzh9LHsieCI6MjE4LjM5MDYyNSwieSI6Nzh9LHsieCI6MjU1Ljg5MDYyNSwieSI6Nzh9XQ==" data-look="classic" marker-end="url(#mmd0-96440_flowchart-v2-pointEnd)"></path><path d="M457.422,78L494.922,78L528.422,78" id="mmd0-96440-L_C1_R1_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C1_R1_0" data-points="W3sieCI6NDU3LjQyMTg3NSwieSI6Nzh9LHsieCI6NDk0LjkyMTg3NSwieSI6Nzh9LHsieCI6NTMyLjQyMTg3NSwieSI6Nzh9XQ==" data-look="classic" marker-end="url(#mmd0-96440_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_O1_C1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_C1_R1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="mmd0-96440-flowchart-O1-0" data-look="classic" transform="translate(113.1953125, 78)"><rect class="basic label-container" style="" x="-67.6953125" y="-24.5" width="135.390625" height="49"></rect><g class="label" style="" transform="translate(-39.6953125, -10.5)"><rect></rect><foreignObject width="79.390625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Organisation</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-96440-flowchart-C1-1" data-look="classic" transform="translate(356.65625, 78)"><rect class="basic label-container" style="" x="-100.765625" y="-35" width="201.53125" height="70"></rect><g class="label" style="" transform="translate(-72.765625, -21)"><rect></rect><foreignObject width="145.53125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Comptes<br>(un par environnement)</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-96440-flowchart-R1-2" data-look="classic" transform="translate(597.3828125, 78)"><rect class="basic label-container" style="" x="-64.9609375" y="-35" width="129.921875" height="70"></rect><g class="label" style="" transform="translate(-36.9609375, -21)"><rect></rect><foreignObject width="73.921875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Ressources<br>(étiquettes)</p></span></div></foreignObject></g></g></g></g></g></g></g><defs><filter id="mmd0-96440-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd0-96440-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd0-96440-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f3a5f" stop-opacity="1"></stop><stop offset="100%" stop-color="#2d6a3e" stop-opacity="1"></stop></linearGradient></svg></div></div>
+<p>Sur Azure, toute ressource appartient à un <strong>groupe de ressources</strong>, que l’on peut supprimer d’un bloc. Sur Google Cloud, le <strong>projet</strong> joue ce rôle, et le réseau VPC est <strong>mondial</strong> (ses sous-réseaux sont régionaux). Les régions de Paris : <code>eu-west-3</code> (AWS), <code>francecentral</code> (Azure), <code>europe-west9</code> (Google Cloud).</p>
+<h2 id="equivalences">2. Mêmes besoins, autres noms</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>AWS</th>
+<th>Azure</th>
+<th>Google Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regrouper et facturer</td>
+<td>compte</td>
+<td>abonnement, groupe de ressources</td>
+<td>projet</td>
+</tr>
+<tr class="even">
+<td>Réseau privé</td>
+<td>VPC (régional)</td>
+<td>VNet (régional)</td>
+<td>VPC (mondial)</td>
+</tr>
+<tr class="odd">
+<td>Filtrage</td>
+<td>groupe de sécurité</td>
+<td>NSG (attaché au sous-réseau ou à la carte)</td>
+<td>règles de pare-feu du VPC (par étiquette réseau)</td>
+</tr>
+<tr class="even">
+<td>VM</td>
+<td>EC2</td>
+<td>Virtual Machines</td>
+<td>Compute Engine</td>
+</tr>
+<tr class="odd">
+<td>Stockage objet</td>
+<td>seau S3</td>
+<td>compte de stockage, conteneur Blob</td>
+<td>seau Cloud Storage</td>
+</tr>
+<tr class="even">
+<td>Base MariaDB/MySQL</td>
+<td>RDS</td>
+<td>Database for MySQL (serveur flexible)</td>
+<td>Cloud SQL</td>
+</tr>
+<tr class="odd">
+<td>Kubernetes géré</td>
+<td>EKS</td>
+<td>AKS</td>
+<td>GKE</td>
+</tr>
+<tr class="even">
+<td>Identités</td>
+<td>IAM</td>
+<td>Entra ID + RBAC</td>
+<td>IAM (comptes de service)</td>
+</tr>
+<tr class="odd">
+<td>Fournisseur OpenTofu</td>
+<td><code>hashicorp/aws</code></td>
+<td><code>hashicorp/azurerm</code></td>
+<td><code>hashicorp/google</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Avec OpenTofu, le <strong>langage</strong>, le <strong>cycle</strong> (<code>plan</code>, <code>apply</code>), l’<strong>état</strong> et les <strong>bonnes pratiques</strong> sont identiques ; changent le fournisseur, les noms de ressources et quelques notions (le NSG, le VPC mondial). Migrer de cloud, c’est réécrire le code d’infrastructure, pas réapprendre le métier. Ce qui est <strong>portable</strong> sans réécriture : l’image de conteneur, le code de l’application, les rôles Ansible, les données (export SQL, fichiers).</p>
+<h2 id="multicloud">3. Multi-cloud et hybride</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Stratégie</th>
+<th>Raisons</th>
+<th>Ce que ça coûte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Hybride</strong> (site + cloud)</td>
+<td>données à garder sur site, existant amorti, débordement vers le cloud</td>
+<td>réseau entre les deux (VPN, liaison dédiée), deux modes d’exploitation</td>
+</tr>
+<tr class="even">
+<td><strong>Multi-cloud</strong> (plusieurs fournisseurs)</td>
+<td>éviter la dépendance, meilleur service de chacun, exigence réglementaire, rachat d’entreprise</td>
+<td>compétences multiples, outils communs, sécurité à tenir partout, trafic entre clouds payant</td>
+</tr>
+</tbody>
+</table></div>
+<p>Outils qui rendent le multi-cloud praticable : OpenTofu, Kubernetes (même plateforme partout), Ansible, une supervision et une gestion des identités centralisées. Pour une PME comme Hexalog, le multi-cloud complet est rarement justifié ; une <strong>réversibilité préparée</strong> l’est toujours.</p>
+<h2 id="souverainete">4. Souveraineté des données</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Sujet</th>
+<th>Ce qu’il faut savoir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>RGPD</strong></td>
+<td>données personnelles : base légale, sécurité, sous-traitant encadré par contrat, transferts hors de l’UE encadrés</td>
+</tr>
+<tr class="even">
+<td><strong>Lois extraterritoriales</strong></td>
+<td>un fournisseur soumis au droit d’un pays tiers peut être contraint de communiquer des données, même stockées en Europe (par exemple le <em>Cloud Act</em> et la section 702 du <em>FISA</em> aux États-Unis)</td>
+</tr>
+<tr class="odd">
+<td><strong>SecNumCloud</strong></td>
+<td>qualification de l’ANSSI pour les offres cloud : exigences techniques fortes, et protection contre les lois extraterritoriales (version 3.2) ; liste des offres qualifiées publiée par l’ANSSI ; attendue pour les données sensibles des administrations et des opérateurs d’importance vitale</td>
+</tr>
+<tr class="even">
+<td><strong>Règlement européen sur les données</strong> (<em>Data Act</em>)</td>
+<td>facilite le changement de fournisseur de cloud : obligations de portabilité, et suppression progressive des frais de changement de fournisseur</td>
+</tr>
+<tr class="odd">
+<td><strong>Chiffrement</strong></td>
+<td>des clés maîtrisées par le client (clés externes, module matériel) réduisent l’accès du fournisseur aux données, sans tout régler : les métadonnées et les données en cours de traitement restent exposées</td>
+</tr>
+</tbody>
+</table></div>
+<p>Démarche : classer les données (publiques, internes, personnelles, sensibles), choisir le niveau d’hébergement par classe, préférer des formats et services standards, prévoir contractuellement la restitution des données, et documenter le choix.</p>
+<h2 id="à-retenir">5. À retenir</h2>
+<div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
+<ul>
+<li>Hiérarchies : compte (AWS), abonnement et groupe de ressources (Azure), projet (Google Cloud) ; VPC mondial chez Google.</li>
+<li>Mêmes concepts, autres noms ; OpenTofu : même langage, autres fournisseurs et ressources.</li>
+<li>Portable : conteneurs, code, rôles Ansible, données ; à réécrire : l’infrastructure.</li>
+<li>Hybride et multi-cloud : raisons réelles, coûts réels ; la réversibilité préparée suffit souvent.</li>
+<li>Souveraineté : RGPD, lois extraterritoriales, SecNumCloud (liste de l’ANSSI), <em>Data Act</em>, chiffrement avec clés maîtrisées ; classer les données pour décider.</li>
+</ul>
+</div></div>
+<h2 id="quiz">Quiz</h2>
+<ol type="1">
+<li>Quel est l’équivalent Azure d’un groupe de sécurité AWS ? Et dans Google Cloud ?</li>
+<li>Qu’est-ce qu’un groupe de ressources Azure, et pourquoi est-ce pratique pour un TP ou un projet ?</li>
+<li>Quelle particularité a le réseau VPC de Google Cloud par rapport à celui d’AWS ?</li>
+<li>Dans votre code OpenTofu, qu’est-ce qui change quand on passe d’AWS à Azure ? Qu’est-ce qui reste ?</li>
+<li>Citez deux bonnes raisons d’adopter une stratégie multi-cloud, et deux inconvénients.</li>
+<li>Les données d’Hexalog sont stockées dans la région de Paris d’un fournisseur américain. Sont-elles hors d’atteinte du droit américain ? Expliquez.</li>
+<li>Qu’apporte la qualification SecNumCloud ? Où trouver la liste des offres qualifiées ?</li>
+<li>Le chiffrement avec une clé gérée par le client suffit-il à garantir la souveraineté ? Pourquoi ?</li>
+<li>Qu’apporte le règlement européen sur les données (<em>Data Act</em>) à un client qui veut changer de fournisseur ?</li>
+<li>Quelle démarche proposez-vous à Hexalog pour décider où héberger chaque type de données ?</li>
+</ol>
+<details>
+<summary>
+Voir la correction
+</summary>
+<ol type="1">
+<li>Azure : groupe de sécurité réseau (NSG). Google Cloud : règles de pare-feu du VPC.</li>
+<li>Un conteneur logique qui regroupe des ressources d’un même projet ; on peut tout supprimer d’un coup, attribuer des droits et suivre les coûts à ce niveau.</li>
+<li>Il est mondial : un seul VPC s’étend sur toutes les régions, ses sous-réseaux sont régionaux.</li>
+<li>Changent : le fournisseur, les types et attributs de ressources, certaines notions (groupe de ressources, NSG). Restent : le langage, le cycle <code>plan</code>/<code>apply</code>, l’état, les variables, les bonnes pratiques et l’architecture.</li>
+<li>Raisons : éviter la dépendance à un fournisseur, utiliser le meilleur service de chacun, exigence réglementaire. Inconvénients : compétences et outils multipliés, sécurité plus difficile à tenir, trafic entre clouds payant.</li>
+<li>Non : un fournisseur soumis au droit américain peut être contraint de communiquer des données même stockées en Europe (Cloud Act, FISA). La localisation ne suffit pas.</li>
+<li>Un niveau de sécurité élevé vérifié par l’ANSSI, et une protection contre les lois extraterritoriales. La liste est publiée sur le site de l’ANSSI.</li>
+<li>Non : il protège les données stockées, mais les données traitées en clair, les métadonnées et le service lui-même restent chez le fournisseur ; le cadre juridique compte aussi.</li>
+<li>Des obligations de portabilité et d’assistance au changement, et la suppression progressive des frais de changement de fournisseur.</li>
+<li>Classer les données (publiques, internes, personnelles, sensibles), fixer pour chaque classe les exigences d’hébergement, choisir le fournisseur et le service en conséquence, prévoir la réversibilité, et documenter.</li>
+</ol>
+</details>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../tp/tp12-exploiter-cloud.html" data-seance="12"><span class="dir">‹ Page précédente</span><span class="titre">TP 12 : Exploiter et sécuriser l'intranet dans AWS</span></a><a class="next" href="../tp/tp13-multi-cloud.html" data-seance="13"><span class="dir">Page suivante ›</span><span class="titre">TP 13 : La même architecture sur Azure et Google Cloud</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+
+
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Séance 15 : Évaluation finale | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="La dernière séance reprend le format du titre professionnel : un questionnaire professionnel sur une documentation technique, une mise en situation sur votre infrastructure, et, pendant celle-ci, la p">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-cours">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d&#x27;une infrastructure virtualisée</span></a><a class="nav-tp" href="../tp/tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="../tp/tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="../tp/tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="../tp/tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L&#x27;infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="../tp/tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="../tp/tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="../tp/tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="../tp/tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="../tp/tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="../tp/tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="../tp/tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="../tp/tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="../tp/tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="../tp/tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item active" data-seance="15"><a class="nav-link" href="s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module F : Synthèse et évaluation</span><span class="sep">›</span><span>Séance 15</span></div>
+<header class="hero">
+  <span class="surtitre">Cours de la séance 15</span>
+  <h1>Évaluation finale</h1>
+  <p class="lead">La dernière séance reprend le format du titre professionnel : un questionnaire professionnel sur une documentation technique, une mise en situation sur votre infrastructure, et, pendant celle-ci, la présentation de votre projet suivie d'un entretien technique. Cette page présente le déroulement, ce qui est évalué et une fiche de révision.</p>
+  <table class="fiche-seance"><tr><th>Durée</th><td>4 h</td></tr><tr><th>Prérequis</th><td>séances 1 à 14 ; lab dans l&#x27;état des snapshots 14-final ; dépôt ~/hexalog à jour</td></tr></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#déroulement">Déroulement</a></li><li><a href="#le-questionnaire-professionnel">Le questionnaire professionnel</a></li><li><a href="#la-présentation-et-lentretien">La présentation et l’entretien</a></li><li><a href="#ce-qui-est-évalué">Ce qui est évalué</a></li><li><a href="#fiche-de-révision">Fiche de révision</a></li></ul></nav>
+<article class="content">
+<h2 id="déroulement">Déroulement</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15 min</td>
+<td>Vérification que chaque lab démarre depuis <code>14-final</code>, questions</td>
+</tr>
+<tr class="even">
+<td>30 min</td>
+<td>Partie 1 : questionnaire professionnel, sans document (4 points)</td>
+</tr>
+<tr class="odd">
+<td>3 h</td>
+<td>Partie 2 : mise en situation sur votre infrastructure (10 points) ; pendant ce temps, chacun passe à son tour la partie 3</td>
+</tr>
+<tr class="even">
+<td>20 min par personne</td>
+<td>Partie 3 : présentation du projet (10 min) et entretien technique (10 min) (6 points)</td>
+</tr>
+<tr class="odd">
+<td>15 min</td>
+<td>Bilan du bloc</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le sujet précise les documents autorisés et le barème. Pendant la partie 2, vous travaillez comme une équipe d’exploitation : chaque action importante est notée et datée dans <code>docs/journal-evaluation.md</code>, et tout changement est tracé.</p>
+<h2 id="le-questionnaire-professionnel">Le questionnaire professionnel</h2>
+<p>Sur le modèle du titre : une page de documentation technique sur un outil ou un service du bloc, deux questions à choix unique, deux questions ouvertes auxquelles vous répondez en deux ou trois phrases. Entraînement : TP 14, partie E.</p>
+<h2 id="la-présentation-et-lentretien">La présentation et l’entretien</h2>
+<p>Vous présentez votre projet « migration de l’intranet d’Hexalog » en 10 minutes, avec votre dossier de conception, votre dossier technique et votre dépôt comme supports ; une démonstration courte est bienvenue. L’entretien technique porte sur vos choix, sur ce que vous avez réalisé, et sur des situations voisines (« et si… »). Préparez-vous avec la grille du TP 14, partie D.</p>
+<h2 id="ce-qui-est-évalué">Ce qui est évalué</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Axe</th>
+<th>Vous devez savoir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Administrer une infrastructure virtualisée</td>
+<td>cluster, stockage partagé, migration à chaud, haute disponibilité ; conteneurs, registre, Kubernetes ; ressources cloud</td>
+</tr>
+<tr class="even">
+<td>2. Automatiser</td>
+<td>écrire, relire et appliquer du code OpenTofu ; écrire des rôles Ansible idempotents ; protéger les secrets ; reconstruire</td>
+</tr>
+<tr class="odd">
+<td>3. Concevoir</td>
+<td>traduire un besoin en exigences ; comparer des solutions ; chiffrer un TCO ; intégrer sécurité, continuité, RGPD</td>
+</tr>
+<tr class="even">
+<td>4. Mettre en production</td>
+<td>demande de changement, plan, recette, retour arrière, documentation, transfert de compétences</td>
+</tr>
+<tr class="odd">
+<td>5. Exploiter et sécuriser le cloud</td>
+<td>droits, chiffrement, secrets, alarmes, coûts, sauvegarde et restauration, réversibilité</td>
+</tr>
+<tr class="even">
+<td>6. Communiquer</td>
+<td>présenter et justifier à l’oral ; exploiter une documentation technique</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fiche-de-révision">Fiche de révision</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Séance</th>
+<th>L’essentiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1, 2</td>
+<td>Hyperviseurs de type 1 ; stockage DAS, NAS, SAN, hyperconvergé ; quorum (majorité stricte), isolement ; stockage partagé indispensable à la migration à chaud et à la HA ; la HA redémarre, elle ne supprime pas la coupure</td>
+</tr>
+<tr class="even">
+<td>3, 4</td>
+<td>Image (couches, Dockerfile), conteneur, volume, Compose ; registre et étiquettes ; pas de secret dans l’image ; Kubernetes : Pod, Deployment, Service, ConfigMap, Secret (encodé, pas chiffré), sondes, mise à jour progressive, <code>rollout undo</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Déclaratif, idempotent ; <code>plan</code> relu avant <code>apply</code> (<code>+</code>, <code>~</code>, <code>-</code>, <code>-/+</code>) ; état hors de Git, verrouillé, chiffrable ; dérive ; jeton à moindre privilège</td>
+</tr>
+<tr class="even">
+<td>6, 7</td>
+<td>Inventaire, module, playbook, handler, <code>--check --diff</code> ; rôles (<code>defaults</code>, <code>tasks</code>, <code>templates</code>, <code>handlers</code>) ; Vault ; OpenTofu crée et écrit l’inventaire, Ansible configure</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Régions et zones ; responsabilité partagée ; VPC (public : route vers la passerelle Internet) ; groupes de sécurité ; IAM (refus par défaut, <code>Deny</code> prioritaire, rôles) ; coûts à l’usage</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>Exigences mesurables, RTO, RPO ; 7 R ; grille pondérée ; TCO sur 3 ans ; ANSSI, SecNumCloud, RGPD, RGAA, éco-conception ; planning, risques</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>VM : formats et import ; conteneurs : registre, étiquettes immuables ; données : export, synchronisation finale, réplication, vérification par empreinte ; bascule big bang, progressive, bleu-vert</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>RFC, CAB, types de changements ; plan minuté avec critères ; go / no go écrit à l’avance ; recette à quatre niveaux, PV ; retour arrière essayé ; transfert de compétences</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>Gestionnaire de secrets et rôle d’exécution ; KMS ; droits des exploitants ; CloudTrail ; alarmes ; budgets, étiquettes ; restauration testée ; réversibilité</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>Équivalences AWS, Azure, Google Cloud ; ce qui est portable ; hybride et multi-cloud ; RGPD, lois extraterritoriales, SecNumCloud, <em>Data Act</em></td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../tp/tp14-synthese.html" data-seance="14"><span class="dir">‹ Page précédente</span><span class="titre">TP 14 : Tout reconstruire, documenter, présenter</span></a><a class="next" href="../memo.html"><span class="dir">Page suivante ›</span><span class="titre">Aide-mémoire des commandes</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+</body>
+</html>

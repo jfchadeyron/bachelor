@@ -1,7 +1,7 @@
 {
-  "commentaire": "Date de chaque séance (AAAA-MM-JJ), du 14 juin au 2 juillet 2027. Le cours et le TP d'une séance sont mis en ligne tôt le matin de sa date (heure de Paris), avec en plus « avance » séance(s) suivante(s) : avec 1, la séance suivante est toujours déjà en ligne.",
+  "commentaire": "Date de chaque séance (AAAA-MM-JJ), du 14 juin au 2 juillet 2027. Le cours et le TP d'une séance sont mis en ligne tôt le matin de sa date (heure de Paris), avec en plus « avance » séance(s) suivante(s) : avec 1, la séance suivante est toujours déjà en ligne. Vérification : « avance » est à 15 pour que tout soit visible ; la remettre à 1 avant le début du bloc.",
   "provisoire": false,
-  "avance": 1,
+  "avance": 15,
   "seances": [
     {
       "numero": 1,

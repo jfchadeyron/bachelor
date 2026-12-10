@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP 8 : Prendre en main AWS (émulé) | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Vous installez l'émulateur Floci et la ligne de commande AWS sur le poste de contrôle. Vous créez un stockage objet, un utilisateur aux droits limités dont vous vérifiez les permissions, une instance ">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-tp">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="../cours/s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d'une infrastructure virtualisée</span></a><a class="nav-tp" href="tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="../cours/s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="../cours/s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="../cours/s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="../cours/s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L'infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="../cours/s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="../cours/s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item active" data-seance="8"><a class="nav-link" href="../cours/s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp active" href="tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="../cours/s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="../cours/s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="../cours/s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="../cours/s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="../cours/s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="../cours/s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="../cours/s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module D : Concevoir et migrer vers le cloud</span><span class="sep">›</span><a href="../cours/s08-cloud-public.html" data-seance="8">Séance 8</a><span class="sep">›</span><span>Travaux pratiques</span></div>
+<header class="hero">
+  <span class="surtitre">Travaux pratiques de la séance 8</span>
+  <h1>TP 8 : Prendre en main AWS (émulé)</h1>
+  <p class="lead">Vous installez l'émulateur Floci et la ligne de commande AWS sur le poste de contrôle. Vous créez un stockage objet, un utilisateur aux droits limités dont vous vérifiez les permissions, une instance EC2, puis le réseau cible d'Hexalog (VPC sur deux zones) en OpenTofu. Enfin, vous chiffrez l'architecture cible avec le simulateur de prix officiel.</p>
+  <table class="fiche-seance"><tbody><tr><th>Durée</th><td>3 h 30</td></tr><tr><th>Machines virtuelles</th><td>ctl-lnx-01, votre PC</td></tr><tr><th>Cours associé</th><td><a href="../cours/s08-cloud-public.html" data-seance="8">Séance 8 : Le cloud public : AWS, Azure, GCP</a></td></tr></tbody></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#contexte">Contexte</a></li><li><a href="#ce-que-vous-construisez">Ce que vous construisez</a></li><li><a href="#partie-a.-installer-la-ligne-de-commande-aws-15-min">Partie A. Installer la ligne de commande AWS (15 min)</a></li><li><a href="#partie-b.-démarrer-lémulateur-20-min">Partie B. Démarrer l’émulateur (20 min)</a></li><li><a href="#partie-c.-le-stockage-objet-s3-25-min">Partie C. Le stockage objet : S3 (25 min)</a></li><li><a href="#partie-d.-iam-le-moindre-privilège-vérifié-30-min">Partie D. IAM : le moindre privilège, vérifié (30 min)</a></li><li><a href="#partie-e.-une-instance-ec2-25-min">Partie E. Une instance EC2 (25 min)</a></li><li><a href="#partie-f.-le-réseau-dhexalog-en-opentofu-40-min">Partie F. Le réseau d’Hexalog en OpenTofu (40 min)</a></li><li><a href="#partie-g.-combien-cela-coûterait-il-30-min">Partie G. Combien cela coûterait-il ? (30 min)</a></li><li><a href="#partie-h.-enregistrer-10-min">Partie H. Enregistrer (10 min)</a></li><li><a href="#partie-i.-les-vraies-consoles-facultatif-chez-vous">Partie I. Les vraies consoles (facultatif, chez vous)</a></li><li><a href="#vérifications">Vérifications</a></li><li><a href="#questions">Questions</a></li><li><a href="#dépannage">Dépannage</a></li></ul></nav>
+<article class="content">
+<h2 id="contexte">Contexte</h2>
+<p>Hexalog envisage d’héberger son intranet chez AWS, dans la région de Paris. Avant de concevoir la migration (séance 9), l’équipe doit savoir manipuler le cloud : ses identités, son stockage, son réseau, ses machines, et ce qu’il coûte. Comme aucun compte payant n’est disponible, l’API d’AWS est <strong>émulée</strong> sur ctl-lnx-01 : les commandes et le code sont ceux du vrai AWS, seule l’adresse d’accès change.</p>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Organisation</strong></p>
+<p><strong>Socle</strong> : parties A à H. <strong>Facultatif</strong> : partie I. Allumez sup-lnx-01 et ctl-lnx-01 ; les nœuds du cluster restent éteints.</p>
+</div></div>
+<h2 id="ce-que-vous-construisez">Ce que vous construisez</h2>
+<div class="diagram"><div class="mermaid-svg"><svg id="mmd0-223469" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 798.046875px;" viewBox="0 0 798.046875 885.2656860351562" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd0-223469{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd0-223469 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd0-223469 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd0-223469 .error-icon{fill:#f5f6f8;}#mmd0-223469 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd0-223469 .edge-thickness-normal{stroke-width:1px;}#mmd0-223469 .edge-thickness-thick{stroke-width:3.5px;}#mmd0-223469 .edge-pattern-solid{stroke-dasharray:0;}#mmd0-223469 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd0-223469 .edge-pattern-dashed{stroke-dasharray:3;}#mmd0-223469 .edge-pattern-dotted{stroke-dasharray:2;}#mmd0-223469 .marker{fill:#4a5563;stroke:#4a5563;}#mmd0-223469 .marker.cross{stroke:#4a5563;}#mmd0-223469 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd0-223469 p{margin:0;}#mmd0-223469 .label{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2530;}#mmd0-223469 .cluster-label text{fill:#1f3a5f;}#mmd0-223469 .cluster-label span{color:#1f3a5f;}#mmd0-223469 .cluster-label span p{background-color:transparent;}#mmd0-223469 .label text,#mmd0-223469 span{fill:#1d2530;color:#1d2530;}#mmd0-223469 .node rect,#mmd0-223469 .node circle,#mmd0-223469 .node ellipse,#mmd0-223469 .node polygon,#mmd0-223469 .node path{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1px;}#mmd0-223469 .rough-node .label text,#mmd0-223469 .node .label text,#mmd0-223469 .image-shape .label,#mmd0-223469 .icon-shape .label{text-anchor:middle;}#mmd0-223469 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd0-223469 .rough-node .label,#mmd0-223469 .node .label,#mmd0-223469 .image-shape .label,#mmd0-223469 .icon-shape .label{text-align:center;}#mmd0-223469 .node.clickable{cursor:pointer;}#mmd0-223469 .root .anchor path{fill:#4a5563!important;stroke-width:0;stroke:#4a5563;}#mmd0-223469 .arrowheadPath{fill:#000000;}#mmd0-223469 .edgePath .path{stroke:#4a5563;stroke-width:1px;}#mmd0-223469 .flowchart-link{stroke:#4a5563;fill:none;}#mmd0-223469 .edgeLabel{background-color:#ffffff;text-align:center;}#mmd0-223469 .edgeLabel p{background-color:#ffffff;}#mmd0-223469 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-223469 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd0-223469 .cluster rect{fill:#f5f6f8;stroke:#9aa5b4;stroke-width:1px;}#mmd0-223469 .cluster text{fill:#1f3a5f;}#mmd0-223469 .cluster span{color:#1f3a5f;}#mmd0-223469 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:12px;background:#f5f6f8;border:1px solid #9aa5b4;border-radius:2px;pointer-events:none;z-index:100;}#mmd0-223469 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1d2530;}#mmd0-223469 rect.text{fill:none;stroke-width:0;}#mmd0-223469 .icon-shape,#mmd0-223469 .image-shape{background-color:#ffffff;text-align:center;}#mmd0-223469 .icon-shape p,#mmd0-223469 .image-shape p{background-color:#ffffff;padding:2px;}#mmd0-223469 .icon-shape .label rect,#mmd0-223469 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-223469 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd0-223469 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd0-223469 .node .neo-node{stroke:#1f3a5f;}#mmd0-223469 [data-look="neo"].node rect,#mmd0-223469 [data-look="neo"].cluster rect,#mmd0-223469 [data-look="neo"].node polygon{stroke:url(#mmd0-223469-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd0-223469 [data-look="neo"].node path{stroke:url(#mmd0-223469-gradient);stroke-width:1px;}#mmd0-223469 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd0-223469 [data-look="neo"].node circle{stroke:url(#mmd0-223469-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd0-223469 [data-look="neo"].icon-shape .icon{fill:url(#mmd0-223469-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd0-223469-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g><marker id="mmd0-223469_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd0-223469_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-223469_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-223469_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-223469_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-223469_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd0-223469_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M339.523,842.266L526.969,842.266L579.875,842.266" id="mmd0-223469-L_PC_D_0" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_PC_D_0" data-points="W3sieCI6MzM5LjUyMzQzNzUsInkiOjg0Mi4yNjU2ODYwMzUxNTYyfSx7IngiOjUyNi45Njg3NSwieSI6ODQyLjI2NTY4NjAzNTE1NjJ9LHsieCI6NTgzLjg3NSwieSI6ODQyLjI2NTY4NjAzNTE1NjJ9XQ==" data-look="classic" marker-end="url(#mmd0-223469_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(526.96875, 842.2656860351562)"><g class="label" data-id="L_PC_D_0" transform="translate(-31.90625, -10.5)"><foreignObject width="63.8125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>estimation</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="root" transform="translate(0, 0)"><g class="clusters"><g class="cluster " id="mmd0-223469-CTL" data-look="classic"><rect style="" x="8" y="8" width="462.0625" height="749.2656860351562"></rect><g class="cluster-label " transform="translate(194.6796875, 8)"><foreignObject width="88.703125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>ctl-lnx-01 · .50</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M144.828,115.5L144.828,153L154.908,186.668" id="mmd0-223469-L_CLI_F_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CLI_F_0" data-points="W3sieCI6MTQ0LjgyODEyNSwieSI6MTE1LjV9LHsieCI6MTQ0LjgyODEyNSwieSI6MTUzfSx7IngiOjE1Ni4wNTQ5NDg3ODI2MTg4NSwieSI6MTkwLjV9XQ==" data-look="classic" marker-end="url(#mmd0-223469_flowchart-v2-pointEnd)"></path><path d="M325.734,115.5L325.734,153L315.655,186.668" id="mmd0-223469-L_TOFU_F_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TOFU_F_0" data-points="W3sieCI6MzI1LjczNDM3NSwieSI6MTE1LjV9LHsieCI6MzI1LjczNDM3NSwieSI6MTUzfSx7IngiOjMxNC41MDc1NTEyMTczODExNSwieSI6MTkwLjV9XQ==" data-look="classic" marker-end="url(#mmd0-223469_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_CLI_F_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_TOFU_F_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="root" transform="translate(81.578125, 182.5)"><g class="clusters"><g class="cluster " id="mmd0-223469-F" data-look="classic"><rect style="" x="8" y="8" width="291.40625" height="529.2657165527344"></rect><g class="cluster-label " transform="translate(96.7734375, 8)"><foreignObject width="113.859375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Floci : AWS émulé<br>127.0.0.1:4566</p></span></div></foreignObject></g></g></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g class="node default  " id="mmd0-223469-flowchart-S3-4" data-look="classic" transform="translate(153.703125, 92.63285827636719)"><path d="M0,14.42190723012641 a85.2109375,14.42190723012641 0,0,0 170.421875,0 a85.2109375,14.42190723012641 0,0,0 -170.421875,0 l0,70.42190723012641 a85.2109375,14.42190723012641 0,0,0 170.421875,0 l0,-70.42190723012641" class="basic label-container outer-path" style="" label-offset-y="14.42190723012641" transform="translate(-85.2109375, -49.63286084518961)"></path><g class="label" style="" transform="translate(-78.2109375, -11.666666666666666)"><rect></rect><foreignObject width="156.421875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>S3<br>hexalog-documents-etuN</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-IAM-5" data-look="classic" transform="translate(153.703125, 227.26571655273438)"><rect class="basic label-container" style="" x="-80.9140625" y="-35" width="161.828125" height="70"></rect><g class="label" style="" transform="translate(-52.9140625, -21)"><rect></rect><foreignObject width="105.828125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>IAM<br>utilisateur lecteur</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-VPC-6" data-look="classic" transform="translate(153.703125, 347.2657165527344)"><rect class="basic label-container" style="" x="-95.703125" y="-35" width="191.40625" height="70"></rect><g class="label" style="" transform="translate(-67.703125, -21)"><rect></rect><foreignObject width="135.40625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>VPC hexalog<br>2 zones, public / privé</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-EC2-7" data-look="classic" transform="translate(153.703125, 467.2657165527344)"><rect class="basic label-container" style="" x="-73.53125" y="-35" width="147.0625" height="70"></rect><g class="label" style="" transform="translate(-45.53125, -21)"><rect></rect><foreignObject width="91.0625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>EC2<br>(un conteneur)</p></span></div></foreignObject></g></g></g></g><g class="node default  " id="mmd0-223469-flowchart-CLI-0" data-look="classic" transform="translate(144.828125, 80.5)"><rect class="basic label-container" style="" x="-57.953125" y="-35" width="115.90625" height="70"></rect><g class="label" style="" transform="translate(-29.953125, -21)"><rect></rect><foreignObject width="59.90625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>aws (CLI)<br>profil floci</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-TOFU-2" data-look="classic" transform="translate(325.734375, 80.5)"><rect class="basic label-container" style="" x="-72.953125" y="-35" width="145.90625" height="70"></rect><g class="label" style="" transform="translate(-44.953125, -21)"><rect></rect><foreignObject width="89.90625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>tofu<br>~/hexalog/aws</p></span></div></foreignObject></g></g></g></g><g class="node default  " id="mmd0-223469-flowchart-PC-8" data-look="classic" transform="translate(239.03125, 842.2656860351562)"><rect class="basic label-container" style="" x="-100.4921875" y="-35" width="200.984375" height="70"></rect><g class="label" style="" transform="translate(-72.4921875, -21)"><rect></rect><foreignObject width="144.984375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Votre PC<br>simulateur de prix AWS</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-D-9" data-look="classic" transform="translate(686.9609375, 842.2656860351562)"><rect class="basic label-container" style="" x="-103.0859375" y="-24.5" width="206.171875" height="49"></rect><g class="label" style="" transform="translate(-75.0859375, -10.5)"><rect></rect><foreignObject width="150.171875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>docs/estimation-aws.md</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd0-223469-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd0-223469-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd0-223469-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f3a5f" stop-opacity="1"></stop><stop offset="100%" stop-color="#2d6a3e" stop-opacity="1"></stop></linearGradient></svg></div></div>
+<h2 id="partie-a.-installer-la-ligne-de-commande-aws-15-min">Partie A. Installer la ligne de commande AWS (15 min)</h2>
+<p>L’AWS CLI s’installe avec le programme d’installation officiel d’AWS :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> unzip mariadb-client jq</span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="bu">cd</span> /tmp</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> <span class="st">"https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip"</span> <span class="at">-o</span> awscliv2.zip</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="fu">unzip</span> <span class="at">-q</span> awscliv2.zip <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> ./aws/install</span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> awscliv2.zip aws</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a><span class="ex">aws</span> <span class="at">--version</span></span></code></pre></div></div>
+<h2 id="partie-b.-démarrer-lémulateur-20-min">Partie B. Démarrer l’émulateur (20 min)</h2>
+<ol type="1">
+<li>Floci tourne dans un conteneur. Il lance lui-même d’autres conteneurs pour les services qui exécutent quelque chose (bases RDS, instances EC2, tâches ECS) : il a donc besoin du socket de Docker.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/floci <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/floci</span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="fu">nano</span> compose.yaml</span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/floci/compose.yaml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="co"># Émulateur du cloud AWS (Floci) : API, bases RDS, répartiteur de charge</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="at">  </span><span class="fu">floci</span><span class="kw">:</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> floci/floci:2.6.0</span></span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> floci</span></span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"127.0.0.1:4566:4566"</span><span class="co">           # API d'AWS : poste de contrôle seulement</span></span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"127.0.0.1:7001-7010:7001-7010"</span><span class="co"> # bases RDS : poste de contrôle seulement</span></span>
+<span id="cb4-10"><a aria-hidden="true" href="#cb4-10" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"8090:8090"</span><span class="co">                     # répartiteur de charge : l'entrée publique</span></span>
+<span id="cb4-11"><a aria-hidden="true" href="#cb4-11" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb4-12"><a aria-hidden="true" href="#cb4-12" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> /var/run/docker.sock:/var/run/docker.sock</span></span>
+<span id="cb4-13"><a aria-hidden="true" href="#cb4-13" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> donnees:/app/data</span></span>
+<span id="cb4-14"><a aria-hidden="true" href="#cb4-14" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb4-15"><a aria-hidden="true" href="#cb4-15" tabindex="-1"></a><span class="at">      </span><span class="fu">FLOCI_STORAGE_MODE</span><span class="kw">:</span><span class="at"> persistent</span></span>
+<span id="cb4-16"><a aria-hidden="true" href="#cb4-16" tabindex="-1"></a><span class="at">      </span><span class="fu">FLOCI_STORAGE_PERSISTENT_PATH</span><span class="kw">:</span><span class="at"> /app/data</span></span>
+<span id="cb4-17"><a aria-hidden="true" href="#cb4-17" tabindex="-1"></a><span class="at">      </span><span class="fu">FLOCI_SERVICES_DOCKER_NETWORK</span><span class="kw">:</span><span class="at"> floci</span></span>
+<span id="cb4-18"><a aria-hidden="true" href="#cb4-18" tabindex="-1"></a></span>
+<span id="cb4-19"><a aria-hidden="true" href="#cb4-19" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb4-20"><a aria-hidden="true" href="#cb4-20" tabindex="-1"></a><span class="at">  </span><span class="fu">default</span><span class="kw">:</span></span>
+<span id="cb4-21"><a aria-hidden="true" href="#cb4-21" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> floci</span></span>
+<span id="cb4-22"><a aria-hidden="true" href="#cb4-22" tabindex="-1"></a></span>
+<span id="cb4-23"><a aria-hidden="true" href="#cb4-23" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb4-24"><a aria-hidden="true" href="#cb4-24" tabindex="-1"></a><span class="at">  </span><span class="fu">donnees</span><span class="kw">:</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">-d</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="ex">docker</span> compose ps</span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:4566/_floci/health <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-r</span> .status</span></code></pre></div></div>
+<p>Résultat attendu : <code>UP</code>.</p>
+<div class="callout warn"><div class="callout-body"><p class="callout-titre"><strong>Le socket de Docker vaut root</strong></p>
+<p>Un conteneur qui a accès à <code>/var/run/docker.sock</code> peut tout faire sur la machine. C’est acceptable pour un émulateur de TP sur le poste de contrôle, et c’est pourquoi son API n’écoute que sur <code>127.0.0.1</code>. On ne publierait jamais ce service sur un réseau.</p>
+</div></div>
+<ol start="2" type="1">
+<li>Un <strong>profil</strong> de la CLI pour l’émulateur. Les identifiants sont factices ; l’adresse d’accès (<code>endpoint_url</code>) est la seule différence avec le vrai AWS.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/.aws/config</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb6"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="kw">[profile floci]</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="dt">region </span><span class="ot">=</span><span class="st"> eu-west-3</span></span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="dt">output </span><span class="ot">=</span><span class="st"> table</span></span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a><span class="dt">endpoint_url </span><span class="ot">=</span><span class="st"> http://localhost:4566</span></span>
+<span id="cb6-5"><a aria-hidden="true" href="#cb6-5" tabindex="-1"></a><span class="dt">s3 </span><span class="ot">=</span></span>
+<span id="cb6-6"><a aria-hidden="true" href="#cb6-6" tabindex="-1"></a><span class="dt">  addressing_style </span><span class="ot">=</span><span class="st"> path</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/.aws/credentials</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb7"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="kw">[floci]</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="dt">aws_access_key_id </span><span class="ot">=</span><span class="st"> test</span></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="dt">aws_secret_access_key </span><span class="ot">=</span><span class="st"> test</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/.aws <span class="kw">&amp;&amp;</span> <span class="fu">chmod</span> 700 ~/.aws</span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="fu">nano</span> ~/.aws/config</span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a><span class="fu">nano</span> ~/.aws/credentials <span class="kw">&amp;&amp;</span> <span class="fu">chmod</span> 600 ~/.aws/credentials</span>
+<span id="cb8-4"><a aria-hidden="true" href="#cb8-4" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'export AWS_PROFILE=floci'</span> <span class="op">&gt;&gt;</span> ~/.bashrc <span class="kw">&amp;&amp;</span> <span class="bu">source</span> ~/.bashrc</span>
+<span id="cb8-5"><a aria-hidden="true" href="#cb8-5" tabindex="-1"></a><span class="ex">aws</span> sts get-caller-identity</span>
+<span id="cb8-6"><a aria-hidden="true" href="#cb8-6" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-regions <span class="at">--query</span> <span class="st">'Regions[?starts_with(RegionName, `eu-`)].RegionName'</span></span>
+<span id="cb8-7"><a aria-hidden="true" href="#cb8-7" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-availability-zones <span class="at">--query</span> <span class="st">'AvailabilityZones[].ZoneName'</span></span></code></pre></div></div>
+<p>Résultat attendu : le compte <code>000000000000</code> (celui de l’émulateur), les régions européennes, et trois zones à Paris.</p>
+<h2 id="partie-c.-le-stockage-objet-s3-25-min">Partie C. Le stockage objet : S3 (25 min)</h2>
+<ol type="1">
+<li>Un <strong>seau</strong> (<em>bucket</em>) pour les documents d’Hexalog. Son nom est unique dans tout AWS : d’où votre numéro.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="ex">aws</span> s3 mb s3://hexalog-documents-etuN</span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a><span class="ex">aws</span> s3api put-bucket-versioning <span class="at">--bucket</span> hexalog-documents-etuN <span class="at">--versioning-configuration</span> Status=Enabled</span>
+<span id="cb9-3"><a aria-hidden="true" href="#cb9-3" tabindex="-1"></a><span class="ex">aws</span> s3 cp ~/hexalog/docs/ s3://hexalog-documents-etuN/docs/ <span class="at">--recursive</span></span>
+<span id="cb9-4"><a aria-hidden="true" href="#cb9-4" tabindex="-1"></a><span class="ex">aws</span> s3 ls s3://hexalog-documents-etuN <span class="at">--recursive</span> <span class="at">--human-readable</span></span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Le <strong>versionnage</strong> garde les anciennes versions d’un objet : une erreur ou un rançongiciel qui écrase un fichier ne détruit pas l’original.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"version 1"</span> <span class="op">&gt;</span> /tmp/note.txt <span class="kw">&amp;&amp;</span> <span class="ex">aws</span> s3 cp /tmp/note.txt s3://hexalog-documents-etuN/note.txt</span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"version 2, écrasée par erreur"</span> <span class="op">&gt;</span> /tmp/note.txt <span class="kw">&amp;&amp;</span> <span class="ex">aws</span> s3 cp /tmp/note.txt s3://hexalog-documents-etuN/note.txt</span>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="ex">aws</span> s3api list-object-versions <span class="at">--bucket</span> hexalog-documents-etuN <span class="at">--prefix</span> note.txt <span class="at">--query</span> <span class="st">'Versions[].[VersionId,IsLatest,LastModified]'</span></span></code></pre></div></div>
+<p>Récupérez la première version avec <code>aws s3api get-object --bucket hexalog-documents-etuN --key note.txt --version-id ID /tmp/recuperee.txt</code> (remplacez <code>ID</code>), puis affichez-la.</p>
+<ol start="3" type="1">
+<li>Un seau n’est <strong>jamais</strong> public par défaut. Vérifiez-le, et laissez-le ainsi :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="ex">aws</span> s3api put-public-access-block <span class="at">--bucket</span> hexalog-documents-etuN <span class="dt">\</span></span>
+<span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a>  <span class="at">--public-access-block-configuration</span> BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true</span>
+<span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a><span class="ex">aws</span> s3api get-public-access-block <span class="at">--bucket</span> hexalog-documents-etuN</span></code></pre></div></div>
+<h2 id="partie-d.-iam-le-moindre-privilège-vérifié-30-min">Partie D. IAM : le moindre privilège, vérifié (30 min)</h2>
+<p>Le service comptable doit pouvoir <strong>lire</strong> les documents, rien d’autre.</p>
+<ol type="1">
+<li>La politique :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/aws/iam/lecture-documents.json</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb12"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb12-2"><a aria-hidden="true" href="#cb12-2" tabindex="-1"></a>  <span class="dt">"Version"</span><span class="fu">:</span> <span class="st">"2012-10-17"</span><span class="fu">,</span></span>
+<span id="cb12-3"><a aria-hidden="true" href="#cb12-3" tabindex="-1"></a>  <span class="dt">"Statement"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb12-4"><a aria-hidden="true" href="#cb12-4" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb12-5"><a aria-hidden="true" href="#cb12-5" tabindex="-1"></a>      <span class="dt">"Sid"</span><span class="fu">:</span> <span class="st">"LectureDesDocuments"</span><span class="fu">,</span></span>
+<span id="cb12-6"><a aria-hidden="true" href="#cb12-6" tabindex="-1"></a>      <span class="dt">"Effect"</span><span class="fu">:</span> <span class="st">"Allow"</span><span class="fu">,</span></span>
+<span id="cb12-7"><a aria-hidden="true" href="#cb12-7" tabindex="-1"></a>      <span class="dt">"Action"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"s3:GetObject"</span><span class="ot">,</span> <span class="st">"s3:ListBucket"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb12-8"><a aria-hidden="true" href="#cb12-8" tabindex="-1"></a>      <span class="dt">"Resource"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb12-9"><a aria-hidden="true" href="#cb12-9" tabindex="-1"></a>        <span class="st">"arn:aws:s3:::hexalog-documents-etuN"</span><span class="ot">,</span></span>
+<span id="cb12-10"><a aria-hidden="true" href="#cb12-10" tabindex="-1"></a>        <span class="st">"arn:aws:s3:::hexalog-documents-etuN/*"</span></span>
+<span id="cb12-11"><a aria-hidden="true" href="#cb12-11" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb12-12"><a aria-hidden="true" href="#cb12-12" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb12-13"><a aria-hidden="true" href="#cb12-13" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb12-14"><a aria-hidden="true" href="#cb12-14" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/hexalog/aws/iam <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/hexalog/aws/iam</span>
+<span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a><span class="fu">nano</span> lecture-documents.json</span>
+<span id="cb13-3"><a aria-hidden="true" href="#cb13-3" tabindex="-1"></a><span class="ex">aws</span> iam create-group <span class="at">--group-name</span> comptabilite</span>
+<span id="cb13-4"><a aria-hidden="true" href="#cb13-4" tabindex="-1"></a><span class="ex">aws</span> iam put-group-policy <span class="at">--group-name</span> comptabilite <span class="at">--policy-name</span> lecture-documents <span class="at">--policy-document</span> file://lecture-documents.json</span>
+<span id="cb13-5"><a aria-hidden="true" href="#cb13-5" tabindex="-1"></a><span class="ex">aws</span> iam create-user <span class="at">--user-name</span> compta-lecteur</span>
+<span id="cb13-6"><a aria-hidden="true" href="#cb13-6" tabindex="-1"></a><span class="ex">aws</span> iam add-user-to-group <span class="at">--group-name</span> comptabilite <span class="at">--user-name</span> compta-lecteur</span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Les droits se donnent à un <strong>groupe</strong>, pas à une personne : un arrivant est ajouté au groupe, un départ en est retiré. Vérifiez maintenant ce que l’utilisateur peut faire, sans essayer « pour voir » :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a><span class="ex">aws</span> iam simulate-principal-policy <span class="dt">\</span></span>
+<span id="cb14-2"><a aria-hidden="true" href="#cb14-2" tabindex="-1"></a>  <span class="at">--policy-source-arn</span> arn:aws:iam::000000000000:user/compta-lecteur <span class="dt">\</span></span>
+<span id="cb14-3"><a aria-hidden="true" href="#cb14-3" tabindex="-1"></a>  <span class="at">--action-names</span> s3:GetObject s3:PutObject s3:DeleteObject s3:DeleteBucket ec2:RunInstances <span class="dt">\</span></span>
+<span id="cb14-4"><a aria-hidden="true" href="#cb14-4" tabindex="-1"></a>  <span class="at">--resource-arns</span> <span class="st">"arn:aws:s3:::hexalog-documents-etuN/docs/recette-socle.md"</span> <span class="dt">\</span></span>
+<span id="cb14-5"><a aria-hidden="true" href="#cb14-5" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'EvaluationResults[].[EvalActionName,EvalDecision]'</span></span></code></pre></div></div>
+<p>Résultat attendu : <code>allowed</code> pour la seule lecture, <code>implicitDeny</code> pour tout le reste.</p>
+<ol start="3" type="1">
+<li>Ajoutez à la politique une seconde déclaration qui <strong>interdit explicitement</strong> <code>s3:DeleteObject</code> sur ce seau (<code>"Effect": "Deny"</code>), remettez-la avec <code>put-group-policy</code>, et relancez la simulation. Notez le résultat (<code>explicitDeny</code>) et expliquez la différence avec <code>implicitDeny</code>.</li>
+</ol>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Ce que l'émulateur ne fait pas ici</strong></p>
+<p>Floci enregistre les droits et sait les <strong>simuler</strong>, mais ne les applique pas : avec les identifiants de l’utilisateur, une écriture passerait quand même. Dans le vrai AWS, elle serait refusée. La simulation est d’ailleurs l’outil qu’utilisent les administrateurs pour vérifier une politique avant de la donner.</p>
+</div></div>
+<h2 id="partie-e.-une-instance-ec2-25-min">Partie E. Une instance EC2 (25 min)</h2>
+<ol type="1">
+<li>Une <strong>paire de clés</strong> : AWS dépose la clé publique dans l’instance au démarrage, comme cloud-init le faisait dans votre cluster. On importe celle du poste de contrôle :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a><span class="ex">aws</span> ec2 import-key-pair <span class="at">--key-name</span> poste-controle <span class="at">--public-key-material</span> fileb://<span class="va">$HOME</span>/.ssh/id_ed25519.pub</span>
+<span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-images <span class="at">--query</span> <span class="st">'Images[?contains(Name, `debian`)].[ImageId,Name]'</span></span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Le <strong>VPC par défaut</strong> existe dans chaque région. Lancez-y une petite instance Debian :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="ex">aws</span> ec2 run-instances <span class="at">--image-id</span> ami-debian12 <span class="at">--instance-type</span> t3.micro <span class="at">--key-name</span> poste-controle <span class="dt">\</span></span>
+<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a>  <span class="at">--tag-specifications</span> <span class="st">'ResourceType=instance,Tags=[{Key=Name,Value=essai-ec2},{Key=proprietaire,Value=etuN}]'</span> <span class="dt">\</span></span>
+<span id="cb16-3"><a aria-hidden="true" href="#cb16-3" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'Instances[0].[InstanceId,State.Name]'</span></span>
+<span id="cb16-4"><a aria-hidden="true" href="#cb16-4" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-instances <span class="at">--filters</span> Name=tag:Name,Values=essai-ec2 <span class="dt">\</span></span>
+<span id="cb16-5"><a aria-hidden="true" href="#cb16-5" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'Reservations[].Instances[].[InstanceId,State.Name,InstanceType,PrivateIpAddress]'</span></span></code></pre></div></div>
+<ol start="3" type="1">
+<li>Dans l’émulateur, l’instance est un conteneur dont le port SSH est publié sur ctl-lnx-01 (<code>2200</code>, puis <code>2201</code>…). Au premier démarrage, Floci y installe OpenSSH : attendez une minute.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a aria-hidden="true" href="#cb17-1" tabindex="-1"></a><span class="ex">docker</span> ps <span class="at">--format</span> <span class="st">'{{.Names}} {{.Ports}}'</span> <span class="kw">|</span> <span class="fu">grep</span> ec2</span>
+<span id="cb17-2"><a aria-hidden="true" href="#cb17-2" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-p</span> 2200 <span class="at">-o</span> StrictHostKeyChecking=accept-new root@localhost <span class="st">"hostname ; head -1 /etc/os-release ; ps -p 1 -o comm="</span></span></code></pre></div></div>
+<p>Le processus numéro 1 n’est pas <code>systemd</code> mais <code>tail</code> : c’est un conteneur, pas une VM. Les commandes d’AWS, elles, sont exactement celles du vrai cloud.</p>
+<ol start="4" type="1">
+<li>Une instance oubliée se paie tout le mois : terminez-la.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a aria-hidden="true" href="#cb18-1" tabindex="-1"></a><span class="va">ID</span><span class="op">=</span><span class="va">$(</span><span class="ex">aws</span> ec2 describe-instances <span class="at">--filters</span> Name=tag:Name,Values=essai-ec2 Name=instance-state-name,Values=running <span class="at">--query</span> <span class="st">'Reservations[0].Instances[0].InstanceId'</span> <span class="at">--output</span> text<span class="va">)</span></span>
+<span id="cb18-2"><a aria-hidden="true" href="#cb18-2" tabindex="-1"></a><span class="ex">aws</span> ec2 terminate-instances <span class="at">--instance-ids</span> <span class="va">$ID</span> <span class="at">--query</span> <span class="st">'TerminatingInstances[].CurrentState.Name'</span></span>
+<span id="cb18-3"><a aria-hidden="true" href="#cb18-3" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-R</span> <span class="st">"[localhost]:2200"</span></span></code></pre></div></div>
+<h2 id="partie-f.-le-réseau-dhexalog-en-opentofu-40-min">Partie F. Le réseau d’Hexalog en OpenTofu (40 min)</h2>
+<p>Créer un VPC complet à la ligne de commande demande une quinzaine de commandes, dans le bon ordre, en notant chaque identifiant. En code, on décrit le résultat.</p>
+<ol type="1">
+<li>Le fournisseur, branché sur l’émulateur :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/aws/fournisseur.tf</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code># Le fournisseur AWS, branché sur l'émulateur Floci du poste de contrôle
+terraform {
+  required_version = "&gt;= 1.10"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~&gt; 6.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "eu-west-3" # Paris
+
+  # Émulateur : identifiants factices, pas de vérification auprès d'AWS.
+  # Pour le vrai AWS, on supprime ces lignes et le bloc endpoints.
+  access_key                  = "test"
+  secret_key                  = "test"
+  skip_credentials_validation = true
+  skip_requesting_account_id  = true
+  skip_metadata_api_check     = true
+  s3_use_path_style           = true
+
+  endpoints {
+    cloudwatch     = "http://localhost:4566"
+    ec2            = "http://localhost:4566"
+    ecr            = "http://localhost:4566"
+    ecs            = "http://localhost:4566"
+    elbv2          = "http://localhost:4566"
+    iam            = "http://localhost:4566"
+    kms            = "http://localhost:4566"
+    logs           = "http://localhost:4566"
+    rds            = "http://localhost:4566"
+    s3             = "http://localhost:4566"
+    secretsmanager = "http://localhost:4566"
+    sts            = "http://localhost:4566"
+  }
+
+  # Étiquettes posées sur toutes les ressources
+  default_tags {
+    tags = {
+      projet        = "migration-intranet"
+      environnement = "production"
+      proprietaire  = "etu${var.n}"
+    }
+  }
+}
+
+variable "n" {
+  description = "Votre numéro d'étudiant"
+  type        = number
+  default     = N
+}</code></pre></div>
+<ol start="2" type="1">
+<li>Le réseau : deux zones, deux sous-réseaux publics, deux privés, une passerelle Internet, une table de routage publique, deux groupes de sécurité :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/aws/reseau.tf</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code># Le réseau d'Hexalog dans AWS : un VPC, deux zones, des sous-réseaux publics et privés
+resource "aws_vpc" "hexalog" {
+  cidr_block           = "10.100.0.0/16"
+  enable_dns_hostnames = true
+  tags                 = { Name = "hexalog-vpc" }
+}
+
+resource "aws_subnet" "public" {
+  for_each                = { a = "10.100.1.0/24", b = "10.100.2.0/24" }
+  vpc_id                  = aws_vpc.hexalog.id
+  cidr_block              = each.value
+  availability_zone       = "eu-west-3${each.key}"
+  map_public_ip_on_launch = true
+  tags                    = { Name = "public-${each.key}" }
+}
+
+resource "aws_subnet" "prive" {
+  for_each          = { a = "10.100.11.0/24", b = "10.100.12.0/24" }
+  vpc_id            = aws_vpc.hexalog.id
+  cidr_block        = each.value
+  availability_zone = "eu-west-3${each.key}"
+  tags              = { Name = "prive-${each.key}" }
+}
+
+# Accès à Internet, pour les sous-réseaux publics seulement
+resource "aws_internet_gateway" "hexalog" {
+  vpc_id = aws_vpc.hexalog.id
+  tags   = { Name = "hexalog-igw" }
+}
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.hexalog.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.hexalog.id
+  }
+  tags = { Name = "hexalog-public" }
+}
+
+resource "aws_route_table_association" "public" {
+  for_each       = aws_subnet.public
+  subnet_id      = each.value.id
+  route_table_id = aws_route_table.public.id
+}
+
+# Groupes de sécurité : pare-feu attachés aux ressources
+resource "aws_security_group" "web" {
+  name        = "hexalog-web"
+  description = "Intranet : HTTP depuis Internet"
+  vpc_id      = aws_vpc.hexalog.id
+
+  ingress {
+    description = "HTTP"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  egress {
+    description = "Sorties"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+resource "aws_security_group" "base" {
+  name        = "hexalog-base"
+  description = "Base : MariaDB depuis le groupe web seulement"
+  vpc_id      = aws_vpc.hexalog.id
+
+  ingress {
+    description     = "MariaDB depuis le web"
+    from_port       = 3306
+    to_port         = 3306
+    protocol        = "tcp"
+    security_groups = [aws_security_group.web.id]
+  }
+}</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/aws/sorties.tf</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code># Les identifiants utiles aux étapes suivantes
+output "vpc" {
+  value = aws_vpc.hexalog.id
+}
+output "sous_reseaux_publics" {
+  value = [for s in aws_subnet.public : s.id]
+}
+output "sous_reseaux_prives" {
+  value = [for s in aws_subnet.prive : s.id]
+}</code></pre></div>
+<ol start="3" type="1">
+<li>Le cycle habituel :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a aria-hidden="true" href="#cb22-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/aws</span>
+<span id="cb22-2"><a aria-hidden="true" href="#cb22-2" tabindex="-1"></a><span class="ex">tofu</span> init <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> fmt <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> validate</span>
+<span id="cb22-3"><a aria-hidden="true" href="#cb22-3" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan</span>
+<span id="cb22-4"><a aria-hidden="true" href="#cb22-4" tabindex="-1"></a><span class="ex">tofu</span> apply plan.tfplan</span>
+<span id="cb22-5"><a aria-hidden="true" href="#cb22-5" tabindex="-1"></a><span class="ex">tofu</span> plan</span></code></pre></div></div>
+<p>Résultat attendu : 11 ressources créées, puis aucun changement.</p>
+<ol start="4" type="1">
+<li>Vérifiez avec la CLI ce qu’OpenTofu a créé, et les étiquettes posées automatiquement :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a aria-hidden="true" href="#cb23-1" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-subnets <span class="at">--filters</span> Name=vpc-id,Values=<span class="va">$(</span><span class="ex">tofu</span> output <span class="at">-raw</span> vpc<span class="va">)</span> <span class="dt">\</span></span>
+<span id="cb23-2"><a aria-hidden="true" href="#cb23-2" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'Subnets[].[Tags[?Key==`Name`]|[0].Value,CidrBlock,AvailabilityZone,MapPublicIpOnLaunch]'</span></span>
+<span id="cb23-3"><a aria-hidden="true" href="#cb23-3" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-route-tables <span class="at">--filters</span> Name=vpc-id,Values=<span class="va">$(</span><span class="ex">tofu</span> output <span class="at">-raw</span> vpc<span class="va">)</span> <span class="dt">\</span></span>
+<span id="cb23-4"><a aria-hidden="true" href="#cb23-4" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'RouteTables[].[Tags[?Key==`Name`]|[0].Value,Routes[].DestinationCidrBlock|join(`, `,@)]'</span></span>
+<span id="cb23-5"><a aria-hidden="true" href="#cb23-5" tabindex="-1"></a><span class="ex">aws</span> resourcegroupstaggingapi get-resources <span class="at">--tag-filters</span> Key=proprietaire,Values=etuN <span class="at">--query</span> <span class="st">'ResourceTagMappingList[].ResourceARN'</span> <span class="at">--output</span> text <span class="kw">|</span> <span class="fu">tr</span> <span class="st">'\t'</span> <span class="st">'\n'</span></span></code></pre></div></div>
+<p>Dessinez le schéma de ce réseau dans <code>~/hexalog/docs/reseau-aws.md</code> (un diagramme Mermaid, comme ceux du cours) : VPC, zones, sous-réseaux avec leurs plages, passerelle, table de routage, groupes de sécurité.</p>
+<h2 id="partie-g.-combien-cela-coûterait-il-30-min">Partie G. Combien cela coûterait-il ? (30 min)</h2>
+<p>Sur <strong>votre PC</strong>, ouvrez le simulateur de prix d’AWS, <a href="https://calculator.aws/" rel="noopener" target="_blank">calculator.aws</a> (aucun compte n’est nécessaire). Estimez le coût <strong>mensuel</strong>, dans la région <strong>Europe (Paris)</strong>, de l’architecture visée pour l’intranet :</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Hypothèse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Application</td>
+<td>2 tâches de conteneur (ECS sur Fargate), 0,25 vCPU et 0,5 Go chacune, 24 h/24</td>
+</tr>
+<tr class="even">
+<td>Base</td>
+<td>RDS for MariaDB, <code>db.t4g.micro</code>, 20 Go, une zone ; puis la même en <strong>Multi-AZ</strong></td>
+</tr>
+<tr class="odd">
+<td>Répartiteur de charge</td>
+<td>1 Application Load Balancer, faible trafic</td>
+</tr>
+<tr class="even">
+<td>Documents</td>
+<td>S3 Standard, 10 Go</td>
+</tr>
+<tr class="odd">
+<td>Trafic sortant</td>
+<td>10 Go par mois</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exportez l’estimation (bouton <strong>Exporter</strong>, format PDF ou CSV) et reportez les montants dans <code>~/hexalog/docs/estimation-aws.md</code>, avec le lien de partage de l’estimation. Notez la différence entre base simple et Multi-AZ : qu’achète-t-on avec ce supplément ? Ces chiffres serviront au calcul du coût total de possession à la séance 9.</p>
+<h2 id="partie-h.-enregistrer-10-min">Partie H. Enregistrer (10 min)</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a aria-hidden="true" href="#cb24-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> status <span class="at">--short</span></span>
+<span id="cb24-2"><a aria-hidden="true" href="#cb24-2" tabindex="-1"></a><span class="fu">git</span> add aws/<span class="pp">*</span>.tf aws/.terraform.lock.hcl aws/iam docs/reseau-aws.md docs/estimation-aws.md</span>
+<span id="cb24-3"><a aria-hidden="true" href="#cb24-3" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Prend en main AWS : S3, IAM, réseau en OpenTofu, estimation des coûts"</span></span></code></pre></div></div>
+<p>Snapshot <code>08-cloud</code> de ctl-lnx-01.</p>
+<h2 id="partie-i.-les-vraies-consoles-facultatif-chez-vous">Partie I. Les vraies consoles (facultatif, chez vous)</h2>
+<p>Pour voir le vrai AWS sans carte bancaire : <a href="https://aws.amazon.com/education/awseducate/" rel="noopener" target="_blank">AWS Educate</a> (inscription avec n’importe quelle adresse mail) propose des labos guidés dans la vraie console (EC2, S3, IAM, VPC). Comparez ce que vous y voyez avec ce que vous avez fait en ligne de commande.</p>
+<h2 id="vérifications">Vérifications</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">AWS CLI installée ; Floci démarré, API sur <code>127.0.0.1:4566</code> seulement ; profil <code>floci</code> actif.</label></li>
+<li><label><input type="checkbox">Seau <code>hexalog-documents-etuN</code> versionné, accès public bloqué ; une version écrasée récupérée.</label></li>
+<li><label><input type="checkbox">Groupe <code>comptabilite</code> et utilisateur <code>compta-lecteur</code> ; simulation : lecture autorisée, tout le reste refusé ; <code>Deny</code> explicite testé.</label></li>
+<li><label><input type="checkbox">Instance EC2 lancée avec la clé du poste de contrôle, jointe en SSH, puis terminée.</label></li>
+<li><label><input type="checkbox">Réseau en OpenTofu : 11 ressources, second plan sans changement ; schéma dans <code>docs/reseau-aws.md</code>.</label></li>
+<li><label><input type="checkbox">Estimation de coût exportée et reportée dans <code>docs/estimation-aws.md</code> ; commit et snapshot.</label></li>
+</ul>
+<h2 id="questions">Questions</h2>
+<ol type="1">
+<li>Quelle est la seule différence entre votre profil <code>floci</code> et un profil pour le vrai AWS ? Que mettriez-vous à la place des identifiants <code>test</code> ?</li>
+<li>Pourquoi l’API de Floci n’écoute-t-elle que sur <code>127.0.0.1</code>, alors que le port <code>8090</code> est ouvert à tous ?</li>
+<li>Le versionnage protège-t-il d’une suppression du seau entier ? Quelle autre protection proposeriez-vous ?</li>
+<li>Différence entre <code>implicitDeny</code> et <code>explicitDeny</code> ? Dans quel cas un <code>Deny</code> explicite est-il indispensable ?</li>
+<li>Dans votre VPC, que manque-t-il pour que des ressources des sous-réseaux privés puissent télécharger des mises à jour ? Combien cela coûterait-il (simulateur) ?</li>
+<li>Combien coûte par mois la version Multi-AZ de la base, par rapport à la version simple ? Pour Hexalog, ce supplément vous semble-t-il justifié ?</li>
+</ol>
+<h2 id="dépannage">Dépannage</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Symptôme</th>
+<th>Piste</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Could not connect to the endpoint URL: "http://localhost:4566/"</code></td>
+<td>Floci arrêté : <code>cd ~/floci &amp;&amp; docker compose ps</code>, <code>docker compose logs --tail 20</code></td>
+</tr>
+<tr class="even">
+<td><code>Unable to locate credentials</code></td>
+<td>profil non chargé : <code>echo $AWS_PROFILE</code> ; <code>source ~/.bashrc</code></td>
+</tr>
+<tr class="odd">
+<td><code>aws s3 …</code> : <em>Could not resolve host: hexalog-documents-etuN.localhost</em></td>
+<td>ligne <code>addressing_style = path</code> absente de <code>~/.aws/config</code> (indentée de deux espaces sous <code>s3 =</code>)</td>
+</tr>
+<tr class="even">
+<td><code>BucketAlreadyExists</code></td>
+<td>le nom est pris (dans le vrai AWS, par n’importe qui dans le monde) : votre numéro y est-il ?</td>
+</tr>
+<tr class="odd">
+<td>SSH vers l’instance : <em>Connection reset</em></td>
+<td>OpenSSH n’est pas encore installé dans l’instance : attendez, <code>docker logs</code> du conteneur <code>floci-aws-ec2-…</code> ; l’installation demande Internet</td>
+</tr>
+<tr class="even">
+<td><code>tofu init</code> : <em>Failed to query available provider packages</em></td>
+<td>accès Internet de ctl-lnx-01 vers <code>registry.opentofu.org</code></td>
+</tr>
+<tr class="odd">
+<td><code>tofu apply</code> : <em>connection refused</em> sur <code>localhost:4566</code></td>
+<td>Floci arrêté ; après un redémarrage de ctl-lnx-01, il repart seul (<code>restart: unless-stopped</code>)</td>
+</tr>
+<tr class="even">
+<td>simulateur de prix : la région Paris n’apparaît pas</td>
+<td>choisissez <strong>Europe (Paris)</strong> dans la liste « Choisir une région » de chaque service</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../cours/s08-cloud-public.html" data-seance="8"><span class="dir">‹ Page précédente</span><span class="titre">Séance 8 : Le cloud public : AWS, Azure, GCP</span></a><a class="next" href="../cours/s09-concevoir.html" data-seance="9"><span class="dir">Page suivante ›</span><span class="titre">Séance 9 : Concevoir une évolution</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+
+
+</body></html>

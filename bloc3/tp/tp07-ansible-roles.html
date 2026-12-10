@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP 7 : L'intranet sur le cloud privé, en une commande | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Vous découpez le socle en rôle, vous écrivez les rôles de la base de données et de l'application, vous rangez le mot de passe de la base dans un coffre chiffré, puis vous faites écrire l'inventaire pa">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-tp">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="../cours/s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d'une infrastructure virtualisée</span></a><a class="nav-tp" href="tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="../cours/s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="../cours/s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="../cours/s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="../cours/s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L'infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="../cours/s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item active" data-seance="7"><a class="nav-link" href="../cours/s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp active" href="tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="../cours/s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="../cours/s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="../cours/s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="../cours/s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="../cours/s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="../cours/s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="../cours/s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="../cours/s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module C : Automatiser : infrastructure as code et Ansible</span><span class="sep">›</span><a href="../cours/s07-ansible-roles.html" data-seance="7">Séance 7</a><span class="sep">›</span><span>Travaux pratiques</span></div>
+<header class="hero">
+  <span class="surtitre">Travaux pratiques de la séance 7</span>
+  <h1>TP 7 : L'intranet sur le cloud privé, en une commande</h1>
+  <p class="lead">Vous découpez le socle en rôle, vous écrivez les rôles de la base de données et de l'application, vous rangez le mot de passe de la base dans un coffre chiffré, puis vous faites écrire l'inventaire par OpenTofu. À la fin, vous détruisez tout et reconstruisez l'intranet, VM comprises, en une seule commande, chronomètre en main.</p>
+  <table class="fiche-seance"><tbody><tr><th>Durée</th><td>3 h 30</td></tr><tr><th>Machines virtuelles</th><td>ctl-lnx-01, app-01, app-02</td></tr><tr><th>Cours associé</th><td><a href="../cours/s07-ansible-roles.html" data-seance="7">Séance 7 : Rôles, secrets et chaîne complète</a></td></tr></tbody></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#contexte">Contexte</a></li><li><a href="#ce-que-vous-construisez">Ce que vous construisez</a></li><li><a href="#partie-a.-avant-de-commencer-10-min">Partie A. Avant de commencer (10 min)</a></li><li><a href="#partie-b.-le-socle-devient-un-rôle-25-min">Partie B. Le socle devient un rôle (25 min)</a></li><li><a href="#partie-c.-le-coffre-20-min">Partie C. Le coffre (20 min)</a></li><li><a href="#partie-d.-le-rôle-base-40-min">Partie D. Le rôle base (40 min)</a></li><li><a href="#partie-e.-le-rôle-intranet-50-min">Partie E. Le rôle intranet (50 min)</a></li><li><a href="#partie-f.-opentofu-écrit-linventaire-30-min">Partie F. OpenTofu écrit l’inventaire (30 min)</a></li><li><a href="#partie-g.-tout-reconstruire-en-une-commande-35-min">Partie G. Tout reconstruire en une commande (35 min)</a></li><li><a href="#partie-h.-un-second-serveur-web-facultatif-20-min">Partie H. Un second serveur web (facultatif, 20 min)</a></li><li><a href="#partie-i.-enregistrer-10-min">Partie I. Enregistrer (10 min)</a></li><li><a href="#vérifications">Vérifications</a></li><li><a href="#questions">Questions</a></li><li><a href="#dépannage">Dépannage</a></li></ul></nav>
+<article class="content">
+<h2 id="contexte">Contexte</h2>
+<p>Les VM sont créées en code (TP 5), durcies en code (TP 6). Il reste à y installer l’intranet : MariaDB sur app-02, nginx et PHP sur app-01, le même code qu’en conteneur (TP 3), configuré par l’environnement. Objectif fixé par la direction : en cas de sinistre sur le cloud privé, l’intranet doit pouvoir être reconstruit <strong>sans intervention manuelle</strong>, et vous devez mesurer combien de temps cela prend.</p>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Organisation</strong></p>
+<p><strong>Socle</strong> : parties A à G, puis I. <strong>Facultatif</strong> : partie H. Allumez sup-lnx-01, ctl-lnx-01 et les trois nœuds ; app-01 et app-02 doivent tourner.</p>
+</div></div>
+<h2 id="ce-que-vous-construisez">Ce que vous construisez</h2>
+<div class="diagram"><div class="mermaid-svg"><svg id="mmd0-265530" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 1551.984375px;" viewBox="0 0 1551.984375 319.2427978515625" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd0-265530{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd0-265530 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd0-265530 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd0-265530 .error-icon{fill:#f5f6f8;}#mmd0-265530 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd0-265530 .edge-thickness-normal{stroke-width:1px;}#mmd0-265530 .edge-thickness-thick{stroke-width:3.5px;}#mmd0-265530 .edge-pattern-solid{stroke-dasharray:0;}#mmd0-265530 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd0-265530 .edge-pattern-dashed{stroke-dasharray:3;}#mmd0-265530 .edge-pattern-dotted{stroke-dasharray:2;}#mmd0-265530 .marker{fill:#4a5563;stroke:#4a5563;}#mmd0-265530 .marker.cross{stroke:#4a5563;}#mmd0-265530 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd0-265530 p{margin:0;}#mmd0-265530 .label{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2530;}#mmd0-265530 .cluster-label text{fill:#1f3a5f;}#mmd0-265530 .cluster-label span{color:#1f3a5f;}#mmd0-265530 .cluster-label span p{background-color:transparent;}#mmd0-265530 .label text,#mmd0-265530 span{fill:#1d2530;color:#1d2530;}#mmd0-265530 .node rect,#mmd0-265530 .node circle,#mmd0-265530 .node ellipse,#mmd0-265530 .node polygon,#mmd0-265530 .node path{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1px;}#mmd0-265530 .rough-node .label text,#mmd0-265530 .node .label text,#mmd0-265530 .image-shape .label,#mmd0-265530 .icon-shape .label{text-anchor:middle;}#mmd0-265530 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd0-265530 .rough-node .label,#mmd0-265530 .node .label,#mmd0-265530 .image-shape .label,#mmd0-265530 .icon-shape .label{text-align:center;}#mmd0-265530 .node.clickable{cursor:pointer;}#mmd0-265530 .root .anchor path{fill:#4a5563!important;stroke-width:0;stroke:#4a5563;}#mmd0-265530 .arrowheadPath{fill:#000000;}#mmd0-265530 .edgePath .path{stroke:#4a5563;stroke-width:1px;}#mmd0-265530 .flowchart-link{stroke:#4a5563;fill:none;}#mmd0-265530 .edgeLabel{background-color:#ffffff;text-align:center;}#mmd0-265530 .edgeLabel p{background-color:#ffffff;}#mmd0-265530 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-265530 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd0-265530 .cluster rect{fill:#f5f6f8;stroke:#9aa5b4;stroke-width:1px;}#mmd0-265530 .cluster text{fill:#1f3a5f;}#mmd0-265530 .cluster span{color:#1f3a5f;}#mmd0-265530 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:12px;background:#f5f6f8;border:1px solid #9aa5b4;border-radius:2px;pointer-events:none;z-index:100;}#mmd0-265530 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1d2530;}#mmd0-265530 rect.text{fill:none;stroke-width:0;}#mmd0-265530 .icon-shape,#mmd0-265530 .image-shape{background-color:#ffffff;text-align:center;}#mmd0-265530 .icon-shape p,#mmd0-265530 .image-shape p{background-color:#ffffff;padding:2px;}#mmd0-265530 .icon-shape .label rect,#mmd0-265530 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-265530 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd0-265530 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd0-265530 .node .neo-node{stroke:#1f3a5f;}#mmd0-265530 [data-look="neo"].node rect,#mmd0-265530 [data-look="neo"].cluster rect,#mmd0-265530 [data-look="neo"].node polygon{stroke:url(#mmd0-265530-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-265530 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd0-265530 [data-look="neo"].node path{stroke:url(#mmd0-265530-gradient);stroke-width:1px;}#mmd0-265530 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-265530 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd0-265530 [data-look="neo"].node circle{stroke:url(#mmd0-265530-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-265530 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd0-265530 [data-look="neo"].icon-shape .icon{fill:url(#mmd0-265530-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-265530 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd0-265530-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-265530 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g><marker id="mmd0-265530_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-265530_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-265530_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-265530_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd0-265530_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-265530_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-265530_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-265530_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-265530_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-265530_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-265530_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd0-265530_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster " id="mmd0-265530-CTL" data-look="classic"><rect style="" x="8" y="8" width="894.796875" height="303.2427978515625"></rect><g class="cluster-label " transform="translate(427, 8)"><foreignObject width="56.796875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>ctl-lnx-01</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M176.805,107.25L206.594,117.75L227.594,117.75" id="mmd0-265530-L_R_T_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_R_T_0" data-points="W3sieCI6MTc2LjgwNDY4NzUsInkiOjEwNy4yNX0seyJ4IjoyMDYuNTkzNzUsInkiOjExNy43NX0seyJ4IjoyMzEuNTkzNzUsInkiOjExNy43NX1d" data-look="classic" marker-end="url(#mmd0-265530_flowchart-v2-pointEnd)"></path><path d="M348.313,117.75L386.539,117.75L420.766,117.75" id="mmd0-265530-L_T_INV_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_T_INV_0" data-points="W3sieCI6MzQ4LjMxMjUsInkiOjExNy43NX0seyJ4IjozODYuNTM5MDYyNSwieSI6MTE3Ljc1fSx7IngiOjQyNC43NjU2MjUsInkiOjExNy43NX1d" data-look="classic" marker-end="url(#mmd0-265530_flowchart-v2-pointEnd)"></path><path d="M176.805,58.25L206.594,47.75L289.953,47.75L386.539,47.75L520.078,47.75L640.391,47.75L722.144,91.367" id="mmd0-265530-L_R_AP_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_R_AP_0" data-points="W3sieCI6MTc2LjgwNDY4NzUsInkiOjU4LjI1fSx7IngiOjIwNi41OTM3NSwieSI6NDcuNzV9LHsieCI6Mjg5Ljk1MzEyNSwieSI6NDcuNzV9LHsieCI6Mzg2LjUzOTA2MjUsInkiOjQ3Ljc1fSx7IngiOjUyMC4wNzgxMjUsInkiOjQ3Ljc1fSx7IngiOjY0MC4zOTA2MjUsInkiOjQ3Ljc1fSx7IngiOjcyNS42NzI2NTYyNSwieSI6OTMuMjV9XQ==" data-look="classic" marker-end="url(#mmd0-265530_flowchart-v2-pointEnd)"></path><path d="M615.391,117.75L640.391,117.75L661.391,117.75" id="mmd0-265530-L_INV_AP_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_INV_AP_0" data-points="W3sieCI6NjE1LjM5MDYyNSwieSI6MTE3Ljc1fSx7IngiOjY0MC4zOTA2MjUsInkiOjExNy43NX0seyJ4Ijo2NjUuMzkwNjI1LCJ5IjoxMTcuNzV9XQ==" data-look="classic" marker-end="url(#mmd0-265530_flowchart-v2-pointEnd)"></path><path d="M557.297,234.246L640.391,234.246L741.01,144.906" id="mmd0-265530-L_V_AP_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_V_AP_0" data-points="W3sieCI6NTU3LjI5Njg3NSwieSI6MjM0LjI0NjM5ODkyNTc4MTI1fSx7IngiOjY0MC4zOTA2MjUsInkiOjIzNC4yNDYzOTg5MjU3ODEyNX0seyJ4Ijo3NDQuMDAwODIzNTkwNzY0OCwieSI6MTQyLjI1fV0=" data-look="classic" marker-end="url(#mmd0-265530_flowchart-v2-pointEnd)"></path><path d="M793.763,142.25L902.797,262.745L992.586,262.745L1078.375,262.745" id="mmd0-265530-L_AP_A1_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_AP_A1_0" data-points="W3sieCI6NzkzLjc2MzM3OTc1MzI2MzUsInkiOjE0Mi4yNX0seyJ4Ijo5MDIuNzk2ODc1LCJ5IjoyNjIuNzQ0NTk4Mzg4NjcxOX0seyJ4Ijo5OTIuNTg1OTM3NSwieSI6MjYyLjc0NDU5ODM4ODY3MTl9LHsieCI6MTA4Mi4zNzUsInkiOjI2Mi43NDQ1OTgzODg2NzE5fV0=" data-look="classic" marker-end="url(#mmd0-265530_flowchart-v2-pointEnd)"></path><path d="M825.168,93.25L902.797,57.75L992.586,57.75L1162.5,57.75L1327.555,57.75L1408.768,90.089" id="mmd0-265530-L_AP_A2_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_AP_A2_0" data-points="W3sieCI6ODI1LjE2ODM1OTM3NSwieSI6OTMuMjV9LHsieCI6OTAyLjc5Njg3NSwieSI6NTcuNzV9LHsieCI6OTkyLjU4NTkzNzUsInkiOjU3Ljc1fSx7IngiOjExNjIuNSwieSI6NTcuNzV9LHsieCI6MTMyNy41NTQ2ODc1LCJ5Ijo1Ny43NX0seyJ4IjoxNDEyLjQ4NDM3NSwieSI6OTEuNTY4NjM0MzEzMjY4fV0=" data-look="classic" marker-end="url(#mmd0-265530_flowchart-v2-pointEnd)"></path><path d="M1242.625,262.745L1327.555,262.745L1438.98,155.524" id="mmd0-265530-L_A1_A2_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A1_A2_0" data-points="W3sieCI6MTI0Mi42MjUsInkiOjI2Mi43NDQ1OTgzODg2NzE5fSx7IngiOjEzMjcuNTU0Njg3NSwieSI6MjYyLjc0NDU5ODM4ODY3MTl9LHsieCI6MTQ0MS44NjIwNjA5ODg5NDIyLCJ5IjoxNTIuNzV9XQ==" data-look="classic" marker-end="url(#mmd0-265530_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_R_T_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(386.5390625, 117.75)"><g class="label" data-id="L_T_INV_0" transform="translate(-13.2265625, -10.5)"><foreignObject width="26.453125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>écrit</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_R_AP_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_INV_AP_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_V_AP_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(992.5859375, 262.7445983886719)"><g class="label" data-id="L_AP_A1_0" transform="translate(-64.7890625, -10.5)"><foreignObject width="129.578125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>rôles socle + intranet</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1162.5, 57.75)"><g class="label" data-id="L_AP_A2_0" transform="translate(-56.6171875, -10.5)"><foreignObject width="113.234375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>rôles socle + base</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1327.5546875, 262.7445983886719)"><g class="label" data-id="L_A1_A2_0" transform="translate(-59.9296875, -21)"><foreignObject width="119.859375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>3306, autorisé<br>pour .81 seulement</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="mmd0-265530-flowchart-R-0" data-look="classic" transform="translate(107.296875, 82.75)"><rect class="basic label-container" style="" x="-74.296875" y="-24.5" width="148.59375" height="49"></rect><g class="label" style="" transform="translate(-46.296875, -10.5)"><rect></rect><foreignObject width="92.59375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>reconstruire.sh</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-265530-flowchart-T-1" data-look="classic" transform="translate(289.953125, 117.75)"><rect class="basic label-container" style="" x="-58.359375" y="-35" width="116.71875" height="70"></rect><g class="label" style="" transform="translate(-30.359375, -21)"><rect></rect><foreignObject width="60.71875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>tofu apply<br>proxmox/</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-265530-flowchart-INV-3" data-look="classic" transform="translate(520.078125, 117.75)"><rect class="basic label-container" style="" x="-95.3125" y="-24.5" width="190.625" height="49"></rect><g class="label" style="" transform="translate(-67.3125, -10.5)"><rect></rect><foreignObject width="134.625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>ansible/inventaire.yml</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-265530-flowchart-AP-5" data-look="classic" transform="translate(771.59375, 117.75)"><rect class="basic label-container" style="" x="-106.203125" y="-24.5" width="212.40625" height="49"></rect><g class="label" style="" transform="translate(-78.203125, -10.5)"><rect></rect><foreignObject width="156.40625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>ansible-playbook site.yml</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-265530-flowchart-V-8" data-look="classic" transform="translate(520.078125, 234.24639892578125)"><path d="M0,9.330930742713882 a37.21875,9.330930742713882 0,0,0 74.4375,0 a37.21875,9.330930742713882 0,0,0 -74.4375,0 l0,65.33093074271389 a37.21875,9.330930742713882 0,0,0 74.4375,0 l0,-65.33093074271389" class="basic label-container outer-path" style="" label-offset-y="9.330930742713882" transform="translate(-37.21875, -41.996396114070826)"></path><g class="label" style="" transform="translate(-30.21875, -11.666666666666666)"><rect></rect><foreignObject width="60.4375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>coffre.yml<br>chiffré</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-265530-flowchart-A1-11" data-look="classic" transform="translate(1162.5, 262.7445983886719)"><rect class="basic label-container" style="" x="-80.125" y="-35" width="160.25" height="70"></rect><g class="label" style="" transform="translate(-52.125, -21)"><rect></rect><foreignObject width="104.25" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>app-01 · .81<br>nginx, PHP-FPM</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-265530-flowchart-A2-13" data-look="classic" transform="translate(1478.234375, 117.75)"><rect class="basic label-container" style="" x="-65.75" y="-35" width="131.5" height="70"></rect><g class="label" style="" transform="translate(-37.75, -21)"><rect></rect><foreignObject width="75.5" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>app-02 · .82<br>MariaDB</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd0-265530-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd0-265530-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd0-265530-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f3a5f" stop-opacity="1"></stop><stop offset="100%" stop-color="#2d6a3e" stop-opacity="1"></stop></linearGradient></svg></div></div>
+<h2 id="partie-a.-avant-de-commencer-10-min">Partie A. Avant de commencer (10 min)</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/ansible</span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="ex">ansible</span> all <span class="at">-m</span> ping</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="ex">ansible-playbook</span> socle.yml <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-4</span></span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code></pre></div></div>
+<p>Résultat attendu : les deux serveurs répondent, <code>changed=0</code>, et un dépôt propre. Sinon, terminez le TP 6.</p>
+<h2 id="partie-b.-le-socle-devient-un-rôle-25-min">Partie B. Le socle devient un rôle (25 min)</h2>
+<ol type="1">
+<li>L’arborescence, et les fichiers existants déplacés avec <code>git mv</code> (Git garde leur historique) :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> roles/socle/<span class="dt">{tasks</span><span class="op">,</span><span class="dt">handlers</span><span class="op">,</span><span class="dt">templates</span><span class="op">,</span><span class="dt">defaults}</span> group_vars/all</span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="fu">git</span> mv modeles/issue.net.j2 modeles/sshd-hexalog.conf.j2 roles/socle/templates/</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a><span class="fu">git</span> mv group_vars/all.yml group_vars/all/vars.yml</span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Les valeurs propres au socle passent dans les <strong>valeurs par défaut</strong> du rôle :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/socle/defaults/main.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="co"># Valeurs par défaut du rôle socle (remplacées par group_vars si besoin)</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="fu">fuseau</span><span class="kw">:</span><span class="at"> Europe/Paris</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="fu">admins_ssh</span><span class="kw">:</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> sysadmin</span></span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a><span class="fu">paquets_socle</span><span class="kw">:</span></span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> vim</span></span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> curl</span></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> htop</span></span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> chrony</span></span>
+<span id="cb4-10"><a aria-hidden="true" href="#cb4-10" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> unattended-upgrades</span></span>
+<span id="cb4-11"><a aria-hidden="true" href="#cb4-11" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> ufw</span></span></code></pre></div></div>
+<ol start="3" type="1">
+<li>Les tâches sont celles de <code>socle.yml</code>, sans l’en-tête du play, sans <code>tasks:</code>, décalées de quatre espaces vers la gauche, et avec <code>src: issue.net.j2</code> au lieu de <code>src: modeles/issue.net.j2</code> (le rôle sait où sont ses modèles). Les gestionnaires vont dans leur propre fichier :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="fu">nano</span> roles/socle/tasks/main.yml</span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="fu">nano</span> roles/socle/handlers/main.yml</span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/socle/handlers/main.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb6"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="co"># Gestionnaires du rôle socle</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Recharger SSH</span></span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> ssh</span></span>
+<span id="cb6-5"><a aria-hidden="true" href="#cb6-5" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> reloaded</span></span></code></pre></div></div>
+<ol start="4" type="1">
+<li>Les variables communes ne gardent que ce qui concerne toute l’infrastructure :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/group_vars/all/vars.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="co"># Variables communes à tous les serveurs</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="fu">poste_controle</span><span class="kw">:</span><span class="at"> 10.20.N.50</span></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="fu">reseau_hexalog</span><span class="kw">:</span><span class="at"> 10.20.N.0/24</span></span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a><span class="fu">db_nom</span><span class="kw">:</span><span class="at"> intranet</span></span>
+<span id="cb7-5"><a aria-hidden="true" href="#cb7-5" tabindex="-1"></a><span class="fu">db_utilisateur</span><span class="kw">:</span><span class="at"> intranet</span></span>
+<span id="cb7-6"><a aria-hidden="true" href="#cb7-6" tabindex="-1"></a><span class="fu">db_motdepasse</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ vault_db_motdepasse }}"</span></span>
+<span id="cb7-7"><a aria-hidden="true" href="#cb7-7" tabindex="-1"></a><span class="fu">db_hote</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ hostvars[groups['bdd'][0]].ansible_host }}"</span></span>
+<span id="cb7-8"><a aria-hidden="true" href="#cb7-8" tabindex="-1"></a><span class="fu">serveurs_web</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ groups['web'] | map('extract', hostvars, 'ansible_host') | list }}"</span></span></code></pre></div></div>
+<ol start="5" type="1">
+<li>Le playbook principal, pour l’instant avec le seul socle :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/site.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="co"># L'intranet d'Hexalog sur le cloud privé : socle partout, base sur bdd, application sur web</span></span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Attendre que les serveurs répondent</span></span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a><span class="at">  </span><span class="fu">hosts</span><span class="kw">:</span><span class="at"> all</span></span>
+<span id="cb8-4"><a aria-hidden="true" href="#cb8-4" tabindex="-1"></a><span class="at">  </span><span class="fu">gather_facts</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb8-5"><a aria-hidden="true" href="#cb8-5" tabindex="-1"></a><span class="at">  </span><span class="fu">tasks</span><span class="kw">:</span></span>
+<span id="cb8-6"><a aria-hidden="true" href="#cb8-6" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Connexion SSH possible</span></span>
+<span id="cb8-7"><a aria-hidden="true" href="#cb8-7" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.wait_for_connection</span><span class="kw">:</span></span>
+<span id="cb8-8"><a aria-hidden="true" href="#cb8-8" tabindex="-1"></a><span class="at">        </span><span class="fu">timeout</span><span class="kw">:</span><span class="at"> </span><span class="dv">300</span></span>
+<span id="cb8-9"><a aria-hidden="true" href="#cb8-9" tabindex="-1"></a></span>
+<span id="cb8-10"><a aria-hidden="true" href="#cb8-10" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Socle commun</span></span>
+<span id="cb8-11"><a aria-hidden="true" href="#cb8-11" tabindex="-1"></a><span class="at">  </span><span class="fu">hosts</span><span class="kw">:</span><span class="at"> all</span></span>
+<span id="cb8-12"><a aria-hidden="true" href="#cb8-12" tabindex="-1"></a><span class="at">  </span><span class="fu">become</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb8-13"><a aria-hidden="true" href="#cb8-13" tabindex="-1"></a><span class="at">  </span><span class="fu">roles</span><span class="kw">:</span></span>
+<span id="cb8-14"><a aria-hidden="true" href="#cb8-14" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> socle</span></span></code></pre></div></div>
+<ol start="6" type="1">
+<li>La preuve qu’une réorganisation ne change rien :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="ex">ansible-playbook</span> site.yml <span class="at">--syntax-check</span></span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a><span class="ex">ansible-playbook</span> site.yml</span></code></pre></div></div>
+<p>La variable <code>vault_db_motdepasse</code> n’existe pas encore : ce n’est pas un problème, car Ansible n’évalue une variable qu’au moment où une tâche s’en sert, et aucune tâche du socle n’utilise le mot de passe. Résultat attendu : <code>changed=0</code>. Si une tâche change, comparez avec l’ancien <code>socle.yml</code> avant d’aller plus loin. Puis <code>git rm socle.yml</code>.</p>
+<h2 id="partie-c.-le-coffre-20-min">Partie C. Le coffre (20 min)</h2>
+<ol type="1">
+<li>La phrase du coffre, longue et aléatoire, dans un fichier protégé hors du dépôt, et déclarée dans <code>ansible.cfg</code> :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="ex">openssl</span> rand <span class="at">-base64</span> 32 <span class="op">&gt;</span> ~/.config/hexalog/coffre.txt</span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="fu">chmod</span> 600 ~/.config/hexalog/coffre.txt</span>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"vault_password_file = ~/.config/hexalog/coffre.txt"</span> <span class="op">&gt;&gt;</span> ansible.cfg</span>
+<span id="cb10-4"><a aria-hidden="true" href="#cb10-4" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-3</span> ansible.cfg</span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Le fichier chiffré, avec le <strong>même</strong> mot de passe que celui de la base conteneurisée (TP 3), ce qui servira à la migration :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="fu">grep</span> DB_MOTDEPASSE ~/hexalog/conteneurs/.env</span>
+<span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a><span class="va">EDITOR</span><span class="op">=</span>nano <span class="ex">ansible-vault</span> create group_vars/all/coffre.yml</span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : group_vars/all/coffre.yml (dans l'éditeur)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb12"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a><span class="fu">vault_db_motdepasse</span><span class="kw">:</span><span class="at"> LE_MOT_DE_PASSE_AFFICHÉ</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a><span class="fu">cat</span> group_vars/all/coffre.yml <span class="kw">|</span> <span class="fu">head</span> <span class="at">-3</span></span>
+<span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a><span class="ex">ansible-vault</span> view group_vars/all/coffre.yml</span>
+<span id="cb13-3"><a aria-hidden="true" href="#cb13-3" tabindex="-1"></a><span class="ex">ansible</span> all <span class="at">-m</span> debug <span class="at">-a</span> <span class="st">"var=db_motdepasse"</span> <span class="at">--limit</span> app-01</span></code></pre></div></div>
+<p>Le fichier est illisible sans la phrase du coffre ; Ansible, qui la connaît, le déchiffre en mémoire. Notez que <code>debug</code> affiche le secret : c’est pourquoi les tâches qui le manipulent portent <code>no_log: true</code>.</p>
+<h2 id="partie-d.-le-rôle-base-40-min">Partie D. Le rôle base (40 min)</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> roles/base/<span class="dt">{tasks</span><span class="op">,</span><span class="dt">handlers</span><span class="op">,</span><span class="dt">templates</span><span class="op">,</span><span class="dt">defaults</span><span class="op">,</span><span class="dt">files}</span></span>
+<span id="cb14-2"><a aria-hidden="true" href="#cb14-2" tabindex="-1"></a><span class="fu">cp</span> ~/hexalog/conteneurs/schema.sql roles/base/files/</span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/base/defaults/main.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb15"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a><span class="co"># Valeurs par défaut du rôle base</span></span>
+<span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a><span class="fu">base_socket</span><span class="kw">:</span><span class="at"> /run/mysqld/mysqld.sock</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/base/templates/60-hexalog.cnf.j2</span><button class="copy" type="button">Copier</button></div><pre class="jinja"><code>{{ ansible_managed | comment }}
+# MariaDB n'écoute que sur l'adresse du serveur (le pare-feu filtre en plus)
+[mysqld]
+bind-address = {{ ansible_facts.default_ipv4.address }}</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/base/handlers/main.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb17"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb17-1"><a aria-hidden="true" href="#cb17-1" tabindex="-1"></a><span class="co"># Gestionnaires du rôle base</span></span>
+<span id="cb17-2"><a aria-hidden="true" href="#cb17-2" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer MariaDB</span></span>
+<span id="cb17-3"><a aria-hidden="true" href="#cb17-3" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="cb17-4"><a aria-hidden="true" href="#cb17-4" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> mariadb</span></span>
+<span id="cb17-5"><a aria-hidden="true" href="#cb17-5" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/base/tasks/main.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb18"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb18-1"><a aria-hidden="true" href="#cb18-1" tabindex="-1"></a><span class="co"># Base de données de l'intranet : MariaDB, base, compte applicatif, pare-feu</span></span>
+<span id="cb18-2"><a aria-hidden="true" href="#cb18-2" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> MariaDB et le module Python utilisé par Ansible</span></span>
+<span id="cb18-3"><a aria-hidden="true" href="#cb18-3" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
+<span id="cb18-4"><a aria-hidden="true" href="#cb18-4" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span></span>
+<span id="cb18-5"><a aria-hidden="true" href="#cb18-5" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> mariadb-server</span></span>
+<span id="cb18-6"><a aria-hidden="true" href="#cb18-6" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> python3-pymysql</span></span>
+<span id="cb18-7"><a aria-hidden="true" href="#cb18-7" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> present</span></span>
+<span id="cb18-8"><a aria-hidden="true" href="#cb18-8" tabindex="-1"></a><span class="at">    </span><span class="fu">update_cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb18-9"><a aria-hidden="true" href="#cb18-9" tabindex="-1"></a><span class="at">    </span><span class="fu">cache_valid_time</span><span class="kw">:</span><span class="at"> </span><span class="dv">3600</span></span>
+<span id="cb18-10"><a aria-hidden="true" href="#cb18-10" tabindex="-1"></a></span>
+<span id="cb18-11"><a aria-hidden="true" href="#cb18-11" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Écoute sur l'adresse du serveur</span></span>
+<span id="cb18-12"><a aria-hidden="true" href="#cb18-12" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.template</span><span class="kw">:</span></span>
+<span id="cb18-13"><a aria-hidden="true" href="#cb18-13" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> 60-hexalog.cnf.j2</span></span>
+<span id="cb18-14"><a aria-hidden="true" href="#cb18-14" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/mysql/mariadb.conf.d/60-hexalog.cnf</span></span>
+<span id="cb18-15"><a aria-hidden="true" href="#cb18-15" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb18-16"><a aria-hidden="true" href="#cb18-16" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb18-17"><a aria-hidden="true" href="#cb18-17" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">"0644"</span></span>
+<span id="cb18-18"><a aria-hidden="true" href="#cb18-18" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Redémarrer MariaDB</span></span>
+<span id="cb18-19"><a aria-hidden="true" href="#cb18-19" tabindex="-1"></a></span>
+<span id="cb18-20"><a aria-hidden="true" href="#cb18-20" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> MariaDB démarré, et au démarrage du serveur</span></span>
+<span id="cb18-21"><a aria-hidden="true" href="#cb18-21" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="cb18-22"><a aria-hidden="true" href="#cb18-22" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> mariadb</span></span>
+<span id="cb18-23"><a aria-hidden="true" href="#cb18-23" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span>
+<span id="cb18-24"><a aria-hidden="true" href="#cb18-24" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb18-25"><a aria-hidden="true" href="#cb18-25" tabindex="-1"></a></span>
+<span id="cb18-26"><a aria-hidden="true" href="#cb18-26" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrage éventuel de MariaDB maintenant</span></span>
+<span id="cb18-27"><a aria-hidden="true" href="#cb18-27" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span>
+<span id="cb18-28"><a aria-hidden="true" href="#cb18-28" tabindex="-1"></a></span>
+<span id="cb18-29"><a aria-hidden="true" href="#cb18-29" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Base de l'intranet</span></span>
+<span id="cb18-30"><a aria-hidden="true" href="#cb18-30" tabindex="-1"></a><span class="at">  </span><span class="fu">community.mysql.mysql_db</span><span class="kw">:</span></span>
+<span id="cb18-31"><a aria-hidden="true" href="#cb18-31" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ db_nom }}"</span></span>
+<span id="cb18-32"><a aria-hidden="true" href="#cb18-32" tabindex="-1"></a><span class="at">    </span><span class="fu">encoding</span><span class="kw">:</span><span class="at"> utf8mb4</span></span>
+<span id="cb18-33"><a aria-hidden="true" href="#cb18-33" tabindex="-1"></a><span class="at">    </span><span class="fu">collation</span><span class="kw">:</span><span class="at"> utf8mb4_unicode_ci</span></span>
+<span id="cb18-34"><a aria-hidden="true" href="#cb18-34" tabindex="-1"></a><span class="at">    </span><span class="fu">login_unix_socket</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ base_socket }}"</span></span>
+<span id="cb18-35"><a aria-hidden="true" href="#cb18-35" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> base_creee</span></span>
+<span id="cb18-36"><a aria-hidden="true" href="#cb18-36" tabindex="-1"></a></span>
+<span id="cb18-37"><a aria-hidden="true" href="#cb18-37" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Script de création de la table</span></span>
+<span id="cb18-38"><a aria-hidden="true" href="#cb18-38" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
+<span id="cb18-39"><a aria-hidden="true" href="#cb18-39" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> schema.sql</span></span>
+<span id="cb18-40"><a aria-hidden="true" href="#cb18-40" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /root/schema-intranet.sql</span></span>
+<span id="cb18-41"><a aria-hidden="true" href="#cb18-41" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb18-42"><a aria-hidden="true" href="#cb18-42" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb18-43"><a aria-hidden="true" href="#cb18-43" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">"0600"</span></span>
+<span id="cb18-44"><a aria-hidden="true" href="#cb18-44" tabindex="-1"></a></span>
+<span id="cb18-45"><a aria-hidden="true" href="#cb18-45" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Table et données de départ (base neuve seulement)</span></span>
+<span id="cb18-46"><a aria-hidden="true" href="#cb18-46" tabindex="-1"></a><span class="at">  </span><span class="fu">community.mysql.mysql_db</span><span class="kw">:</span></span>
+<span id="cb18-47"><a aria-hidden="true" href="#cb18-47" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ db_nom }}"</span></span>
+<span id="cb18-48"><a aria-hidden="true" href="#cb18-48" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> import</span></span>
+<span id="cb18-49"><a aria-hidden="true" href="#cb18-49" tabindex="-1"></a><span class="at">    </span><span class="fu">target</span><span class="kw">:</span><span class="at"> /root/schema-intranet.sql</span></span>
+<span id="cb18-50"><a aria-hidden="true" href="#cb18-50" tabindex="-1"></a><span class="at">    </span><span class="fu">login_unix_socket</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ base_socket }}"</span></span>
+<span id="cb18-51"><a aria-hidden="true" href="#cb18-51" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> base_creee.changed</span></span>
+<span id="cb18-52"><a aria-hidden="true" href="#cb18-52" tabindex="-1"></a></span>
+<span id="cb18-53"><a aria-hidden="true" href="#cb18-53" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Compte de l'intranet, depuis chaque serveur web</span></span>
+<span id="cb18-54"><a aria-hidden="true" href="#cb18-54" tabindex="-1"></a><span class="at">  </span><span class="fu">community.mysql.mysql_user</span><span class="kw">:</span></span>
+<span id="cb18-55"><a aria-hidden="true" href="#cb18-55" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ db_utilisateur }}"</span></span>
+<span id="cb18-56"><a aria-hidden="true" href="#cb18-56" tabindex="-1"></a><span class="at">    </span><span class="fu">host</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ item }}"</span></span>
+<span id="cb18-57"><a aria-hidden="true" href="#cb18-57" tabindex="-1"></a><span class="at">    </span><span class="fu">password</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ db_motdepasse }}"</span></span>
+<span id="cb18-58"><a aria-hidden="true" href="#cb18-58" tabindex="-1"></a><span class="at">    </span><span class="fu">priv</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ db_nom }}.*:SELECT,INSERT,UPDATE,DELETE"</span></span>
+<span id="cb18-59"><a aria-hidden="true" href="#cb18-59" tabindex="-1"></a><span class="at">    </span><span class="fu">column_case_sensitive</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb18-60"><a aria-hidden="true" href="#cb18-60" tabindex="-1"></a><span class="at">    </span><span class="fu">login_unix_socket</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ base_socket }}"</span></span>
+<span id="cb18-61"><a aria-hidden="true" href="#cb18-61" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ serveurs_web }}"</span></span>
+<span id="cb18-62"><a aria-hidden="true" href="#cb18-62" tabindex="-1"></a><span class="at">  </span><span class="fu">no_log</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb18-63"><a aria-hidden="true" href="#cb18-63" tabindex="-1"></a></span>
+<span id="cb18-64"><a aria-hidden="true" href="#cb18-64" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"Pare-feu : MariaDB depuis les serveurs web seulement"</span></span>
+<span id="cb18-65"><a aria-hidden="true" href="#cb18-65" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
+<span id="cb18-66"><a aria-hidden="true" href="#cb18-66" tabindex="-1"></a><span class="at">    </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> allow</span></span>
+<span id="cb18-67"><a aria-hidden="true" href="#cb18-67" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="st">"3306"</span></span>
+<span id="cb18-68"><a aria-hidden="true" href="#cb18-68" tabindex="-1"></a><span class="at">    </span><span class="fu">proto</span><span class="kw">:</span><span class="at"> tcp</span></span>
+<span id="cb18-69"><a aria-hidden="true" href="#cb18-69" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ item }}"</span></span>
+<span id="cb18-70"><a aria-hidden="true" href="#cb18-70" tabindex="-1"></a><span class="at">    </span><span class="fu">comment</span><span class="kw">:</span><span class="at"> MariaDB depuis le web</span></span>
+<span id="cb18-71"><a aria-hidden="true" href="#cb18-71" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ serveurs_web }}"</span></span></code></pre></div></div>
+<p>Points à remarquer : <code>root</code> se connecte à MariaDB par le <strong>socket</strong> local, sans mot de passe (authentification <code>unix_socket</code> de Debian) ; le compte <code>intranet</code> n’a que les droits de lecture et d’écriture sur sa base, et seulement <strong>depuis</strong> l’adresse du serveur web ; le script de départ n’est importé que si la base vient d’être créée.</p>
+<p>Ajoutez le play à la fin de <code>site.yml</code>, puis appliquez :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/site.yml (à la fin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb19"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb19-1"><a aria-hidden="true" href="#cb19-1" tabindex="-1"></a></span>
+<span id="cb19-2"><a aria-hidden="true" href="#cb19-2" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Base de données</span></span>
+<span id="cb19-3"><a aria-hidden="true" href="#cb19-3" tabindex="-1"></a><span class="at">  </span><span class="fu">hosts</span><span class="kw">:</span><span class="at"> bdd</span></span>
+<span id="cb19-4"><a aria-hidden="true" href="#cb19-4" tabindex="-1"></a><span class="at">  </span><span class="fu">become</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-5"><a aria-hidden="true" href="#cb19-5" tabindex="-1"></a><span class="at">  </span><span class="fu">roles</span><span class="kw">:</span></span>
+<span id="cb19-6"><a aria-hidden="true" href="#cb19-6" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> base</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a aria-hidden="true" href="#cb20-1" tabindex="-1"></a><span class="ex">ansible-playbook</span> site.yml <span class="at">--limit</span> bdd</span>
+<span id="cb20-2"><a aria-hidden="true" href="#cb20-2" tabindex="-1"></a><span class="ex">ansible</span> bdd <span class="at">-b</span> <span class="at">-a</span> <span class="st">"mariadb -e </span><span class="dt">\"</span><span class="st">SELECT user, host FROM mysql.user; SELECT COUNT(*) FROM intranet.expeditions;</span><span class="dt">\"</span><span class="st">"</span></span>
+<span id="cb20-3"><a aria-hidden="true" href="#cb20-3" tabindex="-1"></a><span class="ex">ansible</span> bdd <span class="at">-b</span> <span class="at">-a</span> <span class="st">"ss -ltnp"</span> <span class="kw">|</span> <span class="fu">grep</span> 3306</span></code></pre></div></div>
+<p>Résultat attendu : le compte <code>intranet@10.20.N.81</code>, <code>8</code> expéditions, et MariaDB à l’écoute sur <code>10.20.N.82:3306</code> (pas sur toutes les adresses).</p>
+<h2 id="partie-e.-le-rôle-intranet-50-min">Partie E. Le rôle intranet (50 min)</h2>
+<ol type="1">
+<li>Le code de l’application est <strong>le même</strong> que dans l’image Docker du TP 3 :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a aria-hidden="true" href="#cb21-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> roles/intranet/<span class="dt">{tasks</span><span class="op">,</span><span class="dt">handlers</span><span class="op">,</span><span class="dt">templates</span><span class="op">,</span><span class="dt">defaults</span><span class="op">,</span><span class="dt">files}</span></span>
+<span id="cb21-2"><a aria-hidden="true" href="#cb21-2" tabindex="-1"></a><span class="fu">cp</span> ~/hexalog/conteneurs/app/<span class="dt">{index.php</span><span class="op">,</span><span class="dt">sante.php</span><span class="op">,</span><span class="dt">db.php}</span> roles/intranet/files/</span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/intranet/defaults/main.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb22"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb22-1"><a aria-hidden="true" href="#cb22-1" tabindex="-1"></a><span class="co"># Valeurs par défaut du rôle intranet</span></span>
+<span id="cb22-2"><a aria-hidden="true" href="#cb22-2" tabindex="-1"></a><span class="fu">php_version</span><span class="kw">:</span><span class="at"> </span><span class="st">"8.4"</span></span>
+<span id="cb22-3"><a aria-hidden="true" href="#cb22-3" tabindex="-1"></a><span class="fu">intranet_dossier</span><span class="kw">:</span><span class="at"> /var/www/intranet</span></span>
+<span id="cb22-4"><a aria-hidden="true" href="#cb22-4" tabindex="-1"></a><span class="fu">app_version</span><span class="kw">:</span><span class="at"> </span><span class="st">"1.1"</span></span></code></pre></div></div>
+<ol start="2" type="1">
+<li>En conteneur, la configuration arrivait par les variables d’environnement. Sur une VM, c’est PHP-FPM qui les fournit à l’application, depuis la configuration de son pool :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/intranet/templates/pool-intranet.conf.j2</span><button class="copy" type="button">Copier</button></div><pre class="jinja"><code>{{ ansible_managed | comment(decoration='; ') }}
+; Pool PHP-FPM de l'intranet : la configuration passe par l'environnement
+[intranet]
+user = www-data
+group = www-data
+listen = /run/php/intranet.sock
+listen.owner = www-data
+listen.group = www-data
+pm = dynamic
+pm.max_children = 5
+pm.start_servers = 2
+pm.min_spare_servers = 1
+pm.max_spare_servers = 3
+clear_env = yes
+env[DB_HOTE] = {{ db_hote }}
+env[DB_BASE] = {{ db_nom }}
+env[DB_UTILISATEUR] = {{ db_utilisateur }}
+env[DB_MOTDEPASSE] = {{ db_motdepasse }}
+env[APP_VERSION] = {{ app_version }}
+env[APP_LIEU] = {{ inventory_hostname }}</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/intranet/templates/nginx-intranet.j2</span><button class="copy" type="button">Copier</button></div><pre class="jinja"><code>{{ ansible_managed | comment }}
+# Intranet Hexalog
+server {
+    listen 80 default_server;
+    server_name _;
+    root {{ intranet_dossier }};
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    location = /db.php {
+        deny all;
+    }
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/intranet.sock;
+    }
+}</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/intranet/handlers/main.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb25"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb25-1"><a aria-hidden="true" href="#cb25-1" tabindex="-1"></a><span class="co"># Gestionnaires du rôle intranet</span></span>
+<span id="cb25-2"><a aria-hidden="true" href="#cb25-2" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer PHP-FPM</span></span>
+<span id="cb25-3"><a aria-hidden="true" href="#cb25-3" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="cb25-4"><a aria-hidden="true" href="#cb25-4" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"php{{ php_version }}-fpm"</span></span>
+<span id="cb25-5"><a aria-hidden="true" href="#cb25-5" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
+<span id="cb25-6"><a aria-hidden="true" href="#cb25-6" tabindex="-1"></a></span>
+<span id="cb25-7"><a aria-hidden="true" href="#cb25-7" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Recharger nginx</span></span>
+<span id="cb25-8"><a aria-hidden="true" href="#cb25-8" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="cb25-9"><a aria-hidden="true" href="#cb25-9" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx</span></span>
+<span id="cb25-10"><a aria-hidden="true" href="#cb25-10" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> reloaded</span></span></code></pre></div></div>
+<ol start="3" type="1">
+<li>Les tâches, qui se terminent par une <strong>recette automatique</strong> : le déploiement échoue si l’intranet ne lit pas sa base.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/roles/intranet/tasks/main.yml</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb26"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb26-1"><a aria-hidden="true" href="#cb26-1" tabindex="-1"></a><span class="co"># Application intranet : nginx, PHP-FPM, code, configuration, pare-feu, recette</span></span>
+<span id="cb26-2"><a aria-hidden="true" href="#cb26-2" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx et PHP-FPM</span></span>
+<span id="cb26-3"><a aria-hidden="true" href="#cb26-3" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
+<span id="cb26-4"><a aria-hidden="true" href="#cb26-4" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span></span>
+<span id="cb26-5"><a aria-hidden="true" href="#cb26-5" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> nginx</span></span>
+<span id="cb26-6"><a aria-hidden="true" href="#cb26-6" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"php{{ php_version }}-fpm"</span></span>
+<span id="cb26-7"><a aria-hidden="true" href="#cb26-7" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"php{{ php_version }}-mysql"</span></span>
+<span id="cb26-8"><a aria-hidden="true" href="#cb26-8" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> present</span></span>
+<span id="cb26-9"><a aria-hidden="true" href="#cb26-9" tabindex="-1"></a><span class="at">    </span><span class="fu">update_cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb26-10"><a aria-hidden="true" href="#cb26-10" tabindex="-1"></a><span class="at">    </span><span class="fu">cache_valid_time</span><span class="kw">:</span><span class="at"> </span><span class="dv">3600</span></span>
+<span id="cb26-11"><a aria-hidden="true" href="#cb26-11" tabindex="-1"></a></span>
+<span id="cb26-12"><a aria-hidden="true" href="#cb26-12" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Dossier de l'application</span></span>
+<span id="cb26-13"><a aria-hidden="true" href="#cb26-13" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
+<span id="cb26-14"><a aria-hidden="true" href="#cb26-14" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ intranet_dossier }}"</span></span>
+<span id="cb26-15"><a aria-hidden="true" href="#cb26-15" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> directory</span></span>
+<span id="cb26-16"><a aria-hidden="true" href="#cb26-16" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb26-17"><a aria-hidden="true" href="#cb26-17" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> www-data</span></span>
+<span id="cb26-18"><a aria-hidden="true" href="#cb26-18" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">"0750"</span></span>
+<span id="cb26-19"><a aria-hidden="true" href="#cb26-19" tabindex="-1"></a></span>
+<span id="cb26-20"><a aria-hidden="true" href="#cb26-20" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Code de l'application</span></span>
+<span id="cb26-21"><a aria-hidden="true" href="#cb26-21" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
+<span id="cb26-22"><a aria-hidden="true" href="#cb26-22" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ item }}"</span></span>
+<span id="cb26-23"><a aria-hidden="true" href="#cb26-23" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ intranet_dossier }}/{{ item }}"</span></span>
+<span id="cb26-24"><a aria-hidden="true" href="#cb26-24" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb26-25"><a aria-hidden="true" href="#cb26-25" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> www-data</span></span>
+<span id="cb26-26"><a aria-hidden="true" href="#cb26-26" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">"0640"</span></span>
+<span id="cb26-27"><a aria-hidden="true" href="#cb26-27" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span></span>
+<span id="cb26-28"><a aria-hidden="true" href="#cb26-28" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> index.php</span></span>
+<span id="cb26-29"><a aria-hidden="true" href="#cb26-29" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> sante.php</span></span>
+<span id="cb26-30"><a aria-hidden="true" href="#cb26-30" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> db.php</span></span>
+<span id="cb26-31"><a aria-hidden="true" href="#cb26-31" tabindex="-1"></a></span>
+<span id="cb26-32"><a aria-hidden="true" href="#cb26-32" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Pool PHP-FPM de l'intranet (il contient le mot de passe)</span></span>
+<span id="cb26-33"><a aria-hidden="true" href="#cb26-33" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.template</span><span class="kw">:</span></span>
+<span id="cb26-34"><a aria-hidden="true" href="#cb26-34" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> pool-intranet.conf.j2</span></span>
+<span id="cb26-35"><a aria-hidden="true" href="#cb26-35" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> </span><span class="st">"/etc/php/{{ php_version }}/fpm/pool.d/intranet.conf"</span></span>
+<span id="cb26-36"><a aria-hidden="true" href="#cb26-36" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb26-37"><a aria-hidden="true" href="#cb26-37" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb26-38"><a aria-hidden="true" href="#cb26-38" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">"0600"</span></span>
+<span id="cb26-39"><a aria-hidden="true" href="#cb26-39" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Redémarrer PHP-FPM</span></span>
+<span id="cb26-40"><a aria-hidden="true" href="#cb26-40" tabindex="-1"></a></span>
+<span id="cb26-41"><a aria-hidden="true" href="#cb26-41" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Pool par défaut retiré</span></span>
+<span id="cb26-42"><a aria-hidden="true" href="#cb26-42" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
+<span id="cb26-43"><a aria-hidden="true" href="#cb26-43" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> </span><span class="st">"/etc/php/{{ php_version }}/fpm/pool.d/www.conf"</span></span>
+<span id="cb26-44"><a aria-hidden="true" href="#cb26-44" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> absent</span></span>
+<span id="cb26-45"><a aria-hidden="true" href="#cb26-45" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Redémarrer PHP-FPM</span></span>
+<span id="cb26-46"><a aria-hidden="true" href="#cb26-46" tabindex="-1"></a></span>
+<span id="cb26-47"><a aria-hidden="true" href="#cb26-47" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Site nginx de l'intranet</span></span>
+<span id="cb26-48"><a aria-hidden="true" href="#cb26-48" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.template</span><span class="kw">:</span></span>
+<span id="cb26-49"><a aria-hidden="true" href="#cb26-49" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> nginx-intranet.j2</span></span>
+<span id="cb26-50"><a aria-hidden="true" href="#cb26-50" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/nginx/sites-available/intranet</span></span>
+<span id="cb26-51"><a aria-hidden="true" href="#cb26-51" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb26-52"><a aria-hidden="true" href="#cb26-52" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> root</span></span>
+<span id="cb26-53"><a aria-hidden="true" href="#cb26-53" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">"0644"</span></span>
+<span id="cb26-54"><a aria-hidden="true" href="#cb26-54" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Recharger nginx</span></span>
+<span id="cb26-55"><a aria-hidden="true" href="#cb26-55" tabindex="-1"></a></span>
+<span id="cb26-56"><a aria-hidden="true" href="#cb26-56" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Site de l'intranet activé</span></span>
+<span id="cb26-57"><a aria-hidden="true" href="#cb26-57" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
+<span id="cb26-58"><a aria-hidden="true" href="#cb26-58" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> /etc/nginx/sites-available/intranet</span></span>
+<span id="cb26-59"><a aria-hidden="true" href="#cb26-59" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/nginx/sites-enabled/intranet</span></span>
+<span id="cb26-60"><a aria-hidden="true" href="#cb26-60" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> link</span></span>
+<span id="cb26-61"><a aria-hidden="true" href="#cb26-61" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Recharger nginx</span></span>
+<span id="cb26-62"><a aria-hidden="true" href="#cb26-62" tabindex="-1"></a></span>
+<span id="cb26-63"><a aria-hidden="true" href="#cb26-63" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Site par défaut désactivé</span></span>
+<span id="cb26-64"><a aria-hidden="true" href="#cb26-64" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
+<span id="cb26-65"><a aria-hidden="true" href="#cb26-65" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /etc/nginx/sites-enabled/default</span></span>
+<span id="cb26-66"><a aria-hidden="true" href="#cb26-66" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> absent</span></span>
+<span id="cb26-67"><a aria-hidden="true" href="#cb26-67" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Recharger nginx</span></span>
+<span id="cb26-68"><a aria-hidden="true" href="#cb26-68" tabindex="-1"></a></span>
+<span id="cb26-69"><a aria-hidden="true" href="#cb26-69" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Configuration de nginx valide</span></span>
+<span id="cb26-70"><a aria-hidden="true" href="#cb26-70" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> nginx -t</span></span>
+<span id="cb26-71"><a aria-hidden="true" href="#cb26-71" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb26-72"><a aria-hidden="true" href="#cb26-72" tabindex="-1"></a></span>
+<span id="cb26-73"><a aria-hidden="true" href="#cb26-73" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> PHP-FPM et nginx démarrés, et au démarrage du serveur</span></span>
+<span id="cb26-74"><a aria-hidden="true" href="#cb26-74" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="cb26-75"><a aria-hidden="true" href="#cb26-75" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ item }}"</span></span>
+<span id="cb26-76"><a aria-hidden="true" href="#cb26-76" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span>
+<span id="cb26-77"><a aria-hidden="true" href="#cb26-77" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb26-78"><a aria-hidden="true" href="#cb26-78" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span></span>
+<span id="cb26-79"><a aria-hidden="true" href="#cb26-79" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"php{{ php_version }}-fpm"</span></span>
+<span id="cb26-80"><a aria-hidden="true" href="#cb26-80" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> nginx</span></span>
+<span id="cb26-81"><a aria-hidden="true" href="#cb26-81" tabindex="-1"></a></span>
+<span id="cb26-82"><a aria-hidden="true" href="#cb26-82" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"Pare-feu : HTTP depuis le réseau d'Hexalog"</span></span>
+<span id="cb26-83"><a aria-hidden="true" href="#cb26-83" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
+<span id="cb26-84"><a aria-hidden="true" href="#cb26-84" tabindex="-1"></a><span class="at">    </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> allow</span></span>
+<span id="cb26-85"><a aria-hidden="true" href="#cb26-85" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="st">"80"</span></span>
+<span id="cb26-86"><a aria-hidden="true" href="#cb26-86" tabindex="-1"></a><span class="at">    </span><span class="fu">proto</span><span class="kw">:</span><span class="at"> tcp</span></span>
+<span id="cb26-87"><a aria-hidden="true" href="#cb26-87" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">"{{ reseau_hexalog }}"</span></span>
+<span id="cb26-88"><a aria-hidden="true" href="#cb26-88" tabindex="-1"></a><span class="at">    </span><span class="fu">comment</span><span class="kw">:</span><span class="at"> Intranet</span></span>
+<span id="cb26-89"><a aria-hidden="true" href="#cb26-89" tabindex="-1"></a></span>
+<span id="cb26-90"><a aria-hidden="true" href="#cb26-90" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrages en attente, maintenant</span></span>
+<span id="cb26-91"><a aria-hidden="true" href="#cb26-91" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span>
+<span id="cb26-92"><a aria-hidden="true" href="#cb26-92" tabindex="-1"></a></span>
+<span id="cb26-93"><a aria-hidden="true" href="#cb26-93" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"Recette : l'intranet lit sa base"</span></span>
+<span id="cb26-94"><a aria-hidden="true" href="#cb26-94" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.uri</span><span class="kw">:</span></span>
+<span id="cb26-95"><a aria-hidden="true" href="#cb26-95" tabindex="-1"></a><span class="at">    </span><span class="fu">url</span><span class="kw">:</span><span class="at"> http://localhost/sante.php</span></span>
+<span id="cb26-96"><a aria-hidden="true" href="#cb26-96" tabindex="-1"></a><span class="at">    </span><span class="fu">return_content</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb26-97"><a aria-hidden="true" href="#cb26-97" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> sante</span></span>
+<span id="cb26-98"><a aria-hidden="true" href="#cb26-98" tabindex="-1"></a><span class="at">  </span><span class="fu">retries</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb26-99"><a aria-hidden="true" href="#cb26-99" tabindex="-1"></a><span class="at">  </span><span class="fu">delay</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="cb26-100"><a aria-hidden="true" href="#cb26-100" tabindex="-1"></a><span class="at">  </span><span class="fu">until</span><span class="kw">:</span><span class="at"> sante.status == 200</span></span>
+<span id="cb26-101"><a aria-hidden="true" href="#cb26-101" tabindex="-1"></a><span class="at">  </span><span class="fu">failed_when</span><span class="kw">:</span><span class="at"> </span><span class="st">"'BASE-OK' not in sante.content"</span></span></code></pre></div></div>
+<ol start="4" type="1">
+<li>Le dernier play de <code>site.yml</code>, puis le déploiement complet :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/ansible/site.yml (à la fin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb27"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb27-1"><a aria-hidden="true" href="#cb27-1" tabindex="-1"></a></span>
+<span id="cb27-2"><a aria-hidden="true" href="#cb27-2" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Application intranet</span></span>
+<span id="cb27-3"><a aria-hidden="true" href="#cb27-3" tabindex="-1"></a><span class="at">  </span><span class="fu">hosts</span><span class="kw">:</span><span class="at"> web</span></span>
+<span id="cb27-4"><a aria-hidden="true" href="#cb27-4" tabindex="-1"></a><span class="at">  </span><span class="fu">become</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb27-5"><a aria-hidden="true" href="#cb27-5" tabindex="-1"></a><span class="at">  </span><span class="fu">roles</span><span class="kw">:</span></span>
+<span id="cb27-6"><a aria-hidden="true" href="#cb27-6" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> intranet</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a aria-hidden="true" href="#cb28-1" tabindex="-1"></a><span class="ex">ansible-playbook</span> site.yml</span>
+<span id="cb28-2"><a aria-hidden="true" href="#cb28-2" tabindex="-1"></a><span class="ex">ansible-playbook</span> site.yml <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-4</span></span>
+<span id="cb28-3"><a aria-hidden="true" href="#cb28-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.81/sante.php</span>
+<span id="cb28-4"><a aria-hidden="true" href="#cb28-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.81/ <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> <span class="st">"Version.*"</span></span>
+<span id="cb28-5"><a aria-hidden="true" href="#cb28-5" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">"db.php : %{http_code}\n"</span> http://10.20.N.81/db.php</span>
+<span id="cb28-6"><a aria-hidden="true" href="#cb28-6" tabindex="-1"></a><span class="ex">ansible</span> web <span class="at">-b</span> <span class="at">-a</span> <span class="st">"ls -l /etc/php/8.4/fpm/pool.d/"</span></span></code></pre></div></div>
+<p>Résultat attendu : <code>BASE-OK expeditions=8</code>, « Version 1.1, servie par app-01 », <code>403</code> pour <code>db.php</code>, un seul pool en <code>-rw-------</code> ; et <code>changed=0</code> au second passage. Pour voir l’intranet dans votre navigateur, ouvrez depuis votre PC un tunnel ponctuel : <code>ssh -L 8081:10.20.N.81:80 ctl-lnx-01</code>, puis <code>http://localhost:8081</code>.</p>
+<h2 id="partie-f.-opentofu-écrit-linventaire-30-min">Partie F. OpenTofu écrit l’inventaire (30 min)</h2>
+<p>Jusqu’ici, l’inventaire était tenu à la main : si une VM change d’adresse ou si l’on en ajoute une, il faut penser à le modifier. OpenTofu, qui crée les VM, va l’écrire lui-même.</p>
+<ol type="1">
+<li>Chaque VM reçoit un <strong>groupe</strong> Ansible. Dans <code>~/hexalog/proxmox/variables.tf</code>, ajoutez l’attribut <code>groupe</code> au type de la variable <code>machines</code> et à chaque VM :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/proxmox/variables.tf (variable machines)</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code>variable "machines" {
+  description = "Les VM à créer : nom =&gt; dernier octet de l'adresse, nœud, mémoire, groupe Ansible"
+  type = map(object({
+    octet   = number
+    noeud   = string
+    memoire = number
+    groupe  = string
+  }))
+  default = {
+    "app-01" = { octet = 81, noeud = "pve-01", memoire = 768, groupe = "web" }
+    "app-02" = { octet = 82, noeud = "pve-02", memoire = 1024, groupe = "bdd" }
+  }
+}</code></pre></div>
+<ol start="2" type="1">
+<li>Le modèle de l’inventaire (syntaxe des modèles d’OpenTofu : <code>${…}</code> pour une valeur, <code>%{ for … }</code> pour une boucle) :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/proxmox/inventaire.tftpl</span><button class="copy" type="button">Copier</button></div><pre class="text"><code># Généré par OpenTofu à partir de proxmox/inventaire.tftpl : ne pas modifier à la main
+all:
+  vars:
+    ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
+  children:
+%{ for groupe in groupes ~}
+    ${groupe}:
+      hosts:
+%{ for nom, m in machines ~}
+%{ if m.groupe == groupe ~}
+        ${nom}:
+          ansible_host: 10.20.${n}.${m.octet}
+%{ endif ~}
+%{ endfor ~}
+%{ endfor ~}</code></pre></div>
+<ol start="3" type="1">
+<li>La ressource qui écrit le fichier, et le fournisseur <code>local</code> à ajouter dans <code>fournisseur.tf</code> :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/proxmox/inventaire.tf</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code># L'inventaire d'Ansible, écrit à partir de la liste des VM
+resource "local_file" "inventaire_ansible" {
+  filename        = "${path.module}/../ansible/inventaire.yml"
+  file_permission = "0644"
+  content = templatefile("${path.module}/inventaire.tftpl", {
+    n        = var.n
+    machines = var.machines
+    groupes  = sort(distinct([for m in values(var.machines) : m.groupe]))
+  })
+}</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/proxmox/fournisseur.tf (dans required_providers)</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code>    local = {
+      source  = "hashicorp/local"
+      version = "~&gt; 2.5"
+    }</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a aria-hidden="true" href="#cb33-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/proxmox</span>
+<span id="cb33-2"><a aria-hidden="true" href="#cb33-2" tabindex="-1"></a><span class="bu">source</span> ~/.config/hexalog/proxmox.env</span>
+<span id="cb33-3"><a aria-hidden="true" href="#cb33-3" tabindex="-1"></a><span class="ex">tofu</span> init <span class="at">-upgrade</span></span>
+<span id="cb33-4"><a aria-hidden="true" href="#cb33-4" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan</span>
+<span id="cb33-5"><a aria-hidden="true" href="#cb33-5" tabindex="-1"></a><span class="ex">tofu</span> apply plan.tfplan</span>
+<span id="cb33-6"><a aria-hidden="true" href="#cb33-6" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> diff ansible/inventaire.yml</span>
+<span id="cb33-7"><a aria-hidden="true" href="#cb33-7" tabindex="-1"></a><span class="bu">cd</span> ansible <span class="kw">&amp;&amp;</span> <span class="ex">ansible-inventory</span> <span class="at">--graph</span> <span class="kw">&amp;&amp;</span> <span class="ex">ansible</span> all <span class="at">-m</span> ping</span></code></pre></div></div>
+<p>Le plan ne doit créer que <code>local_file.inventaire_ansible</code> : aucune VM ne change. <code>git diff</code> montre les seules différences avec votre inventaire manuel.</p>
+<h2 id="partie-g.-tout-reconstruire-en-une-commande-35-min">Partie G. Tout reconstruire en une commande (35 min)</h2>
+<ol type="1">
+<li>Le script qui enchaîne provisionnement et configuration :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/reconstruire.sh</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb34"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a aria-hidden="true" href="#cb34-1" tabindex="-1"></a><span class="co">#!/bin/sh</span></span>
+<span id="cb34-2"><a aria-hidden="true" href="#cb34-2" tabindex="-1"></a><span class="co"># Reconstruit l'intranet d'Hexalog sur le cloud privé : VM (OpenTofu), puis configuration (Ansible)</span></span>
+<span id="cb34-3"><a aria-hidden="true" href="#cb34-3" tabindex="-1"></a><span class="bu">set</span> <span class="at">-eu</span></span>
+<span id="cb34-4"><a aria-hidden="true" href="#cb34-4" tabindex="-1"></a><span class="bu">.</span> ~/.config/hexalog/proxmox.env</span>
+<span id="cb34-5"><a aria-hidden="true" href="#cb34-5" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/proxmox</span>
+<span id="cb34-6"><a aria-hidden="true" href="#cb34-6" tabindex="-1"></a><span class="ex">tofu</span> apply <span class="at">-auto-approve</span></span>
+<span id="cb34-7"><a aria-hidden="true" href="#cb34-7" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/ansible</span>
+<span id="cb34-8"><a aria-hidden="true" href="#cb34-8" tabindex="-1"></a><span class="ex">ansible-playbook</span> site.yml</span>
+<span id="cb34-9"><a aria-hidden="true" href="#cb34-9" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fs</span> <span class="st">"http://</span><span class="va">$(</span><span class="ex">tofu</span> <span class="at">-chdir</span><span class="op">=</span>../proxmox output <span class="at">-json</span> adresses <span class="kw">|</span> <span class="ex">python3</span> <span class="at">-c</span> <span class="st">'import json,sys; print(json.load(sys.stdin)["app-01"])'</span><span class="va">)</span><span class="st">/sante.php"</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb35"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a aria-hidden="true" href="#cb35-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">nano</span> reconstruire.sh <span class="kw">&amp;&amp;</span> <span class="fu">chmod</span> +x reconstruire.sh</span>
+<span id="cb35-2"><a aria-hidden="true" href="#cb35-2" tabindex="-1"></a><span class="ex">./reconstruire.sh</span></span></code></pre></div></div>
+<p>Sur une infrastructure en place, le script ne change rien et se termine par <code>BASE-OK</code>. <code>-auto-approve</code> saute la relecture du plan : acceptable ici parce que le code a été relu et validé avant ; c’est ce que fait une chaîne d’intégration continue après la revue.</p>
+<ol start="2" type="1">
+<li>Le sinistre. Ajoutez d’abord une expédition, pour voir ce qu’elle deviendra, puis <strong>détruisez</strong> les VM :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb36"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a aria-hidden="true" href="#cb36-1" tabindex="-1"></a><span class="ex">ansible</span> bdd <span class="at">-b</span> <span class="at">-a</span> <span class="st">"mariadb intranet -e </span><span class="dt">\"</span><span class="st">INSERT INTO expeditions (reference, client, destination, statut, date_prevue) VALUES ('EXP-27-0200','Avant sinistre','Tulle','à planifier',CURDATE())</span><span class="dt">\"</span><span class="st">"</span></span>
+<span id="cb36-2"><a aria-hidden="true" href="#cb36-2" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/proxmox <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> destroy</span></code></pre></div></div>
+<p>Relisez le plan de destruction : seules app-01 et app-02 (et le fichier d’inventaire) doivent disparaître, pas web-ha.</p>
+<ol start="3" type="1">
+<li>La reconstruction, chronométrée. Les VM neuves auront de nouvelles clés d’hôte SSH : on retire les anciennes, en sachant pourquoi.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb37"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a aria-hidden="true" href="#cb37-1" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-R</span> 10.20.N.81 <span class="kw">;</span> <span class="fu">ssh-keygen</span> <span class="at">-R</span> 10.20.N.82</span>
+<span id="cb37-2"><a aria-hidden="true" href="#cb37-2" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="bu">time</span> ./reconstruire.sh</span></code></pre></div></div>
+<p>Notez la durée (<code>real</code>) et le résultat final. Combien d’expéditions ? Qu’est devenue <code>EXP-27-0200</code> ?</p>
+<ol start="4" type="1">
+<li>Rédigez <code>~/hexalog/docs/reconstruction-cloud-prive.md</code> : prérequis (poste de contrôle, jeton, phrase du coffre, cluster et modèle), commande, durée mesurée, vérifications, et ce qui <strong>n’est pas</strong> reconstruit (les données) avec la façon d’y remédier (sauvegarde et restauration de la base, BLOC 2).</li>
+</ol>
+<h2 id="partie-h.-un-second-serveur-web-facultatif-20-min">Partie H. Un second serveur web (facultatif, 20 min)</h2>
+<p>Ajoutez dans <code>machines</code> une VM <code>app-03</code> (octet <code>83</code>, nœud <code>pve-03</code>, mémoire <code>768</code>, groupe <code>web</code>), puis relancez <code>./reconstruire.sh</code>. Sans rien modifier dans les rôles :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb38"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a aria-hidden="true" href="#cb38-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.83/ <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> <span class="st">"servie par [a-z0-9-]*"</span></span>
+<span id="cb38-2"><a aria-hidden="true" href="#cb38-2" tabindex="-1"></a><span class="ex">ansible</span> bdd <span class="at">-b</span> <span class="at">-a</span> <span class="st">"mariadb -e </span><span class="dt">\"</span><span class="st">SELECT user, host FROM mysql.user WHERE user='intranet'</span><span class="dt">\"</span><span class="st">"</span></span>
+<span id="cb38-3"><a aria-hidden="true" href="#cb38-3" tabindex="-1"></a><span class="ex">ansible</span> bdd <span class="at">-b</span> <span class="at">-a</span> <span class="st">"ufw status"</span></span></code></pre></div></div>
+<p>La base a ouvert un compte et une règle de pare-feu pour la nouvelle adresse, parce que les rôles lisent l’inventaire. Il manque un répartiteur de charge devant app-01 et app-03 : où le placeriez-vous ? Retirez ensuite app-03 (ligne supprimée, <code>./reconstruire.sh</code>). Le compte de base de <code>.83</code> a-t-il disparu ? Que faudrait-il ajouter au rôle ?</p>
+<h2 id="partie-i.-enregistrer-10-min">Partie I. Enregistrer (10 min)</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb39"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb39-1"><a aria-hidden="true" href="#cb39-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> status <span class="at">--short</span></span>
+<span id="cb39-2"><a aria-hidden="true" href="#cb39-2" tabindex="-1"></a><span class="fu">git</span> add ansible proxmox/<span class="pp">*</span>.tf proxmox/inventaire.tftpl proxmox/.terraform.lock.hcl reconstruire.sh docs</span>
+<span id="cb39-3"><a aria-hidden="true" href="#cb39-3" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Déploie l'intranet sur le cloud privé avec des rôles Ansible, en une commande"</span></span>
+<span id="cb39-4"><a aria-hidden="true" href="#cb39-4" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> HEAD <span class="kw">|</span> <span class="fu">head</span> <span class="at">-30</span></span></code></pre></div></div>
+<p>Vérifiez que <code>coffre.yml</code> est bien chiffré dans le commit (<code>git show HEAD:ansible/group_vars/all/coffre.yml | head -1</code> affiche <code>$ANSIBLE_VAULT</code>) et que ni <code>coffre.txt</code>, ni <code>proxmox.env</code>, ni l’état n’y figurent. Snapshot <code>07-roles</code> de ctl-lnx-01. Les nœuds du cluster peuvent être arrêtés : ils ne resserviront qu’en séance 14.</p>
+<h2 id="vérifications">Vérifications</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">Rôle <code>socle</code> : <code>changed=0</code> sur des serveurs déjà configurés ; <code>socle.yml</code> supprimé.</label></li>
+<li><label><input type="checkbox">Coffre chiffré dans le dépôt ; phrase du coffre dans <code>~/.config/hexalog/coffre.txt</code> (<code>600</code>).</label></li>
+<li><label><input type="checkbox">MariaDB sur <code>10.20.N.82</code> seulement ; compte <code>intranet</code> limité à sa base et à l’adresse d’app-01.</label></li>
+<li><label><input type="checkbox">Intranet sur app-01 : <code>BASE-OK</code>, <code>db.php</code> interdit, pool PHP-FPM en <code>600</code> ; second passage à <code>changed=0</code>.</label></li>
+<li><label><input type="checkbox">Inventaire écrit par OpenTofu ; <code>ansible all -m ping</code> répond.</label></li>
+<li><label><input type="checkbox">Destruction puis reconstruction complète par <code>./reconstruire.sh</code> ; durée notée ; <code>docs/reconstruction-cloud-prive.md</code> rédigé.</label></li>
+</ul>
+<h2 id="questions">Questions</h2>
+<ol type="1">
+<li>Le mot de passe de la base apparaît en clair à deux endroits sur les serveurs. Lesquels ? Qui peut les lire ?</li>
+<li>Pourquoi la tâche de création du compte MariaDB porte-t-elle <code>no_log: true</code> ? Que verrait-on sans ?</li>
+<li>Qu’est-ce qui garantit que le compte <code>intranet</code> ne peut pas être utilisé depuis une autre machine qu’app-01 ? Citez deux mécanismes.</li>
+<li>Quelle durée avez-vous mesurée pour la reconstruction complète ? Comparez avec une réinstallation à la main (BLOC 2, TP 1). Qu’est-ce qui prend le plus de temps ?</li>
+<li>Après reconstruction, les données saisies avant le sinistre sont perdues. Écrivez les deux tâches Ansible qu’il faudrait ajouter pour restaurer la dernière sauvegarde de la base.</li>
+<li>Votre collègue n’a pas la phrase du coffre. Que peut-il faire avec le dépôt ? Que ne peut-il pas faire ?</li>
+</ol>
+<h2 id="dépannage">Dépannage</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Symptôme</th>
+<th>Piste</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>'vault_db_motdepasse' is undefined</code></td>
+<td>le coffre n’est pas lu : <code>vault_password_file</code> dans <code>ansible.cfg</code> ? fichier bien dans <code>group_vars/all/</code> ?</td>
+</tr>
+<tr class="even">
+<td><code>Attempting to decrypt but no vault secrets found</code></td>
+<td>la ligne <code>vault_password_file</code> est dans une autre section que <code>[defaults]</code> : elle doit suivre les lignes de <code>[defaults]</code></td>
+</tr>
+<tr class="odd">
+<td><code>community.mysql.mysql_db</code> : <em>A MySQL module is required: PyMySQL</em></td>
+<td>le paquet <code>python3-pymysql</code> n’est pas installé (première tâche du rôle)</td>
+</tr>
+<tr class="even">
+<td><code>Access denied for user 'root'@'localhost'</code></td>
+<td>utilisez le socket (<code>login_unix_socket</code>) avec <code>become: true</code> : <code>root</code> n’a pas de mot de passe sous Debian</td>
+</tr>
+<tr class="odd">
+<td>recette : <code>BASE-KO</code></td>
+<td><code>ansible web -b -a "cat /etc/php/8.4/fpm/pool.d/intranet.conf"</code> : bonne adresse de base ? Depuis app-01 : <code>nc -zv 10.20.N.82 3306</code> ; règle UFW et compte <code>intranet@10.20.N.81</code> sur app-02</td>
+</tr>
+<tr class="even">
+<td><code>502 Bad Gateway</code></td>
+<td>PHP-FPM arrêté ou socket différent : <code>ansible web -b -a "systemctl status php8.4-fpm"</code> ; <code>fastcgi_pass</code> = <code>listen</code> du pool ?</td>
+</tr>
+<tr class="odd">
+<td><code>tofu apply</code> : <em>Inconsistent dependency lock file</em></td>
+<td><code>tofu init -upgrade</code> après l’ajout du fournisseur <code>local</code></td>
+</tr>
+<tr class="even">
+<td><code>Host key verification failed</code> après reconstruction</td>
+<td><code>ssh-keygen -R</code> pour chaque adresse recréée</td>
+</tr>
+<tr class="odd">
+<td>la reconstruction échoue au milieu</td>
+<td>relancez <code>./reconstruire.sh</code> : tout est idempotent, il reprend où il s’est arrêté</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../cours/s07-ansible-roles.html" data-seance="7"><span class="dir">‹ Page précédente</span><span class="titre">Séance 7 : Rôles, secrets et chaîne complète</span></a><a class="next" href="../cours/s08-cloud-public.html" data-seance="8"><span class="dir">Page suivante ›</span><span class="titre">Séance 8 : Le cloud public : AWS, Azure, GCP</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+
+
+</body></html>

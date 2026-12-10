@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP 9 : Le dossier de conception de la migration | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="La direction d&#x27;Hexalog vous demande une proposition argumentée pour l&#x27;avenir de l&#x27;intranet. Vous traduisez sa demande en exigences mesurables, comparez trois solutions avec une grille pondérée, calcul">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-tp">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="../cours/s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d&#x27;une infrastructure virtualisée</span></a><a class="nav-tp" href="tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="../cours/s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="../cours/s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="../cours/s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="../cours/s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L&#x27;infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="../cours/s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="../cours/s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="../cours/s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item active" data-seance="9"><a class="nav-link" href="../cours/s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp active" href="tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="../cours/s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="../cours/s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="../cours/s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="../cours/s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="../cours/s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="../cours/s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module D : Concevoir et migrer vers le cloud</span><span class="sep">›</span><a href="../cours/s09-concevoir.html" data-seance="9">Séance 9</a><span class="sep">›</span><span>Travaux pratiques</span></div>
+<header class="hero">
+  <span class="surtitre">Travaux pratiques de la séance 9</span>
+  <h1>TP 9 : Le dossier de conception de la migration</h1>
+  <p class="lead">La direction d'Hexalog vous demande une proposition argumentée pour l'avenir de l'intranet. Vous traduisez sa demande en exigences mesurables, comparez trois solutions avec une grille pondérée, calculez le coût total sur trois ans, concevez l'architecture cible avec sa sécurité et sa continuité, planifiez la migration, puis présentez votre recommandation en cinq minutes.</p>
+  <table class="fiche-seance"><tr><th>Durée</th><td>3 h 30</td></tr><tr><th>Machines virtuelles</th><td>ctl-lnx-01 (dépôt Git), votre PC</td></tr><tr><th>Cours associé</th><td><a href="../cours/s09-concevoir.html" data-seance="9">Séance 9 : Concevoir une évolution</a></td></tr></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#contexte">Contexte</a></li><li><a href="#partie-a.-les-exigences-30-min">Partie A. Les exigences (30 min)</a></li><li><a href="#partie-b.-lexistant-20-min">Partie B. L’existant (20 min)</a></li><li><a href="#partie-c.-comparer-trois-solutions-40-min">Partie C. Comparer trois solutions (40 min)</a></li><li><a href="#partie-d.-le-coût-total-de-possession-40-min">Partie D. Le coût total de possession (40 min)</a></li><li><a href="#partie-e.-architecture-sécurité-continuité-environnement-40-min">Partie E. Architecture, sécurité, continuité, environnement (40 min)</a></li><li><a href="#partie-f.-planning-risques-retour-arrière-25-min">Partie F. Planning, risques, retour arrière (25 min)</a></li><li><a href="#partie-g.-présenter-à-la-direction-15-min-de-préparation">Partie G. Présenter à la direction (15 min de préparation)</a></li><li><a href="#vérifications">Vérifications</a></li><li><a href="#questions">Questions</a></li></ul></nav>
+<article class="content">
+<h2 id="contexte">Contexte</h2>
+<p>Le serveur qui héberge l’intranet (srv-lnx-01, sur un hyperviseur acheté en 2021) arrive en fin de garantie. Voici le message reçu de la direction.</p>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>De : Direction d'Hexalog · Objet : avenir de l'intranet</strong></p>
+<p>Bonjour,</p>
+<p>Le contrat de maintenance de notre serveur se termine en décembre 2027 et son renouvellement nous a été chiffré à 5 500 € HT. Avant de signer, je souhaite une proposition argumentée : renouveler, ou passer l’intranet dans le cloud.</p>
+<p>Nos attentes : l’intranet sert aux deux agences (Brive et Tulle) de 7 h à 19 h, du lundi au samedi ; une panne d’une journée entière, comme en mars, n’est plus acceptable ; nous ne voulons pas perdre plus d’une heure de saisies. Les données de nos clients doivent rester en France ou au moins en Europe. Le budget informatique n’augmentera pas. Enfin, l’équipe informatique (deux personnes) doit passer moins de temps sur le matériel.</p>
+<p>J’attends un dossier et une présentation de cinq minutes au comité de direction.</p>
+<p>Cordialement, La direction</p>
+</div></div>
+<p>Hypothèses de coûts fournies par le service comptable (HT) :</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Poste actuel (sur site)</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Renouvellement du serveur, amorti sur 3 ans</td>
+<td>5 500 €</td>
+</tr>
+<tr class="even">
+<td>Consommation moyenne du serveur</td>
+<td>180 W, électricité à 0,25 € le kWh</td>
+</tr>
+<tr class="odd">
+<td>Contrat de maintenance du matériel</td>
+<td>400 € par an</td>
+</tr>
+<tr class="even">
+<td>Part du NAS de sauvegarde</td>
+<td>600 € par an</td>
+</tr>
+<tr class="odd">
+<td>Temps d’administration matériel et système</td>
+<td>4 h par mois, à 45 € de l’heure</td>
+</tr>
+<tr class="even">
+<td><strong>Cloud</strong> : abonnement mensuel</td>
+<td>votre estimation du TP 8</td>
+</tr>
+<tr class="odd">
+<td><strong>Cloud</strong> : temps d’administration</td>
+<td>2 h par mois, à 45 € de l’heure</td>
+</tr>
+<tr class="even">
+<td><strong>Cloud</strong> : projet de migration et formation</td>
+<td>5 jours à 450 €</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Organisation</strong></p>
+<p>Travail individuel. Livrable : <code>~/hexalog/docs/dossier-conception.md</code>, versionné, et un support de présentation (5 diapositives au plus, outil libre). Le dossier et l’oral comptent pour l’évaluation du bloc (compétence « concevoir une solution technique »).</p>
+</div></div>
+<h2 id="partie-a.-les-exigences-30-min">Partie A. Les exigences (30 min)</h2>
+<p>Créez le dossier à partir de ce squelette, puis remplissez les sections 1 et 2.</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/docs/dossier-conception.md</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="fu"># Dossier de conception : avenir de l'intranet d'Hexalog</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a>Auteur : … · Version : 1.0 · Date : …</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a></span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">## 1. Contexte et besoin</span></span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="fu">## 2. Exigences</span></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="fu">## 3. Existant</span></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="fu">## 4. Solutions étudiées et comparaison</span></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a><span class="fu">## 5. Coût total de possession sur 3 ans</span></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a><span class="fu">## 6. Architecture cible</span></span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a><span class="fu">## 7. Sécurité et conformité</span></span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a><span class="fu">## 8. Continuité : PRA et sauvegardes</span></span>
+<span id="cb1-13"><a aria-hidden="true" href="#cb1-13" tabindex="-1"></a><span class="fu">## 9. Environnement</span></span>
+<span id="cb1-14"><a aria-hidden="true" href="#cb1-14" tabindex="-1"></a><span class="fu">## 10. Planning de migration</span></span>
+<span id="cb1-15"><a aria-hidden="true" href="#cb1-15" tabindex="-1"></a><span class="fu">## 11. Risques et retour arrière</span></span>
+<span id="cb1-16"><a aria-hidden="true" href="#cb1-16" tabindex="-1"></a><span class="fu">## 12. Recommandation</span></span></code></pre></div></div>
+<p>Dans la section 2, un tableau : <strong>identifiant</strong> (<code>EX-01</code>…), <strong>exigence</strong>, <strong>type</strong> (fonctionnelle, disponibilité, continuité, sécurité, réglementaire, coût, exploitation), <strong>critère de vérification</strong>. Chaque phrase du message de la direction doit donner au moins une exigence vérifiable. Traduisez notamment « une panne d’une journée n’est plus acceptable » et « pas plus d’une heure de saisies perdues » en RTO et RPO.</p>
+<h2 id="partie-b.-lexistant-20-min">Partie B. L’existant (20 min)</h2>
+<p>Section 3 : décrivez l’intranet actuel à partir de ce que vous savez du BLOC 2 et de vos mesures :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-t</span> sysadmin@10.20.N.20 <span class="st">"hostnamectl | grep -E 'Operating|Kernel' ; nproc ; free -h | grep Mem ; df -h / | tail -1"</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-t</span> sysadmin@10.20.N.20 <span class="st">"sudo du -sh /var/lib/mysql /var/www/intranet"</span></span></code></pre></div></div>
+<p>Composants (nginx, PHP-FPM, MariaDB), ressources, volume de données, dépendances (DNS, supervision, sauvegardes), points faibles (serveur unique, sauvegarde, procédure de reprise). Ajoutez un schéma Mermaid de l’existant.</p>
+<h2 id="partie-c.-comparer-trois-solutions-40-min">Partie C. Comparer trois solutions (40 min)</h2>
+<p>Section 4 : comparez au moins ces trois solutions, chacune décrite en quelques lignes :</p>
+<ol type="1">
+<li><strong>Retain</strong> : renouveler le serveur sur site, à l’identique.</li>
+<li><strong>Rehost</strong> : une VM EC2 à Paris avec nginx, PHP et MariaDB, configurée par les rôles Ansible du TP 7.</li>
+<li><strong>Replatform</strong> : l’image de conteneur du TP 3 sur ECS, la base sur RDS, les documents sur S3, un répartiteur de charge, deux zones.</li>
+</ol>
+<p>Puis une grille de critères <strong>pondérés</strong> (poids fixés d’après le message de la direction, et justifiés), notes de 1 à 5 justifiées en une phrase, total pondéré. Mentionnez au moins une solution <strong>repurchase</strong> (un logiciel du marché en SaaS) et dites pourquoi vous l’écartez ou non.</p>
+<h2 id="partie-d.-le-coût-total-de-possession-40-min">Partie D. Le coût total de possession (40 min)</h2>
+<p>Section 5 : calculez le TCO <strong>sur 3 ans</strong> de la solution sur site et de la solution que vous recommandez dans le cloud, poste par poste, avec les hypothèses ci-dessus et votre estimation du TP 8. Détaillez les calculs (par exemple l’électricité : 0,180 kW × 24 h × 365 j × 0,25 €). Une petite feuille de calcul ou ce script vous évitent les erreurs :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/docs/tco.py</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co"># Coût total de possession sur 3 ans : complétez les valeurs du cloud</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a>ANS <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a>heure <span class="op">=</span> <span class="dv">45</span></span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a></span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a>site <span class="op">=</span> {</span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a>    <span class="st">"serveur (amorti)"</span>: <span class="dv">5500</span>,</span>
+<span id="cb3-7"><a aria-hidden="true" href="#cb3-7" tabindex="-1"></a>    <span class="st">"électricité"</span>: <span class="fl">0.180</span> <span class="op">*</span> <span class="dv">24</span> <span class="op">*</span> <span class="dv">365</span> <span class="op">*</span> <span class="fl">0.25</span> <span class="op">*</span> ANS,</span>
+<span id="cb3-8"><a aria-hidden="true" href="#cb3-8" tabindex="-1"></a>    <span class="st">"maintenance"</span>: <span class="dv">400</span> <span class="op">*</span> ANS,</span>
+<span id="cb3-9"><a aria-hidden="true" href="#cb3-9" tabindex="-1"></a>    <span class="st">"sauvegarde (NAS)"</span>: <span class="dv">600</span> <span class="op">*</span> ANS,</span>
+<span id="cb3-10"><a aria-hidden="true" href="#cb3-10" tabindex="-1"></a>    <span class="st">"administration"</span>: <span class="dv">4</span> <span class="op">*</span> <span class="dv">12</span> <span class="op">*</span> heure <span class="op">*</span> ANS,</span>
+<span id="cb3-11"><a aria-hidden="true" href="#cb3-11" tabindex="-1"></a>}</span>
+<span id="cb3-12"><a aria-hidden="true" href="#cb3-12" tabindex="-1"></a>cloud <span class="op">=</span> {</span>
+<span id="cb3-13"><a aria-hidden="true" href="#cb3-13" tabindex="-1"></a>    <span class="st">"abonnement"</span>: <span class="dv">0</span> <span class="op">*</span> <span class="dv">12</span> <span class="op">*</span> ANS,          <span class="co"># remplacez 0 par votre total mensuel du TP 8</span></span>
+<span id="cb3-14"><a aria-hidden="true" href="#cb3-14" tabindex="-1"></a>    <span class="st">"administration"</span>: <span class="dv">2</span> <span class="op">*</span> <span class="dv">12</span> <span class="op">*</span> heure <span class="op">*</span> ANS,</span>
+<span id="cb3-15"><a aria-hidden="true" href="#cb3-15" tabindex="-1"></a>    <span class="st">"projet de migration"</span>: <span class="dv">5</span> <span class="op">*</span> <span class="dv">450</span>,</span>
+<span id="cb3-16"><a aria-hidden="true" href="#cb3-16" tabindex="-1"></a>}</span>
+<span id="cb3-17"><a aria-hidden="true" href="#cb3-17" tabindex="-1"></a><span class="cf">for</span> nom, postes <span class="kw">in</span> ((<span class="st">"Sur site"</span>, site), (<span class="st">"Cloud"</span>, cloud)):</span>
+<span id="cb3-18"><a aria-hidden="true" href="#cb3-18" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-19"><a aria-hidden="true" href="#cb3-19" tabindex="-1"></a>    <span class="cf">for</span> poste, montant <span class="kw">in</span> postes.items():</span>
+<span id="cb3-20"><a aria-hidden="true" href="#cb3-20" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>poste<span class="sc">:22}</span><span class="ss"> </span><span class="sc">{</span>montant<span class="sc">:9.0f}</span><span class="ss"> €"</span>)</span>
+<span id="cb3-21"><a aria-hidden="true" href="#cb3-21" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span><span class="st">'TOTAL sur 3 ans'</span><span class="sc">:22}</span><span class="ss"> </span><span class="sc">{</span><span class="bu">sum</span>(postes.values())<span class="sc">:9.0f}</span><span class="ss"> €"</span>)</span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/docs <span class="kw">&amp;&amp;</span> <span class="fu">nano</span> tco.py <span class="kw">&amp;&amp;</span> <span class="ex">python3</span> tco.py</span></code></pre></div></div>
+<p>Commentez : laquelle coûte le moins ? À partir de quel abonnement mensuel le cloud devient-il plus cher ? Qu’est-ce que le TCO ne mesure pas (disponibilité, risque) ?</p>
+<h2 id="partie-e.-architecture-sécurité-continuité-environnement-40-min">Partie E. Architecture, sécurité, continuité, environnement (40 min)</h2>
+<ol type="1">
+<li>Section 6 : le <strong>schéma</strong> de l’architecture cible (Mermaid), avec le VPC, les deux zones, les sous-réseaux publics et privés, le répartiteur de charge, l’application, la base, le stockage des documents, les flux autorisés, et le lien avec les agences.</li>
+<li>Section 7, <strong>sécurité et conformité</strong> : pour chaque couche (identités, réseau, données, journaux), les mesures prévues ; région choisie et pourquoi (RGPD) ; qui est responsable de quoi (responsabilité partagée) ; faut-il un hébergeur qualifié SecNumCloud pour ces données ? Justifiez.</li>
+<li>Section 8, <strong>continuité</strong> : comment votre architecture tient le RTO et le RPO exigés (deux zones, sauvegardes automatiques de la base et leur fréquence, versionnage des documents, reconstruction par le code) ; comment et à quelle fréquence vous testerez la restauration.</li>
+<li>Section 9, <strong>environnement</strong> : trois mesures d’éco-conception concrètes (dimensionnement, extinction, conservation, devenir de l’ancien serveur).</li>
+</ol>
+<h2 id="partie-f.-planning-risques-retour-arrière-25-min">Partie F. Planning, risques, retour arrière (25 min)</h2>
+<ol type="1">
+<li>Section 10 : un planning en diagramme de Gantt (Mermaid <code>gantt</code>, comme dans le cours), de la validation du dossier à la fin de la surveillance renforcée, avec la date de bascule choisie (et pourquoi ce jour-là).</li>
+<li>Section 11 : au moins cinq risques (technique, sécurité, coût, humain, fournisseur), chacun avec sa probabilité, son impact et sa parade. Décrivez le <strong>plan de retour arrière</strong> : à quel signal on l’enclenche, combien de temps il prend, ce qu’on perd.</li>
+<li>Section 12 : votre recommandation en un paragraphe.</li>
+</ol>
+<h2 id="partie-g.-présenter-à-la-direction-15-min-de-préparation">Partie G. Présenter à la direction (15 min de préparation)</h2>
+<p>Préparez 5 diapositives au plus : le problème, la recommandation, le coût comparé, les risques et la parade, la décision attendue. Pas de jargon technique non expliqué : vous parlez à un comité de direction. Les présentations ont lieu en fin de séance ou au début de la séance 10, 5 minutes chacune, suivies de 2 minutes de questions.</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> add docs/dossier-conception.md docs/tco.py</span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Dossier de conception de la migration de l'intranet"</span></span></code></pre></div></div>
+<p>Déposez aussi votre support de présentation dans <code>docs/</code> (format PDF).</p>
+<h2 id="vérifications">Vérifications</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Toutes les attentes de la direction traduites en exigences vérifiables, dont RTO et RPO chiffrés.</label></li>
+<li><label><input type="checkbox"/>Existant décrit et schématisé ; trois solutions comparées par une grille pondérée justifiée.</label></li>
+<li><label><input type="checkbox"/>TCO sur 3 ans détaillé, avec seuil de rentabilité commenté.</label></li>
+<li><label><input type="checkbox"/>Architecture cible schématisée ; sécurité, RGPD, continuité et environnement traités.</label></li>
+<li><label><input type="checkbox"/>Planning, au moins cinq risques avec parades, plan de retour arrière ; recommandation.</label></li>
+<li><label><input type="checkbox"/>Dossier versionné ; support de 5 diapositives au plus.</label></li>
+</ul>
+<h2 id="questions">Questions</h2>
+<ol type="1">
+<li>Quelle exigence de la direction est la plus difficile à satisfaire avec un serveur unique sur site ? Pourquoi ?</li>
+<li>Votre recommandation change-t-elle si l’abonnement cloud double ? Si la direction exige un RPO de 5 minutes ?</li>
+<li>Qu’est-ce qui rend une migration vers le cloud réversible ? Votre architecture l’est-elle ?</li>
+<li>Quel risque vous semble le plus sous-estimé dans les projets de migration vers le cloud ?</li>
+</ol>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../cours/s09-concevoir.html" data-seance="9"><span class="dir">‹ Page précédente</span><span class="titre">Séance 9 : Concevoir une évolution</span></a><a class="next" href="../cours/s10-migrer.html" data-seance="10"><span class="dir">Page suivante ›</span><span class="titre">Séance 10 : Migrer : machines, conteneurs, données</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+</body>
+</html>

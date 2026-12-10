@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP 14 : Tout reconstruire, documenter, présenter | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Vous prouvez que votre infrastructure est vraiment décrite en code en la reconstruisant, vous conduisez une évolution de l&#x27;intranet de bout en bout, sur le cloud privé et dans AWS, en suivant le proce">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-tp">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="../cours/s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d&#x27;une infrastructure virtualisée</span></a><a class="nav-tp" href="tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="../cours/s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="../cours/s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="../cours/s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="../cours/s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L&#x27;infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="../cours/s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="../cours/s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="../cours/s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="../cours/s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="../cours/s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="../cours/s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="../cours/s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="../cours/s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item active" data-seance="14"><a class="nav-link" href="../cours/s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp active" href="tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="../cours/s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module F : Synthèse et évaluation</span><span class="sep">›</span><a href="../cours/s14-synthese.html" data-seance="14">Séance 14</a><span class="sep">›</span><span>Travaux pratiques</span></div>
+<header class="hero">
+  <span class="surtitre">Travaux pratiques de la séance 14</span>
+  <h1>TP 14 : Tout reconstruire, documenter, présenter</h1>
+  <p class="lead">Vous prouvez que votre infrastructure est vraiment décrite en code en la reconstruisant, vous conduisez une évolution de l'intranet de bout en bout, sur le cloud privé et dans AWS, en suivant le processus de changement, puis vous terminez le dossier technique et vous répétez l'oral et le questionnaire professionnel.</p>
+  <table class="fiche-seance"><tr><th>Durée</th><td>3 h 30</td></tr><tr><th>Machines virtuelles</th><td>toutes</td></tr><tr><th>Cours associé</th><td><a href="../cours/s14-synthese.html" data-seance="14">Séance 14 : Projet de synthèse</a></td></tr></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#contexte">Contexte</a></li><li><a href="#partie-a.-tout-reconstruire-45-min">Partie A. Tout reconstruire (45 min)</a></li><li><a href="#partie-b.-une-évolution-de-bout-en-bout-60-min">Partie B. Une évolution de bout en bout (60 min)</a></li><li><a href="#partie-c.-le-dossier-technique-45-min">Partie C. Le dossier technique (45 min)</a></li><li><a href="#partie-d.-répéter-loral-45-min">Partie D. Répéter l’oral (45 min)</a></li><li><a href="#partie-e.-le-questionnaire-professionnel-15-min">Partie E. Le questionnaire professionnel (15 min)</a></li><li><a href="#vérifications">Vérifications</a></li></ul></nav>
+<article class="content">
+<h2 id="contexte">Contexte</h2>
+<p>Demain, l’évaluation. Votre dépôt <code>~/hexalog</code> doit permettre à un collègue de comprendre, reconstruire et exploiter l’infrastructure d’Hexalog sans vous. Aujourd’hui, vous le vérifiez en conditions réelles, et vous vous entraînez à le présenter.</p>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Organisation</strong></p>
+<p><strong>Socle</strong> : parties A à E. Allumez sup-lnx-01, ctl-lnx-01, srv-lnx-01 et les trois nœuds du cluster. En début de session : <code>source ~/.config/hexalog/proxmox.env ; source ~/.config/hexalog/aws.env</code>.</p>
+</div></div>
+<h2 id="partie-a.-tout-reconstruire-45-min">Partie A. Tout reconstruire (45 min)</h2>
+<ol type="1">
+<li>Le <strong>cloud privé</strong>, depuis zéro, chronométré (TP 7) :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/proxmox <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> destroy</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-R</span> 10.20.N.81 <span class="kw">;</span> <span class="fu">ssh-keygen</span> <span class="at">-R</span> 10.20.N.82</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="bu">time</span> ./reconstruire.sh</span></code></pre></div></div>
+<ol start="2" type="1">
+<li>La <strong>couche applicative du cloud</strong> : on simule la perte du répartiteur et du service ECS, puis on les recrée depuis le code.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/aws</span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="ex">tofu</span> destroy <span class="at">-target</span><span class="op">=</span>aws_lb_listener.http <span class="at">-target</span><span class="op">=</span>aws_ecs_service.intranet</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-m</span> 5 <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">"%{http_code}\n"</span> http://10.20.N.20/</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="fu">date</span> +%T <span class="kw">;</span> <span class="ex">tofu</span> apply <span class="kw">;</span> <span class="fu">sleep</span> 40 <span class="kw">;</span> <span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.20/sante.php <span class="kw">;</span> <span class="fu">date</span> +%T</span></code></pre></div></div>
+<p>Notez les deux durées dans <code>docs/dossier-technique.md</code> (section « Reprise »), avec ce qu’il a fallu faire <strong>à la main</strong> en plus des commandes : c’est ce qui reste à automatiser.</p>
+<h2 id="partie-b.-une-évolution-de-bout-en-bout-60-min">Partie B. Une évolution de bout en bout (60 min)</h2>
+<p>La direction demande d’afficher, sous le tableau, le nombre d’expéditions <strong>à planifier</strong>. C’est un <strong>changement standard</strong> : il suit une procédure connue, mais il se trace.</p>
+<ol type="1">
+<li>Ouvrez la demande dans <code>docs/journal-modifications.md</code> (date, auteur, description, environnements, résultat).</li>
+<li>Le code : dans <code>~/hexalog/conteneurs/app/index.php</code>, juste avant la ligne <code>&lt;p&gt;&lt;?= count($lignes) ?&gt; expéditions.&lt;/p&gt;</code>, ajoutez :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/conteneurs/app/index.php (ligne ajoutée)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="op">&lt;</span>p<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="fu">count</span>(<span class="fu">array_filter</span>(<span class="va">$lignes</span><span class="ot">,</span> <span class="kw">fn</span>(<span class="va">$l</span>) =&gt; <span class="va">$l</span>[<span class="st">'statut'</span>] <span class="op">===</span> <span class="st">'à planifier'</span>)) <span class="kw">?&gt;</span> à planifier<span class="op">.&lt;/</span>p<span class="op">&gt;</span></span></code></pre></div></div>
+<ol start="3" type="1">
+<li>L’image <code>1.2</code>, testée localement <strong>avant</strong> toute mise en production :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/conteneurs</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">--build-arg</span> APP_VERSION=1.2 <span class="at">-t</span> 10.20.N.50:5000/hexalog/intranet:1.2 .</span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">--rm</span> <span class="at">--name</span> essai-12 <span class="at">-p</span> 8086:80 10.20.N.50:5000/hexalog/intranet:1.2</span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:8086/ <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">"à planifier|Version"</span> <span class="kw">;</span> <span class="ex">docker</span> stop essai-12</span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a><span class="ex">docker</span> push 10.20.N.50:5000/hexalog/intranet:1.2</span></code></pre></div></div>
+<p>La page affiche « Base de données indisponible » (aucune base n’est branchée), mais la version <code>1.2</code> et le code PHP s’exécutent : l’image est saine.</p>
+<ol start="4" type="1">
+<li>Le <strong>cloud privé</strong> (Ansible) : copiez <code>index.php</code> dans <code>ansible/roles/intranet/files/</code>, passez <code>app_version</code> à <code>"1.2"</code> dans les valeurs par défaut du rôle, puis :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/ansible</span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="ex">ansible-playbook</span> site.yml <span class="at">--limit</span> web <span class="at">--check</span> <span class="at">--diff</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-20</span></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="ex">ansible-playbook</span> site.yml <span class="at">--limit</span> web</span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.81/ <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">"à planifier|Version"</span></span></code></pre></div></div>
+<ol start="5" type="1">
+<li><strong>AWS</strong> : l’image dans ECR, puis la nouvelle version en code, avec un instantané de la base avant le changement :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/aws</span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="va">ECR</span><span class="op">=</span><span class="va">$(</span><span class="ex">tofu</span> output <span class="at">-raw</span> depot_image<span class="va">)</span></span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="ex">aws</span> ecr get-login-password <span class="kw">|</span> <span class="ex">docker</span> login <span class="at">--username</span> AWS <span class="at">--password-stdin</span> <span class="va">${ECR</span><span class="op">%%</span>/<span class="pp">*</span><span class="va">}</span></span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a><span class="ex">docker</span> tag 10.20.N.50:5000/hexalog/intranet:1.2 <span class="va">$ECR</span>:1.2 <span class="kw">&amp;&amp;</span> <span class="ex">docker</span> push <span class="va">$ECR</span>:1.2</span>
+<span id="cb6-5"><a aria-hidden="true" href="#cb6-5" tabindex="-1"></a><span class="ex">aws</span> rds create-db-snapshot <span class="at">--db-instance-identifier</span> hexalog-intranet <span class="at">--db-snapshot-identifier</span> avant-version-1-2 <span class="at">--query</span> <span class="st">'DBSnapshot.Status'</span></span>
+<span id="cb6-6"><a aria-hidden="true" href="#cb6-6" tabindex="-1"></a><span class="ex">tofu</span> apply <span class="at">-var</span> version_intranet=1.2</span>
+<span id="cb6-7"><a aria-hidden="true" href="#cb6-7" tabindex="-1"></a><span class="ex">aws</span> ecs stop-task <span class="at">--cluster</span> hexalog <span class="at">--task</span> <span class="va">$(</span><span class="ex">aws</span> ecs list-tasks <span class="at">--cluster</span> hexalog <span class="at">--query</span> <span class="st">'taskArns[0]'</span> <span class="at">--output</span> text<span class="va">)</span> <span class="at">--query</span> <span class="st">'task.lastStatus'</span></span>
+<span id="cb6-8"><a aria-hidden="true" href="#cb6-8" tabindex="-1"></a><span class="fu">sleep</span> 45 <span class="kw">&amp;&amp;</span> <span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.20/ <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">"à planifier|Version"</span></span></code></pre></div></div>
+<ol start="6" type="1">
+<li><p>Rendez la nouvelle version <strong>durable</strong> dans le code : <code>default = "1.2"</code> dans la variable <code>version_intranet</code>, puis <code>tofu plan</code> doit être vide. Complétez le journal (résultat, durée), et commitez.</p></li>
+<li><p>Retour arrière, pour s’entraîner : comment reviendriez-vous à la <code>1.1</code> sur AWS ? Sur le cloud privé ? Écrivez les commandes dans le journal, sans les exécuter.</p></li>
+</ol>
+<h2 id="partie-c.-le-dossier-technique-45-min">Partie C. Le dossier technique (45 min)</h2>
+<p>Complétez <code>~/hexalog/docs/dossier-technique.md</code> à partir du modèle de la page <a href="../modeles.html">Modèles de livrables</a> : architecture globale (cloud privé, AWS, point d’entrée) avec un schéma ; inventaire (généré, TP 6) ; organisation du dépôt et des secrets (où sont-ils, qui les détient) ; procédures (reconstruire, déployer une version, sauvegarder, restaurer, revenir sur site) ; supervision et alarmes ; sécurité (droits, chiffrement, pare-feu) ; reprise (durées mesurées) ; limites connues et améliorations.</p>
+<p>Puis le <code>README.md</code> du dépôt : en dix lignes, ce que contient le dépôt et par où commencer.</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> add <span class="at">-A</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> status <span class="at">--short</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Version 1.2 de l'intranet ; dossier technique et README"</span></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div></div>
+<p>Vérifiez une dernière fois que le dépôt ne contient <strong>aucun secret</strong> :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="fu">git</span> ls-files <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">"tfstate|\.env$|coffre\.txt|kube/config"</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"aucun fichier sensible suivi"</span></span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> <span class="st">"</span><span class="va">$TF_VAR_pve_jeton</span><span class="st">"</span> <span class="st">"</span><span class="va">$TF_VAR_mdp_base</span><span class="st">"</span> <span class="st">"</span><span class="va">$TF_VAR_mdp_admin_base</span><span class="st">"</span> <span class="kw">;</span> <span class="cf">do</span> <span class="fu">git</span> grep <span class="at">-q</span> <span class="at">-F</span> <span class="st">"</span><span class="va">$s</span><span class="st">"</span> <span class="va">$(</span><span class="fu">git</span> rev-list <span class="at">--all</span><span class="va">)</span> <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">"SECRET TROUVÉ"</span> <span class="kw">;</span> <span class="cf">done</span> <span class="kw">;</span> <span class="bu">echo</span> <span class="st">"vérification terminée"</span></span></code></pre></div></div>
+<h2 id="partie-d.-répéter-loral-45-min">Partie D. Répéter l’oral (45 min)</h2>
+<p>Préparez une présentation de <strong>10 minutes</strong> du projet « migration de l’intranet d’Hexalog », selon le plan du cours (contexte, choix, réalisation avec démonstration, mise en production, bilan). Puis, par deux : l’un présente, l’autre chronomètre, pose trois questions techniques et remplit la grille ci-dessous ; on inverse.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Critère</th>
+<th>Oui</th>
+<th>À revoir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Besoin et contraintes clairs en une minute</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Choix argumenté (critères, coût, sécurité)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Un schéma d’architecture lisible</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Une démonstration ou une preuve réelle</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Mise en production : recette et retour arrière expliqués</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Durée respectée</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Réponses aux questions : justifiées, honnêtes</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="partie-e.-le-questionnaire-professionnel-15-min">Partie E. Le questionnaire professionnel (15 min)</h2>
+<p>Sans document, 15 minutes.</p>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Documentation : gérer l'état (extrait adapté)</strong></p>
+<p>OpenTofu doit conserver un état de l’infrastructure qu’il gère et de sa configuration. Cet état fait correspondre les ressources réelles à la configuration, garde des métadonnées et améliore les performances sur les grandes infrastructures. Par défaut, l’état est stocké dans un fichier local nommé <code>terraform.tfstate</code>. En équipe, il faut stocker l’état à distance, dans un emplacement qui gère le verrouillage, pour que deux personnes ne puissent pas appliquer de changements en même temps. Les fichiers d’état peuvent contenir en clair des données sensibles, comme des mots de passe ou des clés privées : ils ne doivent jamais être versionnés. OpenTofu peut chiffrer l’état et les plans sur le disque ; si la phrase de passe du chiffrement est perdue, l’état ne peut plus être récupéré. Avant chaque application, OpenTofu actualise l’état pour détecter la dérive, c’est-à-dire les modifications faites aux ressources réelles en dehors d’OpenTofu.</p>
+</div></div>
+<ol type="1">
+<li>(Choix unique) Selon le texte, pourquoi stocker l’état à distance en équipe ? a) pour aller plus vite ; b) pour éviter que deux personnes appliquent des changements en même temps ; c) pour chiffrer les mots de passe ; d) pour réduire la taille du fichier.</li>
+<li>(Choix unique) Que se passe-t-il si la phrase de passe du chiffrement est perdue ? a) OpenTofu en crée une nouvelle ; b) l’état est déchiffré au prochain <code>apply</code> ; c) l’état ne peut plus être récupéré ; d) l’état est recréé depuis le code.</li>
+<li>Pourquoi les fichiers d’état ne doivent-ils jamais être versionnés ?</li>
+<li>Qu’est-ce que la dérive, et quand OpenTofu la détecte-t-il ?</li>
+</ol>
+<details>
+<summary>
+Voir la correction
+</summary>
+<ol type="1">
+<li><ol start="2" type="a">
+<li><ol start="2" type="1">
+<li><ol start="3" type="a">
+<li></li>
+</ol></li>
+</ol></li>
+</ol></li>
+<li>Parce qu’ils peuvent contenir en clair des données sensibles (mots de passe, clés privées) : toute personne ayant accès au dépôt pourrait les lire.</li>
+<li>La dérive est une modification faite aux ressources réelles en dehors d’OpenTofu. OpenTofu la détecte en actualisant l’état, avant chaque application (et lors d’un <code>plan</code>).</li>
+</ol>
+</details>
+<h2 id="vérifications">Vérifications</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Cloud privé détruit puis reconstruit par <code>./reconstruire.sh</code> ; couche applicative AWS recréée ; durées notées.</label></li>
+<li><label><input type="checkbox"/>Version 1.2 : testée, publiée, déployée sur le cloud privé et sur AWS, rendue durable dans le code ; journal des modifications à jour.</label></li>
+<li><label><input type="checkbox"/><code>docs/dossier-technique.md</code> et <code>README.md</code> complets ; aucun secret dans le dépôt.</label></li>
+<li><label><input type="checkbox"/>Oral répété, grille remplie par votre binôme ; questionnaire professionnel fait et corrigé.</label></li>
+<li><label><input type="checkbox"/>Snapshots <code>14-final</code> de toutes vos machines : c’est l’état de départ de l’évaluation.</label></li>
+</ul>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../cours/s14-synthese.html" data-seance="14"><span class="dir">‹ Page précédente</span><span class="titre">Séance 14 : Projet de synthèse</span></a><a class="next" href="../cours/s15-evaluation.html" data-seance="15"><span class="dir">Page suivante ›</span><span class="titre">Séance 15 : Évaluation finale</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+</body>
+</html>

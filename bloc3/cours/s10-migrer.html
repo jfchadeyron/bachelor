@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Séance 10 : Migrer : machines, conteneurs, données | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Migrer, c'est déplacer trois choses différentes, chacune avec ses techniques : des machines (disques de VM à convertir et importer), des applications (images de conteneur poussées dans un registre) et">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-cours">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d'une infrastructure virtualisée</span></a><a class="nav-tp" href="../tp/tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="../tp/tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="../tp/tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="../tp/tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L'infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="../tp/tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="../tp/tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="../tp/tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="../tp/tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="../tp/tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item active" data-seance="10"><a class="nav-link" href="s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="../tp/tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="../tp/tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="../tp/tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="../tp/tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="../tp/tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module D : Concevoir et migrer vers le cloud</span><span class="sep">›</span><span>Séance 10</span></div>
+<header class="hero">
+  <span class="surtitre">Cours de la séance 10</span>
+  <h1>Migrer : machines, conteneurs, données</h1>
+  <p class="lead">Migrer, c'est déplacer trois choses différentes, chacune avec ses techniques : des machines (disques de VM à convertir et importer), des applications (images de conteneur poussées dans un registre) et des données (bases et fichiers à copier, puis à resynchroniser). Et toujours garder le chemin du retour. Le TP répète la migration de l'intranet vers AWS, dans le sens aller et dans le sens retour.</p>
+  <table class="fiche-seance"><tbody><tr><th>Durée</th><td>4 h</td></tr><tr><th>Prérequis</th><td>séances 3, 8 et 9 (image de l'intranet, AWS, dossier de conception)</td></tr><tr><th>Travaux pratiques</th><td><a href="../tp/tp10-migrer.html" data-seance="10">TP 10 : Répéter la migration vers AWS</a></td></tr></tbody></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#objectifs-de-la-séance">Objectifs de la séance</a></li><li><a href="#quoi">1. Que migre-t-on ?</a></li><li><a href="#vm">2. Migrer une machine virtuelle</a></li><li><a href="#conteneurs">3. Migrer une application conteneurisée</a></li><li><a href="#donnees">4. Migrer les données</a></li><li><a href="#bascule">5. Basculer</a></li><li><a href="#à-retenir">6. À retenir</a></li><li><a href="#quiz">Quiz</a></li></ul></nav>
+<article class="content">
+<div class="callout info avis-exemples"><div class="callout-body"><p class="callout-titre"><strong>Les commandes de ce cours sont des exemples</strong></p><p>Les blocs marqués <span class="code-exemple">Exemple</span> montrent des commandes et des fichiers pour expliquer comment les choses fonctionnent. Lisez-les, mais ne les tapez pas pendant le cours. Vous ferez les manipulations pendant le <a data-seance="10" href="../tp/tp10-migrer.html">TP 10</a>, dans l'ordre et sur les machines indiquées : certaines n'ont de sens qu'après les étapes précédentes.</p></div></div><h2 id="objectifs-de-la-séance">Objectifs de la séance</h2>
+<ul>
+<li>Distinguer migration de machines, d’applications et de données, et leurs outils.</li>
+<li>Convertir un disque de VM entre les formats des hyperviseurs et des clouds ; connaître le principe de l’import dans le cloud.</li>
+<li>Migrer une application conteneurisée par un registre.</li>
+<li>Migrer une base de données et des fichiers ; vérifier l’intégrité ; limiter l’interruption par une synchronisation finale.</li>
+<li>Choisir une stratégie de bascule ; garantir la réversibilité.</li>
+</ul>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>30 min</td>
+<td>Cours</td>
+</tr>
+<tr class="even">
+<td>3 h 30</td>
+<td><a data-seance="10" href="../tp/tp10-migrer.html">TP 10 : Répéter la migration vers AWS</a></td>
+</tr>
+<tr class="odd">
+<td>Chez vous</td>
+<td>Quiz (10 min)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quoi">1. Que migre-t-on ?</h2>
+<div class="diagram"><div class="mermaid-svg"><svg id="mmd0-102776" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 691.1875px;" viewBox="0 0 691.1875 520.470947265625" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd0-102776{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd0-102776 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd0-102776 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd0-102776 .error-icon{fill:#f5f6f8;}#mmd0-102776 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd0-102776 .edge-thickness-normal{stroke-width:1px;}#mmd0-102776 .edge-thickness-thick{stroke-width:3.5px;}#mmd0-102776 .edge-pattern-solid{stroke-dasharray:0;}#mmd0-102776 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd0-102776 .edge-pattern-dashed{stroke-dasharray:3;}#mmd0-102776 .edge-pattern-dotted{stroke-dasharray:2;}#mmd0-102776 .marker{fill:#4a5563;stroke:#4a5563;}#mmd0-102776 .marker.cross{stroke:#4a5563;}#mmd0-102776 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd0-102776 p{margin:0;}#mmd0-102776 .label{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2530;}#mmd0-102776 .cluster-label text{fill:#1f3a5f;}#mmd0-102776 .cluster-label span{color:#1f3a5f;}#mmd0-102776 .cluster-label span p{background-color:transparent;}#mmd0-102776 .label text,#mmd0-102776 span{fill:#1d2530;color:#1d2530;}#mmd0-102776 .node rect,#mmd0-102776 .node circle,#mmd0-102776 .node ellipse,#mmd0-102776 .node polygon,#mmd0-102776 .node path{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1px;}#mmd0-102776 .rough-node .label text,#mmd0-102776 .node .label text,#mmd0-102776 .image-shape .label,#mmd0-102776 .icon-shape .label{text-anchor:middle;}#mmd0-102776 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd0-102776 .rough-node .label,#mmd0-102776 .node .label,#mmd0-102776 .image-shape .label,#mmd0-102776 .icon-shape .label{text-align:center;}#mmd0-102776 .node.clickable{cursor:pointer;}#mmd0-102776 .root .anchor path{fill:#4a5563!important;stroke-width:0;stroke:#4a5563;}#mmd0-102776 .arrowheadPath{fill:#000000;}#mmd0-102776 .edgePath .path{stroke:#4a5563;stroke-width:1px;}#mmd0-102776 .flowchart-link{stroke:#4a5563;fill:none;}#mmd0-102776 .edgeLabel{background-color:#ffffff;text-align:center;}#mmd0-102776 .edgeLabel p{background-color:#ffffff;}#mmd0-102776 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-102776 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd0-102776 .cluster rect{fill:#f5f6f8;stroke:#9aa5b4;stroke-width:1px;}#mmd0-102776 .cluster text{fill:#1f3a5f;}#mmd0-102776 .cluster span{color:#1f3a5f;}#mmd0-102776 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:12px;background:#f5f6f8;border:1px solid #9aa5b4;border-radius:2px;pointer-events:none;z-index:100;}#mmd0-102776 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1d2530;}#mmd0-102776 rect.text{fill:none;stroke-width:0;}#mmd0-102776 .icon-shape,#mmd0-102776 .image-shape{background-color:#ffffff;text-align:center;}#mmd0-102776 .icon-shape p,#mmd0-102776 .image-shape p{background-color:#ffffff;padding:2px;}#mmd0-102776 .icon-shape .label rect,#mmd0-102776 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-102776 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd0-102776 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd0-102776 .node .neo-node{stroke:#1f3a5f;}#mmd0-102776 [data-look="neo"].node rect,#mmd0-102776 [data-look="neo"].cluster rect,#mmd0-102776 [data-look="neo"].node polygon{stroke:url(#mmd0-102776-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-102776 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd0-102776 [data-look="neo"].node path{stroke:url(#mmd0-102776-gradient);stroke-width:1px;}#mmd0-102776 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-102776 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd0-102776 [data-look="neo"].node circle{stroke:url(#mmd0-102776-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-102776 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd0-102776 [data-look="neo"].icon-shape .icon{fill:url(#mmd0-102776-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-102776 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd0-102776-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-102776 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g><marker id="mmd0-102776_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-102776_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-102776_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-102776_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd0-102776_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-102776_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-102776_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-102776_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-102776_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-102776_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-102776_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd0-102776_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster " id="mmd0-102776-CLOUD" data-look="classic"><rect style="" x="455.8125" y="8" width="227.375" height="504.47093200683594"></rect><g class="cluster-label " transform="translate(551.203125, 8)"><foreignObject width="36.59375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Cloud</p></span></div></foreignObject></g></g><g class="cluster " id="mmd0-102776-SITE" data-look="classic"><rect style="" x="8" y="8" width="230.53125" height="492.5293197631836"></rect><g class="cluster-label " transform="translate(99.53125, 8)"><foreignObject width="47.46875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Sur site</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M194.078,78L238.531,78L347.172,78L455.813,78L476.813,78" id="mmd0-102776-L_VM_AMI_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_VM_AMI_0" data-points="W3sieCI6MTk0LjA3ODEyNSwieSI6Nzh9LHsieCI6MjM4LjUzMTI1LCJ5Ijo3OH0seyJ4IjozNDcuMTcxODc1LCJ5Ijo3OH0seyJ4Ijo0NTUuODEyNSwieSI6Nzh9LHsieCI6NDgwLjgxMjUsInkiOjc4fV0=" data-look="classic" marker-end="url(#mmd0-102776_flowchart-v2-pointEnd)"></path><path d="M213.531,198L238.531,198L347.172,198L455.813,198L494.703,198" id="mmd0-102776-L_IMG_ECR_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IMG_ECR_0" data-points="W3sieCI6MjEzLjUzMTI1LCJ5IjoxOTh9LHsieCI6MjM4LjUzMTI1LCJ5IjoxOTh9LHsieCI6MzQ3LjE3MTg3NSwieSI6MTk4fSx7IngiOjQ1NS44MTI1LCJ5IjoxOTh9LHsieCI6NDk4LjcwMzEyNSwieSI6MTk4fV0=" data-look="classic" marker-end="url(#mmd0-102776_flowchart-v2-pointEnd)"></path><path d="M175.398,318.794L238.531,318.794L347.172,318.794L455.813,318.794L505.969,318.794" id="mmd0-102776-L_DB_RDS_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_DB_RDS_0" data-points="W3sieCI6MTc1LjM5ODQzNzUsInkiOjMxOC43OTM4NTM3NTk3NjU2fSx7IngiOjIzOC41MzEyNSwieSI6MzE4Ljc5Mzg1Mzc1OTc2NTZ9LHsieCI6MzQ3LjE3MTg3NSwieSI6MzE4Ljc5Mzg1Mzc1OTc2NTZ9LHsieCI6NDU1LjgxMjUsInkiOjMxOC43OTM4NTM3NTk3NjU2fSx7IngiOjUwOS45Njg3NSwieSI6MzE4Ljc5Mzg1Mzc1OTc2NTZ9XQ==" data-look="classic" marker-end="url(#mmd0-102776_flowchart-v2-pointEnd)"></path><path d="M175.773,441.029L238.531,441.029L347.172,441.029L455.813,441.029L501.68,441.029" id="mmd0-102776-L_FIC_S3_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_FIC_S3_0" data-points="W3sieCI6MTc1Ljc3MzQzNzUsInkiOjQ0MS4wMjkzMTk3NjMxODM2fSx7IngiOjIzOC41MzEyNSwieSI6NDQxLjAyOTMxOTc2MzE4MzZ9LHsieCI6MzQ3LjE3MTg3NSwieSI6NDQxLjAyOTMxOTc2MzE4MzZ9LHsieCI6NDU1LjgxMjUsInkiOjQ0MS4wMjkzMTk3NjMxODM2fSx7IngiOjUwNS42Nzk2ODc1LCJ5Ijo0NDEuMDI5MzE5NzYzMTgzNn1d" data-look="classic" marker-end="url(#mmd0-102776_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(347.171875, 78)"><g class="label" data-id="L_VM_AMI_0" transform="translate(-83.640625, -31.5)"><foreignObject width="167.28125" height="63"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>conversion + import<br>(VM Import, Azure Migrate,<br>Migrate to VMs)</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(347.171875, 198)"><g class="label" data-id="L_IMG_ECR_0" transform="translate(-38.140625, -10.5)"><foreignObject width="76.28125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>docker push</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(347.171875, 318.7938537597656)"><g class="label" data-id="L_DB_RDS_0" transform="translate(-51.3515625, -21)"><foreignObject width="102.703125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>export / import,<br>réplication, DMS</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(347.171875, 441.0293197631836)"><g class="label" data-id="L_FIC_S3_0" transform="translate(-63.40625, -21)"><foreignObject width="126.8125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>synchronisation<br>(aws s3 sync, rsync)</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="mmd0-102776-flowchart-VM-0" data-look="classic" transform="translate(123.265625, 78)"><rect class="basic label-container" style="" x="-70.8125" y="-35" width="141.625" height="70"></rect><g class="label" style="" transform="translate(-42.8125, -21)"><rect></rect><foreignObject width="85.625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>VM<br>disque qcow2</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-102776-flowchart-IMG-1" data-look="classic" transform="translate(123.265625, 198)"><rect class="basic label-container" style="" x="-90.265625" y="-35" width="180.53125" height="70"></rect><g class="label" style="" transform="translate(-62.265625, -21)"><rect></rect><foreignObject width="124.53125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Image de conteneur<br>registre local</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-102776-flowchart-DB-2" data-look="classic" transform="translate(123.265625, 318.7938537597656)"><path d="M0,11.369522251754923 a52.1328125,11.369522251754923 0,0,0 104.265625,0 a52.1328125,11.369522251754923 0,0,0 -104.265625,0 l0,46.36952225175492 a52.1328125,11.369522251754923 0,0,0 104.265625,0 l0,-46.36952225175492" class="basic label-container outer-path" style="" label-offset-y="11.369522251754923" transform="translate(-52.1328125, -34.55428337763239)"></path><g class="label" style="" transform="translate(-45.1328125, -1.166666666666666)"><rect></rect><foreignObject width="90.265625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Base MariaDB</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-102776-flowchart-FIC-3" data-look="classic" transform="translate(123.265625, 441.0293197631836)"><rect class="basic label-container" style="" x="-52.5078125" y="-24.5" width="105.015625" height="49"></rect><g class="label" style="" transform="translate(-24.5078125, -10.5)"><rect></rect><foreignObject width="49.015625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Fichiers</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-102776-flowchart-AMI-4" data-look="classic" transform="translate(569.5, 78)"><rect class="basic label-container" style="" x="-88.6875" y="-35" width="177.375" height="70"></rect><g class="label" style="" transform="translate(-60.6875, -21)"><rect></rect><foreignObject width="121.375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Image de VM (AMI)<br>→ instance EC2</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-102776-flowchart-ECR-5" data-look="classic" transform="translate(569.5, 198)"><rect class="basic label-container" style="" x="-70.796875" y="-35" width="141.59375" height="70"></rect><g class="label" style="" transform="translate(-42.796875, -21)"><rect></rect><foreignObject width="85.59375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Registre ECR<br>→ ECS, EKS</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-102776-flowchart-RDS-6" data-look="classic" transform="translate(569.5, 318.7938537597656)"><path d="M0,12.195902688860436 a59.53125,12.195902688860436 0,0,0 119.0625,0 a59.53125,12.195902688860436 0,0,0 -119.0625,0 l0,47.195902688860436 a59.53125,12.195902688860436 0,0,0 119.0625,0 l0,-47.195902688860436" class="basic label-container outer-path" style="" label-offset-y="12.195902688860436" transform="translate(-59.53125, -35.79385403329066)"></path><g class="label" style="" transform="translate(-52.53125, -1.166666666666666)"><rect></rect><foreignObject width="105.0625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Base gérée RDS</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-102776-flowchart-S3-7" data-look="classic" transform="translate(569.5, 441.0293197631836)"><path d="M0,12.630651246211887 a63.8203125,12.630651246211887 0,0,0 127.640625,0 a63.8203125,12.630651246211887 0,0,0 -127.640625,0 l0,47.63065124621188 a63.8203125,12.630651246211887 0,0,0 127.640625,0 l0,-47.63065124621188" class="basic label-container outer-path" style="" label-offset-y="12.630651246211887" transform="translate(-63.8203125, -36.44597686931783)"></path><g class="label" style="" transform="translate(-56.8203125, -1.166666666666666)"><rect></rect><foreignObject width="113.640625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Stockage objet S3</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd0-102776-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd0-102776-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd0-102776-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f3a5f" stop-opacity="1"></stop><stop offset="100%" stop-color="#2d6a3e" stop-opacity="1"></stop></linearGradient></svg></div></div>
+<p>Chaque flèche se parcourt <strong>dans les deux sens</strong> : un cloud que l’on ne peut pas quitter est un risque (séance 12).</p>
+<h2 id="vm">2. Migrer une machine virtuelle</h2>
+<p>Chaque hyperviseur et chaque cloud a son format de disque :</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>Utilisé par</th>
+<th>Remarques</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>qcow2</code></td>
+<td>Proxmox, KVM, OpenStack</td>
+<td>alloué à la demande, instantanés internes</td>
+</tr>
+<tr class="even">
+<td><code>raw</code></td>
+<td>tous ; Google Cloud (dans une archive <code>.tar.gz</code>)</td>
+<td>simple, taille réelle = taille virtuelle</td>
+</tr>
+<tr class="odd">
+<td><code>vmdk</code></td>
+<td>VMware ; import AWS (sous-format <em>streamOptimized</em>)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>vhd</code> / <code>vhdx</code></td>
+<td>Hyper-V ; Azure (<strong>VHD fixe</strong>, taille alignée sur 1 Mio)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>qemu-img</code> convertit de l’un à l’autre : <code>qemu-img convert -f qcow2 -O vmdk -o subformat=streamOptimized disque.qcow2 disque.vmdk</code>.</p>
+<p>L’import dans le cloud suit toujours le même schéma : préparer la VM (pilotes de l’hyperviseur cible, agent cloud-init, réseau en DHCP, pas d’adresse fixe), exporter et convertir le disque, le déposer dans le stockage objet, lancer l’import (<code>aws ec2 import-image</code> avec un rôle IAM <code>vmimport</code>), obtenir une image (AMI) et démarrer une instance. Les outils de migration (AWS Application Migration Service, Azure Migrate, Google Migrate to Virtual Machines) automatisent tout cela et <strong>répliquent en continu</strong> les disques pour réduire l’interruption. Migrer une VM telle quelle, c’est du <strong>rehost</strong> : rapide, mais on emporte aussi ses défauts.</p>
+<h2 id="conteneurs">3. Migrer une application conteneurisée</h2>
+<p>C’est le cas le plus simple : l’image est <strong>identique</strong> partout. On la pousse dans le registre du cloud, et l’orchestrateur du cloud la fait tourner.</p>
+<div class="code-block exemple"><div class="code-header"><span class="code-exemple">Exemple</span><span class="code-machine">Machine : principe</span><span class="code-note">à lire, pas à taper</span></div><div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="ex">aws</span> ecr get-login-password <span class="kw">|</span> <span class="ex">docker</span> login <span class="at">--username</span> AWS <span class="at">--password-stdin</span> COMPTE.dkr.ecr.eu-west-3.amazonaws.com</span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="ex">docker</span> tag intranet:1.1 COMPTE.dkr.ecr.eu-west-3.amazonaws.com/hexalog/intranet:1.1</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="ex">docker</span> push COMPTE.dkr.ecr.eu-west-3.amazonaws.com/hexalog/intranet:1.1</span></code></pre></div></div>
+<p>Ce qui change, c’est <strong>la configuration</strong> : adresse de la base, mot de passe, nom du site. C’est pourquoi l’image ne contient aucun réglage propre à un environnement (séance 3) : on lui passe des variables d’environnement, ici dans la définition de tâche ECS.</p>
+<p>Bonnes pratiques du registre : étiquettes <strong>immuables</strong> (une version publiée ne peut plus être remplacée), analyse des vulnérabilités à la publication, politique de nettoyage des vieilles images, accès en lecture seule pour l’orchestrateur.</p>
+<h2 id="donnees">4. Migrer les données</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Principe</th>
+<th>Interruption</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Export / import</strong> (<code>mariadb-dump</code>)</td>
+<td>copie logique à un instant donné</td>
+<td>toute la durée de l’export et de l’import, si l’on arrête les écritures</td>
+</tr>
+<tr class="even">
+<td><strong>Copie initiale + synchronisation finale</strong></td>
+<td>grosse copie à l’avance, puis courte copie de ce qui a changé, service arrêté</td>
+<td>quelques minutes</td>
+</tr>
+<tr class="odd">
+<td><strong>Réplication</strong> (MariaDB, ou un service comme AWS DMS)</td>
+<td>la base cible suit la source en continu</td>
+<td>quelques secondes, au moment de la bascule</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour les fichiers, <code>aws s3 sync</code> ou <code>rsync</code> ne recopient que ce qui a changé : on lance une première synchronisation longue, puis une dernière, courte, pendant la bascule.</p>
+<p>Toujours <strong>vérifier</strong> que les données sont arrivées intactes : nombre de lignes, empreinte du contenu (par exemple <code>MD5(GROUP_CONCAT(… ORDER BY …))</code>), quelques enregistrements contrôlés par un utilisateur. Et ne jamais détruire la source tant que la cible n’a pas été validée.</p>
+<p>Côté sécurité : le compte que l’application utilise dans le cloud n’est <strong>pas</strong> l’administrateur de la base ; la base n’est pas accessible depuis Internet ; les exports qui transitent par le poste de contrôle contiennent des données personnelles : supprimés après usage.</p>
+<h2 id="bascule">5. Basculer</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Stratégie</th>
+<th>Principe</th>
+<th>Retour arrière</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Big bang</strong></td>
+<td>tout bascule d’un coup, pendant une fenêtre de maintenance</td>
+<td>rebasculer vers l’ancien, perdre ou reprendre les saisies faites entre-temps</td>
+</tr>
+<tr class="even">
+<td><strong>Progressive</strong> (<em>canary</em>)</td>
+<td>une petite part des utilisateurs d’abord, puis tous</td>
+<td>réduire la part</td>
+</tr>
+<tr class="odd">
+<td><strong>Bleu-vert</strong></td>
+<td>deux environnements complets ; on bascule l’entrée de l’un à l’autre</td>
+<td>rebasculer l’entrée, immédiat</td>
+</tr>
+</tbody>
+</table></div>
+<p>La bascule se fait sur le <strong>point d’entrée</strong> : un enregistrement DNS (avec une durée de vie courte, réduite quelques jours avant), ou un proxy inverse dont on change la destination. La séance 11 conduit la bascule de l’intranet, avec sa recette et son retour arrière.</p>
+<h2 id="à-retenir">6. À retenir</h2>
+<div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
+<ul>
+<li>Trois migrations : machines (disques), applications (images), données (bases, fichiers) ; chacune dans les deux sens.</li>
+<li>VM : formats <code>qcow2</code>, <code>raw</code>, <code>vmdk</code>, <code>vhd</code> ; <code>qemu-img convert</code> ; import = préparer, convertir, déposer, importer ; outils à réplication continue.</li>
+<li>Conteneurs : même image, registre du cloud, configuration par l’environnement ; étiquettes immuables, analyse.</li>
+<li>Données : export/import, copie + synchronisation finale, réplication ; vérifier (lignes, empreinte) ; ne pas détruire la source trop tôt.</li>
+<li>Compte applicatif distinct de l’administrateur ; base non publique ; exports supprimés.</li>
+<li>Bascule sur le point d’entrée : big bang, progressive, bleu-vert.</li>
+</ul>
+</div></div>
+<h2 id="quiz">Quiz</h2>
+<ol type="1">
+<li>Quel format de disque attend Azure ? Et l’import d’AWS ?</li>
+<li>Que faut-il préparer dans une VM avant de l’importer dans un cloud ?</li>
+<li>Pourquoi la migration d’une application conteneurisée est-elle plus simple que celle d’une VM ?</li>
+<li>À quoi sert une étiquette d’image immuable ?</li>
+<li>Proposez une méthode pour migrer une base de 200 Go avec moins de 15 minutes d’interruption.</li>
+<li>Comment vérifiez-vous qu’aucune expédition n’a été perdue ou modifiée pendant la migration ?</li>
+<li>Pourquoi l’application ne doit-elle pas utiliser le compte administrateur de la base RDS ?</li>
+<li>Quelle stratégie de bascule permet le retour arrière le plus rapide ? Que coûte-t-elle ?</li>
+<li>Pourquoi réduire la durée de vie (TTL) d’un enregistrement DNS quelques jours avant une bascule ?</li>
+<li>Que signifie « migrer dans les deux sens » ? Donnez un exemple pour chaque type de migration.</li>
+</ol>
+<details>
+<summary>
+Voir la correction
+</summary>
+<ol type="1">
+<li>Azure : VHD fixe (taille alignée sur 1 Mio). AWS : notamment VMDK <em>streamOptimized</em>, VHD, raw.</li>
+<li>Pilotes adaptés à l’hyperviseur cible, agent d’initialisation (cloud-init), réseau en DHCP, désinstallation des outils de l’ancien hyperviseur, comptes et clés d’accès prévus.</li>
+<li>L’image est identique partout : on la pousse dans un registre, seule la configuration change. Pas de conversion de disque ni de pilote.</li>
+<li>À garantir qu’une version publiée (<code>1.1</code>) désigne toujours le même contenu : pas de remplacement accidentel ou malveillant.</li>
+<li>Copie initiale ou réplication à l’avance, puis arrêt des écritures et synchronisation finale de ce qui a changé ; ou un service de réplication (DMS) et une bascule de quelques secondes.</li>
+<li>Nombre de lignes et empreinte du contenu calculés à la source et à la cible, comparés ; contrôle de quelques enregistrements par un utilisateur.</li>
+<li>Moindre privilège : si l’application est compromise, l’attaquant n’a que les droits de lecture et d’écriture sur sa base, pas l’administration (création de comptes, suppression de bases).</li>
+<li>Bleu-vert : on rebascule l’entrée vers l’environnement précédent, resté intact. Elle coûte deux environnements complets pendant la transition.</li>
+<li>Pour que les postes et serveurs DNS oublient vite l’ancienne adresse : la bascule (et un éventuel retour arrière) est vue par tous en quelques minutes.</li>
+<li>Pouvoir aller du site au cloud et revenir. VM : importer, et exporter une instance ; conteneurs : pousser vers ECR, et tirer depuis ECR vers le registre local ; données : importer dans RDS, et exporter RDS vers MariaDB sur site.</li>
+</ol>
+</details>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../tp/tp09-concevoir.html" data-seance="9"><span class="dir">‹ Page précédente</span><span class="titre">TP 9 : Le dossier de conception de la migration</span></a><a class="next" href="../tp/tp10-migrer.html" data-seance="10"><span class="dir">Page suivante ›</span><span class="titre">TP 10 : Répéter la migration vers AWS</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+
+
+</body></html>

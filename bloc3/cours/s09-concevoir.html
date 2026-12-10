@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Séance 9 : Concevoir une évolution | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Avant de migrer, on conçoit : comprendre le besoin, comparer des solutions sur des critères explicites, chiffrer le coût total sur plusieurs années, intégrer la sécurité, la continuité, la protection ">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-cours">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d'une infrastructure virtualisée</span></a><a class="nav-tp" href="../tp/tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="../tp/tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="../tp/tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="../tp/tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L'infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="../tp/tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="../tp/tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="../tp/tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="../tp/tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item active" data-seance="9"><a class="nav-link" href="s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="../tp/tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="../tp/tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="../tp/tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="../tp/tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="../tp/tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="../tp/tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module D : Concevoir et migrer vers le cloud</span><span class="sep">›</span><span>Séance 9</span></div>
+<header class="hero">
+  <span class="surtitre">Cours de la séance 9</span>
+  <h1>Concevoir une évolution de l'infrastructure</h1>
+  <p class="lead">Avant de migrer, on conçoit : comprendre le besoin, comparer des solutions sur des critères explicites, chiffrer le coût total sur plusieurs années, intégrer la sécurité, la continuité, la protection des données et l'environnement dès le départ, planifier, puis convaincre des décideurs. C'est le cœur de la compétence « concevoir une solution technique » du titre. Le TP produit le dossier de conception de la migration de l'intranet d'Hexalog.</p>
+  <table class="fiche-seance"><tbody><tr><th>Durée</th><td>4 h</td></tr><tr><th>Prérequis</th><td>séance 8 (services et coûts du cloud)</td></tr><tr><th>Travaux pratiques</th><td><a href="../tp/tp09-concevoir.html" data-seance="9">TP 9 : Le dossier de conception de la migration</a></td></tr></tbody></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#objectifs-de-la-séance">Objectifs de la séance</a></li><li><a href="#besoin">1. Du besoin aux exigences</a></li><li><a href="#7r">2. Les 7 R : stratégies de migration</a></li><li><a href="#criteres">3. Comparer : la grille de critères</a></li><li><a href="#tco">4. Le coût total de possession</a></li><li><a href="#qualites">5. Concevoir sûr, durable et conforme</a></li><li><a href="#planifier">6. Planifier et convaincre</a></li><li><a href="#à-retenir">7. À retenir</a></li><li><a href="#quiz">Quiz</a></li></ul></nav>
+<article class="content">
+<h2 id="objectifs-de-la-séance">Objectifs de la séance</h2>
+<ul>
+<li>Analyser un besoin et le traduire en exigences mesurables (fonctionnelles et non fonctionnelles).</li>
+<li>Comparer des solutions avec une grille de critères pondérés ; choisir une stratégie de migration (les 7 R).</li>
+<li>Calculer un coût total de possession (TCO) sur trois ans.</li>
+<li>Intégrer sécurité, continuité (PRA, PCA), RGPD, accessibilité et éco-conception dès la conception.</li>
+<li>Planifier, identifier les risques, et présenter une proposition argumentée.</li>
+</ul>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>30 min</td>
+<td>Cours</td>
+</tr>
+<tr class="even">
+<td>3 h 30</td>
+<td><a data-seance="9" href="../tp/tp09-concevoir.html">TP 9 : Le dossier de conception de la migration</a></td>
+</tr>
+<tr class="odd">
+<td>Chez vous</td>
+<td>Quiz (10 min)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="besoin">1. Du besoin aux exigences</h2>
+<div class="diagram"><div class="mermaid-svg"><svg id="mmd0-711911" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 1336.875px;" viewBox="0 0 1336.875 118.703125" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd0-711911{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd0-711911 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd0-711911 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd0-711911 .error-icon{fill:#f5f6f8;}#mmd0-711911 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd0-711911 .edge-thickness-normal{stroke-width:1px;}#mmd0-711911 .edge-thickness-thick{stroke-width:3.5px;}#mmd0-711911 .edge-pattern-solid{stroke-dasharray:0;}#mmd0-711911 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd0-711911 .edge-pattern-dashed{stroke-dasharray:3;}#mmd0-711911 .edge-pattern-dotted{stroke-dasharray:2;}#mmd0-711911 .marker{fill:#4a5563;stroke:#4a5563;}#mmd0-711911 .marker.cross{stroke:#4a5563;}#mmd0-711911 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd0-711911 p{margin:0;}#mmd0-711911 .label{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2530;}#mmd0-711911 .cluster-label text{fill:#1f3a5f;}#mmd0-711911 .cluster-label span{color:#1f3a5f;}#mmd0-711911 .cluster-label span p{background-color:transparent;}#mmd0-711911 .label text,#mmd0-711911 span{fill:#1d2530;color:#1d2530;}#mmd0-711911 .node rect,#mmd0-711911 .node circle,#mmd0-711911 .node ellipse,#mmd0-711911 .node polygon,#mmd0-711911 .node path{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1px;}#mmd0-711911 .rough-node .label text,#mmd0-711911 .node .label text,#mmd0-711911 .image-shape .label,#mmd0-711911 .icon-shape .label{text-anchor:middle;}#mmd0-711911 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd0-711911 .rough-node .label,#mmd0-711911 .node .label,#mmd0-711911 .image-shape .label,#mmd0-711911 .icon-shape .label{text-align:center;}#mmd0-711911 .node.clickable{cursor:pointer;}#mmd0-711911 .root .anchor path{fill:#4a5563!important;stroke-width:0;stroke:#4a5563;}#mmd0-711911 .arrowheadPath{fill:#000000;}#mmd0-711911 .edgePath .path{stroke:#4a5563;stroke-width:1px;}#mmd0-711911 .flowchart-link{stroke:#4a5563;fill:none;}#mmd0-711911 .edgeLabel{background-color:#ffffff;text-align:center;}#mmd0-711911 .edgeLabel p{background-color:#ffffff;}#mmd0-711911 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-711911 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd0-711911 .cluster rect{fill:#f5f6f8;stroke:#9aa5b4;stroke-width:1px;}#mmd0-711911 .cluster text{fill:#1f3a5f;}#mmd0-711911 .cluster span{color:#1f3a5f;}#mmd0-711911 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:12px;background:#f5f6f8;border:1px solid #9aa5b4;border-radius:2px;pointer-events:none;z-index:100;}#mmd0-711911 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1d2530;}#mmd0-711911 rect.text{fill:none;stroke-width:0;}#mmd0-711911 .icon-shape,#mmd0-711911 .image-shape{background-color:#ffffff;text-align:center;}#mmd0-711911 .icon-shape p,#mmd0-711911 .image-shape p{background-color:#ffffff;padding:2px;}#mmd0-711911 .icon-shape .label rect,#mmd0-711911 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-711911 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd0-711911 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd0-711911 .node .neo-node{stroke:#1f3a5f;}#mmd0-711911 [data-look="neo"].node rect,#mmd0-711911 [data-look="neo"].cluster rect,#mmd0-711911 [data-look="neo"].node polygon{stroke:url(#mmd0-711911-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-711911 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd0-711911 [data-look="neo"].node path{stroke:url(#mmd0-711911-gradient);stroke-width:1px;}#mmd0-711911 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-711911 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd0-711911 [data-look="neo"].node circle{stroke:url(#mmd0-711911-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-711911 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd0-711911 [data-look="neo"].icon-shape .icon{fill:url(#mmd0-711911-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-711911 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd0-711911-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-711911 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g><marker id="mmd0-711911_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-711911_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-711911_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-711911_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd0-711911_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-711911_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-711911_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-711911_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-711911_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-711911_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-711911_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd0-711911_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M200.938,59.352L225.938,59.352L246.938,59.352" id="mmd0-711911-L_B_A_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_A_0" data-points="W3sieCI6MjAwLjkzNzUsInkiOjU5LjM1MTU2MjV9LHsieCI6MjI1LjkzNzUsInkiOjU5LjM1MTU2MjV9LHsieCI6MjUwLjkzNzUsInkiOjU5LjM1MTU2MjV9XQ==" data-look="classic" marker-end="url(#mmd0-711911_flowchart-v2-pointEnd)"></path><path d="M434.141,59.352L459.141,59.352L480.141,59.352" id="mmd0-711911-L_A_E_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_E_0" data-points="W3sieCI6NDM0LjE0MDYyNSwieSI6NTkuMzUxNTYyNX0seyJ4Ijo0NTkuMTQwNjI1LCJ5Ijo1OS4zNTE1NjI1fSx7IngiOjQ4NC4xNDA2MjUsInkiOjU5LjM1MTU2MjV9XQ==" data-look="classic" marker-end="url(#mmd0-711911_flowchart-v2-pointEnd)"></path><path d="M612.516,59.352L637.516,59.352L658.516,59.352" id="mmd0-711911-L_E_S_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_E_S_0" data-points="W3sieCI6NjEyLjUxNTYyNSwieSI6NTkuMzUxNTYyNX0seyJ4Ijo2MzcuNTE1NjI1LCJ5Ijo1OS4zNTE1NjI1fSx7IngiOjY2Mi41MTU2MjUsInkiOjU5LjM1MTU2MjV9XQ==" data-look="classic" marker-end="url(#mmd0-711911_flowchart-v2-pointEnd)"></path><path d="M776.891,59.352L801.891,59.352L822.891,59.352" id="mmd0-711911-L_S_C_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_C_0" data-points="W3sieCI6Nzc2Ljg5MDYyNSwieSI6NTkuMzUxNTYyNX0seyJ4Ijo4MDEuODkwNjI1LCJ5Ijo1OS4zNTE1NjI1fSx7IngiOjgyNi44OTA2MjUsInkiOjU5LjM1MTU2MjV9XQ==" data-look="classic" marker-end="url(#mmd0-711911_flowchart-v2-pointEnd)"></path><path d="M994.953,59.352L1019.953,59.352L1040.953,59.352" id="mmd0-711911-L_C_P_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_P_0" data-points="W3sieCI6OTk0Ljk1MzEyNSwieSI6NTkuMzUxNTYyNX0seyJ4IjoxMDE5Ljk1MzEyNSwieSI6NTkuMzUxNTYyNX0seyJ4IjoxMDQ0Ljk1MzEyNSwieSI6NTkuMzUxNTYyNX1d" data-look="classic" marker-end="url(#mmd0-711911_flowchart-v2-pointEnd)"></path><path d="M1175.672,59.352L1200.672,59.352L1221.672,59.352" id="mmd0-711911-L_P_D_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_D_0" data-points="W3sieCI6MTE3NS42NzE4NzUsInkiOjU5LjM1MTU2MjV9LHsieCI6MTIwMC42NzE4NzUsInkiOjU5LjM1MTU2MjV9LHsieCI6MTIyNS42NzE4NzUsInkiOjU5LjM1MTU2MjV9XQ==" data-look="classic" marker-end="url(#mmd0-711911_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_B_A_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_A_E_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_E_S_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_C_P_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P_D_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="mmd0-711911-flowchart-B-0" data-look="classic" transform="translate(104.46875, 59.3515625)"><rect class="basic label-container" style="" x="-96.46875" y="-35" width="192.9375" height="70"></rect><g class="label" style="" transform="translate(-68.46875, -21)"><rect></rect><foreignObject width="136.9375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Expression du besoin<br>(direction, utilisateurs)</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-711911-flowchart-A-1" data-look="classic" transform="translate(342.5390625, 59.3515625)"><rect class="basic label-container" style="" x="-91.6015625" y="-45.5" width="183.203125" height="91"></rect><g class="label" style="" transform="translate(-63.6015625, -31.5)"><rect></rect><foreignObject width="127.203125" height="63"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Analyse de l'existant<br>inventaire, mesures,<br>contraintes</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-711911-flowchart-E-3" data-look="classic" transform="translate(548.328125, 59.3515625)"><rect class="basic label-container" style="" x="-64.1875" y="-35" width="128.375" height="70"></rect><g class="label" style="" transform="translate(-36.1875, -21)"><rect></rect><foreignObject width="72.375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Exigences<br>mesurables</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-711911-flowchart-S-5" data-look="classic" transform="translate(719.703125, 59.3515625)"><rect class="basic label-container" style="" x="-57.1875" y="-35" width="114.375" height="70"></rect><g class="label" style="" transform="translate(-29.1875, -21)"><rect></rect><foreignObject width="58.375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Solutions<br>possibles</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-711911-flowchart-C-7" data-look="classic" transform="translate(910.921875, 59.3515625)"><rect class="basic label-container" style="" x="-84.03125" y="-45.5" width="168.0625" height="91"></rect><g class="label" style="" transform="translate(-56.03125, -31.5)"><rect></rect><foreignObject width="112.0625" height="63"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Comparaison<br>critères pondérés,<br>POC</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-711911-flowchart-P-9" data-look="classic" transform="translate(1110.3125, 59.3515625)"><rect class="basic label-container" style="" x="-65.359375" y="-35" width="130.71875" height="70"></rect><g class="label" style="" transform="translate(-37.359375, -21)"><rect></rect><foreignObject width="74.71875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Proposition<br>argumentée</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-711911-flowchart-D-11" data-look="classic" transform="translate(1277.0234375, 59.3515625)"><polygon points="51.3515625,0 102.703125,-51.3515625 51.3515625,-102.703125 0,-51.3515625" class="label-container" transform="translate(-50.8515625, 51.3515625)"></polygon><g class="label" style="" transform="translate(-26.8515625, -10.5)"><rect></rect><foreignObject width="53.703125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Décision</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd0-711911-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd0-711911-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd0-711911-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f3a5f" stop-opacity="1"></stop><stop offset="100%" stop-color="#2d6a3e" stop-opacity="1"></stop></linearGradient></svg></div></div>
+<p>Une exigence est <strong>vérifiable</strong> : « l’intranet doit être rapide » n’en est pas une ; « 95 % des pages s’affichent en moins de 2 secondes » en est une.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Exemples pour l’intranet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fonctionnelle</td>
+<td>consulter et saisir les expéditions ; accès depuis les deux agences</td>
+</tr>
+<tr class="even">
+<td>Disponibilité</td>
+<td>99,5 % sur les heures ouvrées ; interruption planifiée de 30 minutes au plus</td>
+</tr>
+<tr class="odd">
+<td>Continuité</td>
+<td><strong>RTO</strong> (durée maximale d’interruption) : 4 h ; <strong>RPO</strong> (perte de données maximale) : 1 h</td>
+</tr>
+<tr class="even">
+<td>Sécurité</td>
+<td>accès authentifié ; données chiffrées ; journaux conservés un an</td>
+</tr>
+<tr class="odd">
+<td>Réglementaire</td>
+<td>données personnelles hébergées dans l’Union européenne (RGPD) ; accessibilité (RGAA)</td>
+</tr>
+<tr class="even">
+<td>Coût</td>
+<td>budget annuel ; pas d’investissement matériel en 2027</td>
+</tr>
+<tr class="odd">
+<td>Exploitation</td>
+<td>compétences de l’équipe ; supervision ; procédure de reconstruction</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7r">2. Les 7 R : stratégies de migration</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Stratégie</th>
+<th>Principe</th>
+<th>Pour l’intranet d’Hexalog</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Retire</strong> (retirer)</td>
+<td>supprimer l’application</td>
+<td>non : elle sert tous les jours</td>
+</tr>
+<tr class="even">
+<td><strong>Retain</strong> (conserver)</td>
+<td>la garder sur place, pour l’instant</td>
+<td>possible si le serveur actuel est renouvelé</td>
+</tr>
+<tr class="odd">
+<td><strong>Rehost</strong> (« lift and shift »)</td>
+<td>même système, déplacé dans une VM du cloud</td>
+<td>VM EC2 + MariaDB installée dessus : rapide, peu de gains</td>
+</tr>
+<tr class="even">
+<td><strong>Relocate</strong></td>
+<td>déplacer l’hyperviseur entier (VMware Cloud, etc.)</td>
+<td>disproportionné ici</td>
+</tr>
+<tr class="odd">
+<td><strong>Replatform</strong></td>
+<td>quelques adaptations pour utiliser des services gérés</td>
+<td>conteneur (ECS) + base gérée (RDS) + S3 : le choix du TP</td>
+</tr>
+<tr class="even">
+<td><strong>Repurchase</strong></td>
+<td>remplacer par un logiciel du marché (SaaS)</td>
+<td>un SaaS de suivi d’expéditions ? à étudier</td>
+</tr>
+<tr class="odd">
+<td><strong>Refactor</strong></td>
+<td>réécrire pour le cloud (fonctions, microservices)</td>
+<td>coûteux, pas justifié</td>
+</tr>
+</tbody>
+</table></div>
+<p>On choisit <strong>par application</strong>, pas pour tout le système d’information. La plupart des migrations combinent rehost (vite) et replatform (là où les services gérés font gagner du temps d’exploitation).</p>
+<h2 id="criteres">3. Comparer : la grille de critères</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Critère</th>
+<th>Poids</th>
+<th>Sur site renouvelé</th>
+<th>Rehost (EC2)</th>
+<th>Replatform (ECS + RDS)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coût sur 3 ans</td>
+<td>30 %</td>
+<td>note /5</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Disponibilité, continuité</td>
+<td>25 %</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Sécurité, conformité</td>
+<td>20 %</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Effort d’exploitation</td>
+<td>15 %</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Réversibilité, dépendance au fournisseur</td>
+<td>10 %</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td><strong>Total pondéré</strong></td>
+<td>100 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Les poids se décident <strong>avec</strong> le commanditaire, avant de noter : sinon, on ajuste les poids pour faire gagner la solution préférée. Une <strong>maquette</strong> ou une <strong>preuve de concept</strong> (POC) lève les doutes techniques à moindre coût : votre TP 10 en est une.</p>
+<h2 id="tco">4. Le coût total de possession</h2>
+<p>Le TCO compare ce que coûte réellement chaque solution sur une durée donnée (souvent 3 ans), <strong>tous coûts compris</strong> :</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Poste</th>
+<th>Sur site</th>
+<th>Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Investissement</td>
+<td>serveur, stockage, licences (amortis sur 3 à 5 ans)</td>
+<td>aucun</td>
+</tr>
+<tr class="even">
+<td>Fonctionnement</td>
+<td>électricité, climatisation, contrat de maintenance, place</td>
+<td>abonnement mensuel à l’usage</td>
+</tr>
+<tr class="odd">
+<td>Sauvegarde</td>
+<td>NAS, supports, externalisation</td>
+<td>stockage et instantanés facturés</td>
+</tr>
+<tr class="even">
+<td>Personnel</td>
+<td>temps d’administration (matériel, système, correctifs)</td>
+<td>temps réduit sur les services gérés, mais pas nul</td>
+</tr>
+<tr class="odd">
+<td>Projet</td>
+<td>renouvellement, réinstallation</td>
+<td>migration (jours de travail), formation</td>
+</tr>
+<tr class="even">
+<td>Sortie</td>
+<td>—</td>
+<td>trafic sortant, réversibilité</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le cloud n’est pas toujours moins cher : pour une charge stable et permanente, un serveur amorti peut coûter moins. Il apporte surtout de la <strong>souplesse</strong>, de la <strong>disponibilité</strong> et moins d’<strong>exploitation matérielle</strong>. Le TCO rend ces arbitrages visibles.</p>
+<h2 id="qualites">5. Concevoir sûr, durable et conforme</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Exigence</th>
+<th>Ce qu’on intègre dès la conception</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sécurité</strong> (ANSSI)</td>
+<td>cloisonnement réseau (base en sous-réseau privé), moindre privilège, chiffrement au repos et en transit, journalisation, MFA ; guide d’hygiène informatique et recommandations de l’ANSSI pour le cloud ; qualification <strong>SecNumCloud</strong> si les données sont sensibles</td>
+</tr>
+<tr class="even">
+<td><strong>Continuité</strong></td>
+<td>PRA (reprise après sinistre) et PCA (continuité) : RTO, RPO, sauvegardes testées, deux zones, procédure de reconstruction (TP 7)</td>
+</tr>
+<tr class="odd">
+<td><strong>RGPD</strong></td>
+<td>données personnelles identifiées, hébergement dans l’UE, sous-traitant (le fournisseur) encadré par contrat, durée de conservation, registre des traitements ; risque des lois extraterritoriales (séance 13)</td>
+</tr>
+<tr class="even">
+<td><strong>Accessibilité</strong> (RGAA)</td>
+<td>l’intranet doit rester utilisable par tous (lecteur d’écran, contrastes, clavier) : ne pas dégrader l’existant</td>
+</tr>
+<tr class="odd">
+<td><strong>Éco-conception</strong> (RGESN)</td>
+<td>dimensionner au plus juste, éteindre ce qui ne sert pas, région à électricité bas carbone, durée de conservation des données limitée, réemploi du matériel libéré</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="planifier">6. Planifier et convaincre</h2>
+<div class="diagram"><div class="mermaid-svg"><svg id="mmd1-615877" width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 244" style="max-width: 1280px;" role="graphics-document document" aria-roledescription="gantt"><style>#mmd1-615877{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd1-615877 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd1-615877 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd1-615877 .error-icon{fill:#f5f6f8;}#mmd1-615877 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd1-615877 .edge-thickness-normal{stroke-width:1px;}#mmd1-615877 .edge-thickness-thick{stroke-width:3.5px;}#mmd1-615877 .edge-pattern-solid{stroke-dasharray:0;}#mmd1-615877 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd1-615877 .edge-pattern-dashed{stroke-dasharray:3;}#mmd1-615877 .edge-pattern-dotted{stroke-dasharray:2;}#mmd1-615877 .marker{fill:#4a5563;stroke:#4a5563;}#mmd1-615877 .marker.cross{stroke:#4a5563;}#mmd1-615877 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd1-615877 p{margin:0;}#mmd1-615877 .mermaid-main-font{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}#mmd1-615877 .exclude-range{fill:#eeeeee;}#mmd1-615877 .section{stroke:none;opacity:0.2;}#mmd1-615877 .section0{fill:#f5f6f8;}#mmd1-615877 .section2{fill:#e8eef6;}#mmd1-615877 .section1,#mmd1-615877 .section3{fill:white;opacity:0.2;}#mmd1-615877 .sectionTitle0{fill:#1f3a5f;}#mmd1-615877 .sectionTitle1{fill:#1f3a5f;}#mmd1-615877 .sectionTitle2{fill:#1f3a5f;}#mmd1-615877 .sectionTitle3{fill:#1f3a5f;}#mmd1-615877 .sectionTitle{text-anchor:start;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}#mmd1-615877 .grid .tick{stroke:lightgrey;opacity:0.8;shape-rendering:crispEdges;}#mmd1-615877 .grid .tick text{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;fill:#1d2530;}#mmd1-615877 .grid path{stroke-width:0;}#mmd1-615877 .today{fill:none;stroke:red;stroke-width:2px;}#mmd1-615877 .task{stroke-width:2;}#mmd1-615877 .taskText{text-anchor:middle;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}#mmd1-615877 .taskTextOutsideRight{fill:#1d2530;text-anchor:start;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}#mmd1-615877 .taskTextOutsideLeft{fill:#1d2530;text-anchor:end;}#mmd1-615877 .task.clickable{cursor:pointer;}#mmd1-615877 .taskText.clickable{cursor:pointer;fill:#003163!important;font-weight:bold;}#mmd1-615877 .taskTextOutsideLeft.clickable{cursor:pointer;fill:#003163!important;font-weight:bold;}#mmd1-615877 .taskTextOutsideRight.clickable{cursor:pointer;fill:#003163!important;font-weight:bold;}#mmd1-615877 .taskText0,#mmd1-615877 .taskText1,#mmd1-615877 .taskText2,#mmd1-615877 .taskText3{fill:#1d2530;}#mmd1-615877 .task0,#mmd1-615877 .task1,#mmd1-615877 .task2,#mmd1-615877 .task3{fill:#e8eef6;stroke:#1f3a5f;}#mmd1-615877 .taskTextOutside0,#mmd1-615877 .taskTextOutside2{fill:#1d2530;}#mmd1-615877 .taskTextOutside1,#mmd1-615877 .taskTextOutside3{fill:#1d2530;}#mmd1-615877 .active0,#mmd1-615877 .active1,#mmd1-615877 .active2,#mmd1-615877 .active3{fill:hsl(214.2857142857, 43.75%, 100%);stroke:#e8eef6;}#mmd1-615877 .activeText0,#mmd1-615877 .activeText1,#mmd1-615877 .activeText2,#mmd1-615877 .activeText3{fill:#1d2530!important;}#mmd1-615877 .done0,#mmd1-615877 .done1,#mmd1-615877 .done2,#mmd1-615877 .done3{stroke:grey;fill:lightgrey;stroke-width:2;}#mmd1-615877 .doneText0,#mmd1-615877 .doneText1,#mmd1-615877 .doneText2,#mmd1-615877 .doneText3{fill:#1d2530!important;}#mmd1-615877 .doneText0.taskTextOutsideLeft,#mmd1-615877 .doneText0.taskTextOutsideRight,#mmd1-615877 .doneText1.taskTextOutsideLeft,#mmd1-615877 .doneText1.taskTextOutsideRight,#mmd1-615877 .doneText2.taskTextOutsideLeft,#mmd1-615877 .doneText2.taskTextOutsideRight,#mmd1-615877 .doneText3.taskTextOutsideLeft,#mmd1-615877 .doneText3.taskTextOutsideRight{fill:#1d2530!important;}#mmd1-615877 .crit0,#mmd1-615877 .crit1,#mmd1-615877 .crit2,#mmd1-615877 .crit3{stroke:#ff8888;fill:red;stroke-width:2;}#mmd1-615877 .activeCrit0,#mmd1-615877 .activeCrit1,#mmd1-615877 .activeCrit2,#mmd1-615877 .activeCrit3{stroke:#ff8888;fill:hsl(214.2857142857, 43.75%, 100%);stroke-width:2;}#mmd1-615877 .doneCrit0,#mmd1-615877 .doneCrit1,#mmd1-615877 .doneCrit2,#mmd1-615877 .doneCrit3{stroke:#ff8888;fill:lightgrey;stroke-width:2;cursor:pointer;shape-rendering:crispEdges;}#mmd1-615877 .milestone{transform:rotate(45deg) scale(0.8,0.8);}#mmd1-615877 .milestoneText{font-style:italic;}#mmd1-615877 .doneCritText0,#mmd1-615877 .doneCritText1,#mmd1-615877 .doneCritText2,#mmd1-615877 .doneCritText3{fill:#1d2530!important;}#mmd1-615877 .doneCritText0.taskTextOutsideLeft,#mmd1-615877 .doneCritText0.taskTextOutsideRight,#mmd1-615877 .doneCritText1.taskTextOutsideLeft,#mmd1-615877 .doneCritText1.taskTextOutsideRight,#mmd1-615877 .doneCritText2.taskTextOutsideLeft,#mmd1-615877 .doneCritText2.taskTextOutsideRight,#mmd1-615877 .doneCritText3.taskTextOutsideLeft,#mmd1-615877 .doneCritText3.taskTextOutsideRight{fill:#1d2530!important;}#mmd1-615877 .vert{stroke:navy;}#mmd1-615877 .vertText{font-size:15px;text-anchor:middle;fill:navy!important;}#mmd1-615877 .activeCritText0,#mmd1-615877 .activeCritText1,#mmd1-615877 .activeCritText2,#mmd1-615877 .activeCritText3{fill:#1d2530!important;}#mmd1-615877 .titleText{text-anchor:middle;font-size:18px;fill:#1f3a5f;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}#mmd1-615877 .node .neo-node{stroke:#1f3a5f;}#mmd1-615877 [data-look="neo"].node rect,#mmd1-615877 [data-look="neo"].cluster rect,#mmd1-615877 [data-look="neo"].node polygon{stroke:url(#mmd1-615877-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd1-615877 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd1-615877 [data-look="neo"].node path{stroke:url(#mmd1-615877-gradient);stroke-width:1px;}#mmd1-615877 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd1-615877 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd1-615877 [data-look="neo"].node circle{stroke:url(#mmd1-615877-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd1-615877 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd1-615877 [data-look="neo"].icon-shape .icon{fill:url(#mmd1-615877-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd1-615877 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd1-615877-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd1-615877 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g></g><g class="grid" transform="translate(75, 194)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle"><path class="domain" stroke="currentColor" d="M0.5,-159V0.5H1130.5V-159"></path><g class="tick" opacity="1" transform="translate(0.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-01</text></g><g class="tick" opacity="1" transform="translate(61.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-03</text></g><g class="tick" opacity="1" transform="translate(122.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-05</text></g><g class="tick" opacity="1" transform="translate(183.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-07</text></g><g class="tick" opacity="1" transform="translate(244.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-09</text></g><g class="tick" opacity="1" transform="translate(305.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-11</text></g><g class="tick" opacity="1" transform="translate(366.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-13</text></g><g class="tick" opacity="1" transform="translate(428.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-15</text></g><g class="tick" opacity="1" transform="translate(489.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-17</text></g><g class="tick" opacity="1" transform="translate(550.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-19</text></g><g class="tick" opacity="1" transform="translate(611.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-21</text></g><g class="tick" opacity="1" transform="translate(672.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-23</text></g><g class="tick" opacity="1" transform="translate(733.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-25</text></g><g class="tick" opacity="1" transform="translate(794.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-27</text></g><g class="tick" opacity="1" transform="translate(855.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-09-29</text></g><g class="tick" opacity="1" transform="translate(916.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-10-01</text></g><g class="tick" opacity="1" transform="translate(977.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-10-03</text></g><g class="tick" opacity="1" transform="translate(1038.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-10-05</text></g><g class="tick" opacity="1" transform="translate(1099.5,0)"><line stroke="currentColor" y2="-159"></line><text fill="#000" y="3" dy="1em" stroke="none" font-size="10" style="text-anchor: middle;">2027-10-07</text></g></g><g><rect x="0" y="48" width="1242.5" height="24" class="section section0"></rect><rect x="0" y="72" width="1242.5" height="24" class="section section0"></rect><rect x="0" y="96" width="1242.5" height="24" class="section section1"></rect><rect x="0" y="120" width="1242.5" height="24" class="section section2"></rect><rect x="0" y="144" width="1242.5" height="24" class="section section2"></rect><rect x="0" y="168" width="1242.5" height="24" class="section section2"></rect></g><g><rect id="mmd1-615877-a1" rx="3" ry="3" x="75" y="50" width="305" height="20" transform-origin="227.5px 60px" class="task task0 "></rect><rect id="mmd1-615877-a2" rx="3" ry="3" x="380" y="74" width="153" height="20" transform-origin="456.5px 84px" class="task task0 "></rect><rect id="mmd1-615877-b1" rx="3" ry="3" x="533" y="98" width="306" height="20" transform-origin="686px 108px" class="task task1 "></rect><rect id="mmd1-615877-c1" rx="3" ry="3" x="839" y="122" width="61" height="20" transform-origin="869.5px 132px" class="task task2 "></rect><rect id="mmd1-615877-c2" rx="3" ry="3" x="890" y="146" width="20" height="20" transform-origin="900px 156px" class="task milestone  task2 "></rect><rect id="mmd1-615877-c3" rx="3" ry="3" x="900" y="170" width="305" height="20" transform-origin="1052.5px 180px" class="task task2 "></rect><text id="mmd1-615877-a1-text" font-size="11" x="227.5" y="63.5" text-height="20" class=" taskText taskText0  width-161.4375">Dossier de conception, validation   </text><text id="mmd1-615877-a2-text" font-size="11" x="456.5" y="87.5" text-height="20" class=" taskText taskText0  width-80.09375">Maquette (POC)                       </text><text id="mmd1-615877-b1-text" font-size="11" x="686" y="111.5" text-height="20" class=" taskText taskText1  width-146.75">Infrastructure en code, recette      </text><text id="mmd1-615877-c1-text" font-size="11" x="905" y="135.5" text-height="20" class=" taskTextOutsideRight taskTextOutside2  width-117.421875">Répétition de la bascule             </text><text id="mmd1-615877-c2-text" font-size="11" x="915" y="159.5" text-height="20" class=" taskTextOutsideRight taskTextOutside2  milestoneText width-67.25">Bascule (soir)                       </text><text id="mmd1-615877-c3-text" font-size="11" x="1052.5" y="183.5" text-height="20" class=" taskText taskText2  width-109.453125">Surveillance renforcée               </text></g><g><text dy="0em" x="10" y="74" font-size="11" class="sectionTitle sectionTitle0"><tspan alignment-baseline="central" x="10">Préparation</tspan></text><text dy="0em" x="10" y="110" font-size="11" class="sectionTitle sectionTitle1"><tspan alignment-baseline="central" x="10">Construction</tspan></text><text dy="0em" x="10" y="158" font-size="11" class="sectionTitle sectionTitle2"><tspan alignment-baseline="central" x="10">Mise en production</tspan></text></g><g class="today"><line x1="-8011" x2="-8011" y1="25" y2="219" class="today"></line></g><text x="640" y="25" class="titleText">Migration de l'intranet (exemple)</text></svg></div></div>
+<p>Un dossier de conception contient : contexte et besoin, existant, exigences, solutions comparées et choix, architecture cible (schéma), sécurité et conformité, continuité, coûts (TCO), planning, risques et parades, plan de retour arrière. Devant des <strong>décideurs</strong>, on présente en quelques minutes : le problème, la recommandation, son coût, ses risques, ce qu’on attend d’eux (une décision). Les détails techniques restent dans le dossier.</p>
+<h2 id="à-retenir">7. À retenir</h2>
+<div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
+<ul>
+<li>Besoin → exigences <strong>mesurables</strong> (disponibilité, RTO, RPO, sécurité, réglementation, coût).</li>
+<li>7 R : retire, retain, rehost, relocate, replatform, repurchase, refactor ; choix par application.</li>
+<li>Grille de critères pondérés, poids fixés avant de noter ; POC pour lever les doutes.</li>
+<li>TCO sur 3 ans, tous coûts compris ; le cloud achète surtout souplesse et disponibilité.</li>
+<li>Sécurité (ANSSI, SecNumCloud), PRA/PCA, RGPD, RGAA, éco-conception : dès la conception.</li>
+<li>Planning, risques et retour arrière ; présentation courte orientée décision.</li>
+</ul>
+</div></div>
+<h2 id="quiz">Quiz</h2>
+<ol type="1">
+<li>Transformez « l’intranet doit toujours marcher » en deux exigences vérifiables.</li>
+<li>Que signifient RTO et RPO ? Donnez un exemple de valeur pour chacun.</li>
+<li>Quelle différence entre rehost et replatform ? Lequel demande le moins de modifications ?</li>
+<li>Pourquoi fixer les poids des critères avant de noter les solutions ?</li>
+<li>Citez quatre postes de coût oubliés quand on compare seulement « prix du serveur » et « prix du cloud ».</li>
+<li>Dans quel cas un serveur sur site peut-il être moins cher que le cloud ?</li>
+<li>Quelles obligations le RGPD impose-t-il quand on confie des données personnelles à un hébergeur ?</li>
+<li>Donnez deux mesures d’éco-conception applicables à l’infrastructure de l’intranet.</li>
+<li>Que doit contenir une présentation de 5 minutes devant la direction ?</li>
+<li>À quoi sert une preuve de concept avant une migration ?</li>
+</ol>
+<details>
+<summary>
+Voir la correction
+</summary>
+<ol type="1">
+<li>Par exemple : disponibilité de 99,5 % sur les heures ouvrées, mesurée par la supervision ; RTO de 4 h et RPO de 1 h en cas de sinistre.</li>
+<li>RTO : durée maximale acceptable d’interruption (4 h). RPO : quantité maximale de données que l’on accepte de perdre, exprimée en temps (1 h, donc une sauvegarde au moins toutes les heures).</li>
+<li>Rehost déplace l’application telle quelle dans une VM ; replatform l’adapte pour utiliser des services gérés (base gérée, conteneurs). Rehost modifie le moins.</li>
+<li>Pour éviter de choisir les poids après coup de façon à favoriser une solution préférée : la grille doit refléter les priorités du commanditaire.</li>
+<li>Électricité et climatisation, sauvegarde, temps d’administration, contrat de maintenance, coût du projet de migration, formation, trafic sortant, réversibilité.</li>
+<li>Charge stable et permanente, serveur déjà amorti, équipe et locaux déjà en place, peu de besoin de haute disponibilité.</li>
+<li>Hébergement encadré par un contrat de sous-traitance, garanties de sécurité, localisation et transferts hors UE maîtrisés, durée de conservation, registre des traitements, information des personnes.</li>
+<li>Dimensionner au plus juste et éteindre les environnements inutilisés ; région à électricité bas carbone ; durée de conservation limitée ; réemploi du serveur libéré.</li>
+<li>Le problème, la recommandation, son coût, ses risques et parades, le planning, et la décision attendue.</li>
+<li>À vérifier à petite échelle et à faible coût que la solution fonctionne (compatibilité, performances, procédure), avant d’engager le projet.</li>
+</ol>
+</details>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../tp/tp08-cloud-public.html" data-seance="8"><span class="dir">‹ Page précédente</span><span class="titre">TP 8 : Prendre en main AWS (émulé)</span></a><a class="next" href="../tp/tp09-concevoir.html" data-seance="9"><span class="dir">Page suivante ›</span><span class="titre">TP 9 : Le dossier de conception de la migration</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+
+
+</body></html>

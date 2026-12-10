@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP 10 : Répéter la migration vers AWS | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Vous décrivez en code le registre, le stockage et la base gérée d'Hexalog dans AWS, vous y poussez l'image de l'intranet, vous y copiez les données de production en vérifiant leur intégrité, puis vous">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-tp">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="../cours/s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d'une infrastructure virtualisée</span></a><a class="nav-tp" href="tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="../cours/s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="../cours/s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="../cours/s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="../cours/s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L'infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="../cours/s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="../cours/s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="../cours/s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="../cours/s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item active" data-seance="10"><a class="nav-link" href="../cours/s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp active" href="tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="../cours/s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="../cours/s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="../cours/s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item" data-seance="14"><a class="nav-link" href="../cours/s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="../cours/s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module D : Concevoir et migrer vers le cloud</span><span class="sep">›</span><a href="../cours/s10-migrer.html" data-seance="10">Séance 10</a><span class="sep">›</span><span>Travaux pratiques</span></div>
+<header class="hero">
+  <span class="surtitre">Travaux pratiques de la séance 10</span>
+  <h1>TP 10 : Répéter la migration vers AWS</h1>
+  <p class="lead">Vous décrivez en code le registre, le stockage et la base gérée d'Hexalog dans AWS, vous y poussez l'image de l'intranet, vous y copiez les données de production en vérifiant leur intégrité, puis vous déployez l'application derrière un répartiteur de charge. Vous convertissez aussi un disque de VM vers les formats des clouds, et vous faites le chemin inverse, du cloud vers le site.</p>
+  <table class="fiche-seance"><tbody><tr><th>Durée</th><td>3 h 30</td></tr><tr><th>Machines virtuelles</th><td>ctl-lnx-01, srv-lnx-01</td></tr><tr><th>Cours associé</th><td><a href="../cours/s10-migrer.html" data-seance="10">Séance 10 : Migrer : machines, conteneurs, données</a></td></tr></tbody></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#contexte">Contexte</a></li><li><a href="#ce-que-vous-construisez">Ce que vous construisez</a></li><li><a href="#partie-a.-avant-de-commencer-10-min">Partie A. Avant de commencer (10 min)</a></li><li><a href="#partie-b.-préparer-le-poste-de-contrôle-15-min">Partie B. Préparer le poste de contrôle (15 min)</a></li><li><a href="#partie-c.-le-registre-les-documents-et-la-base-en-code-30-min">Partie C. Le registre, les documents et la base, en code (30 min)</a></li><li><a href="#partie-d.-migrer-limage-20-min">Partie D. Migrer l’image (20 min)</a></li><li><a href="#partie-e.-migrer-les-données-35-min">Partie E. Migrer les données (35 min)</a></li><li><a href="#partie-f.-déployer-lapplication-35-min">Partie F. Déployer l’application (35 min)</a></li><li><a href="#partie-g.-migrer-une-vm-les-formats-de-disque-facultatif-25-min">Partie G. Migrer une VM : les formats de disque (facultatif, 25 min)</a></li><li><a href="#partie-h.-le-chemin-du-retour-facultatif-20-min">Partie H. Le chemin du retour (facultatif, 20 min)</a></li><li><a href="#partie-i.-enregistrer-10-min">Partie I. Enregistrer (10 min)</a></li><li><a href="#vérifications">Vérifications</a></li><li><a href="#questions">Questions</a></li><li><a href="#dépannage">Dépannage</a></li></ul></nav>
+<article class="content">
+<h2 id="contexte">Contexte</h2>
+<p>Le dossier de conception est validé : replatform, l’image de conteneur sur ECS, la base sur RDS, les documents sur S3. Avant la vraie bascule (séance 11), l’équipe fait une <strong>répétition générale</strong> : tout construire dans AWS, copier les données, mesurer, vérifier. Pendant ce temps, la production reste sur srv-lnx-01 et les utilisateurs ne voient rien.</p>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Organisation</strong></p>
+<p><strong>Socle</strong> : parties A à F, puis I. <strong>Facultatif</strong> : parties G et H (à faire si possible : elles couvrent la migration de VM et le retour). Allumez sup-lnx-01, ctl-lnx-01 et srv-lnx-01.</p>
+</div></div>
+<h2 id="ce-que-vous-construisez">Ce que vous construisez</h2>
+<div class="diagram"><div class="mermaid-svg"><svg id="mmd0-141690" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 1164.1875px;" viewBox="0 0 1164.1875 603.0560913085938" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd0-141690{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd0-141690 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd0-141690 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd0-141690 .error-icon{fill:#f5f6f8;}#mmd0-141690 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd0-141690 .edge-thickness-normal{stroke-width:1px;}#mmd0-141690 .edge-thickness-thick{stroke-width:3.5px;}#mmd0-141690 .edge-pattern-solid{stroke-dasharray:0;}#mmd0-141690 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd0-141690 .edge-pattern-dashed{stroke-dasharray:3;}#mmd0-141690 .edge-pattern-dotted{stroke-dasharray:2;}#mmd0-141690 .marker{fill:#4a5563;stroke:#4a5563;}#mmd0-141690 .marker.cross{stroke:#4a5563;}#mmd0-141690 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd0-141690 p{margin:0;}#mmd0-141690 .label{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2530;}#mmd0-141690 .cluster-label text{fill:#1f3a5f;}#mmd0-141690 .cluster-label span{color:#1f3a5f;}#mmd0-141690 .cluster-label span p{background-color:transparent;}#mmd0-141690 .label text,#mmd0-141690 span{fill:#1d2530;color:#1d2530;}#mmd0-141690 .node rect,#mmd0-141690 .node circle,#mmd0-141690 .node ellipse,#mmd0-141690 .node polygon,#mmd0-141690 .node path{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1px;}#mmd0-141690 .rough-node .label text,#mmd0-141690 .node .label text,#mmd0-141690 .image-shape .label,#mmd0-141690 .icon-shape .label{text-anchor:middle;}#mmd0-141690 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd0-141690 .rough-node .label,#mmd0-141690 .node .label,#mmd0-141690 .image-shape .label,#mmd0-141690 .icon-shape .label{text-align:center;}#mmd0-141690 .node.clickable{cursor:pointer;}#mmd0-141690 .root .anchor path{fill:#4a5563!important;stroke-width:0;stroke:#4a5563;}#mmd0-141690 .arrowheadPath{fill:#000000;}#mmd0-141690 .edgePath .path{stroke:#4a5563;stroke-width:1px;}#mmd0-141690 .flowchart-link{stroke:#4a5563;fill:none;}#mmd0-141690 .edgeLabel{background-color:#ffffff;text-align:center;}#mmd0-141690 .edgeLabel p{background-color:#ffffff;}#mmd0-141690 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-141690 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd0-141690 .cluster rect{fill:#f5f6f8;stroke:#9aa5b4;stroke-width:1px;}#mmd0-141690 .cluster text{fill:#1f3a5f;}#mmd0-141690 .cluster span{color:#1f3a5f;}#mmd0-141690 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:12px;background:#f5f6f8;border:1px solid #9aa5b4;border-radius:2px;pointer-events:none;z-index:100;}#mmd0-141690 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1d2530;}#mmd0-141690 rect.text{fill:none;stroke-width:0;}#mmd0-141690 .icon-shape,#mmd0-141690 .image-shape{background-color:#ffffff;text-align:center;}#mmd0-141690 .icon-shape p,#mmd0-141690 .image-shape p{background-color:#ffffff;padding:2px;}#mmd0-141690 .icon-shape .label rect,#mmd0-141690 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-141690 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd0-141690 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd0-141690 .node .neo-node{stroke:#1f3a5f;}#mmd0-141690 [data-look="neo"].node rect,#mmd0-141690 [data-look="neo"].cluster rect,#mmd0-141690 [data-look="neo"].node polygon{stroke:url(#mmd0-141690-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-141690 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd0-141690 [data-look="neo"].node path{stroke:url(#mmd0-141690-gradient);stroke-width:1px;}#mmd0-141690 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-141690 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd0-141690 [data-look="neo"].node circle{stroke:url(#mmd0-141690-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-141690 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd0-141690 [data-look="neo"].icon-shape .icon{fill:url(#mmd0-141690-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-141690 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd0-141690-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-141690 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g><marker id="mmd0-141690_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-141690_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-141690_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-141690_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd0-141690_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-141690_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-141690_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-141690_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-141690_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-141690_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-141690_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd0-141690_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster " id="mmd0-141690-AWS" data-look="classic"><rect style="" x="365.59375" y="8" width="790.59375" height="587.0560989379883"></rect><g class="cluster-label " transform="translate(676.734375, 8)"><foreignObject width="168.3125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>AWS (Floci) · VPC hexalog</p></span></div></foreignObject></g></g><g class="cluster " id="mmd0-141690-SITE" data-look="classic"><rect style="" x="8" y="177.14288520812988" width="231.3125" height="310.12259674072266"></rect><g class="cluster-label " transform="translate(99.921875, 177.14288520812988)"><foreignObject width="47.46875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Sur site</p></span></div></foreignObject></g></g><g class="cluster " id="mmd0-141690-PRIV" data-look="classic"><rect style="" x="717.84375" y="43" width="413.34375" height="413.0845413208008"></rect><g class="cluster-label " transform="translate(861.875, 43)"><foreignObject width="125.28125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>sous-réseaux privés</p></span></div></foreignObject></g></g><g class="cluster " id="mmd0-141690-PUB" data-look="classic"><rect style="" x="390.59375" y="35.70776557922363" width="186.984375" height="140"></rect><g class="cluster-label " transform="translate(418.328125, 35.70776557922363)"><foreignObject width="131.515625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>sous-réseaux publics</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M870.438,182.012L895.438,182.012L928.309,209.469" id="mmd0-141690-L_ECS_RDS_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ECS_RDS_0" data-points="W3sieCI6ODcwLjQzNzUsInkiOjE4Mi4wMTE2MjE0NzUyMTk3M30seyJ4Ijo4OTUuNDM3NSwieSI6MTgyLjAxMTYyMTQ3NTIxOTczfSx7IngiOjkzMS4zNzg0Mzc2MTMwODU5LCJ5IjoyMTIuMDMzNzM5MTQ0ODc2NTN9XQ==" data-look="classic" marker-end="url(#mmd0-141690_flowchart-v2-pointEnd)"></path><path d="M550.625,105.708L577.578,105.708L647.711,105.708L717.844,105.708L762.876,144.405" id="mmd0-141690-L_ALB_ECS_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ALB_ECS_0" data-points="W3sieCI6NTUwLjYyNSwieSI6MTA1LjcwNzc2NTU3OTIyMzYzfSx7IngiOjU3Ny41NzgxMjUsInkiOjEwNS43MDc3NjU1NzkyMjM2M30seyJ4Ijo2NDcuNzEwOTM3NSwieSI6MTA1LjcwNzc2NTU3OTIyMzYzfSx7IngiOjcxNy44NDM3NSwieSI6MTA1LjcwNzc2NTU3OTIyMzYzfSx7IngiOjc2NS45MTAxNzE4ODU4NTk1LCJ5IjoxNDcuMDExNjIxNDc1MjE5NzN9XQ==" data-look="classic" marker-end="url(#mmd0-141690_flowchart-v2-pointEnd)"></path><path d="M182.422,258.315L239.313,258.315L302.453,258.315L365.594,258.315L390.594,258.315L411.594,258.315" id="mmd0-141690-L_REG_ECR_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_REG_ECR_0" data-points="W3sieCI6MTgyLjQyMTg3NSwieSI6MjU4LjMxNTQ3NzM3MTIxNTh9LHsieCI6MjM5LjMxMjUsInkiOjI1OC4zMTU0NzczNzEyMTU4fSx7IngiOjMwMi40NTMxMjUsInkiOjI1OC4zMTU0NzczNzEyMTU4fSx7IngiOjM2NS41OTM3NSwieSI6MjU4LjMxNTQ3NzM3MTIxNTh9LHsieCI6MzkwLjU5Mzc1LCJ5IjoyNTguMzE1NDc3MzcxMjE1OH0seyJ4Ijo0MTUuNTkzNzUsInkiOjI1OC4zMTU0NzczNzEyMTU4fV0=" data-look="classic" marker-end="url(#mmd0-141690_flowchart-v2-pointEnd)"></path><path d="M202.25,403.377L239.313,403.377L302.453,403.377L365.594,403.377L390.594,403.377L484.086,403.377L577.578,403.377L647.711,403.377L717.844,403.377L806.641,403.377L895.438,403.377L970.923,306.66" id="mmd0-141690-L_L1_RDS_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_L1_RDS_0" data-points="W3sieCI6MjAyLjI1LCJ5Ijo0MDMuMzc2Nzc1NzQxNTc3MTV9LHsieCI6MjM5LjMxMjUsInkiOjQwMy4zNzY3NzU3NDE1NzcxNX0seyJ4IjozMDIuNDUzMTI1LCJ5Ijo0MDMuMzc2Nzc1NzQxNTc3MTV9LHsieCI6MzY1LjU5Mzc1LCJ5Ijo0MDMuMzc2Nzc1NzQxNTc3MTV9LHsieCI6MzkwLjU5Mzc1LCJ5Ijo0MDMuMzc2Nzc1NzQxNTc3MTV9LHsieCI6NDg0LjA4NTkzNzUsInkiOjQwMy4zNzY3NzU3NDE1NzcxNX0seyJ4Ijo1NzcuNTc4MTI1LCJ5Ijo0MDMuMzc2Nzc1NzQxNTc3MTV9LHsieCI6NjQ3LjcxMDkzNzUsInkiOjQwMy4zNzY3NzU3NDE1NzcxNX0seyJ4Ijo3MTcuODQzNzUsInkiOjQwMy4zNzY3NzU3NDE1NzcxNX0seyJ4Ijo4MDYuNjQwNjI1LCJ5Ijo0MDMuMzc2Nzc1NzQxNTc3MTV9LHsieCI6ODk1LjQzNzUsInkiOjQwMy4zNzY3NzU3NDE1NzcxNX0seyJ4Ijo5NzMuMzg0MDUyNDEyNzkwOSwieSI6MzAzLjUwNjMwNTIxNjIyMzh9XQ==" data-look="classic" marker-end="url(#mmd0-141690_flowchart-v2-pointEnd)"></path><path d="M552.578,258.315L577.578,258.315L647.711,258.315L717.844,258.315L762.876,219.619" id="mmd0-141690-L_ECR_ECS_0" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ECR_ECS_0" data-points="W3sieCI6NTUyLjU3ODEyNSwieSI6MjU4LjMxNTQ3NzM3MTIxNTh9LHsieCI6NTc3LjU3ODEyNSwieSI6MjU4LjMxNTQ3NzM3MTIxNTh9LHsieCI6NjQ3LjcxMDkzNzUsInkiOjI1OC4zMTU0NzczNzEyMTU4fSx7IngiOjcxNy44NDM3NSwieSI6MjU4LjMxNTQ3NzM3MTIxNTh9LHsieCI6NzY1LjkxMDE3MTg4NTg1OTUsInkiOjIxNy4wMTE2MjE0NzUyMTk3M31d" data-look="classic" marker-end="url(#mmd0-141690_flowchart-v2-pointEnd)"></path><path d="M214.313,105.708L239.313,105.708L302.453,105.708L365.594,105.708L390.594,105.708L413.547,105.708" id="mmd0-141690-L_PC_ALB_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_PC_ALB_0" data-points="W3sieCI6MjE0LjMxMjUsInkiOjEwNS43MDc3NjU1NzkyMjM2M30seyJ4IjoyMzkuMzEyNSwieSI6MTA1LjcwNzc2NTU3OTIyMzYzfSx7IngiOjMwMi40NTMxMjUsInkiOjEwNS43MDc3NjU1NzkyMjM2M30seyJ4IjozNjUuNTkzNzUsInkiOjEwNS43MDc3NjU1NzkyMjM2M30seyJ4IjozOTAuNTkzNzUsInkiOjEwNS43MDc3NjU1NzkyMjM2M30seyJ4Ijo0MTcuNTQ2ODc1LCJ5IjoxMDUuNzA3NzY1NTc5MjIzNjN9XQ==" data-look="classic" marker-end="url(#mmd0-141690_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_ECS_RDS_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_ALB_ECS_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(302.453125, 258.3154773712158)"><g class="label" data-id="L_REG_ECR_0" transform="translate(-38.140625, -10.5)"><foreignObject width="76.28125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>docker push</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(647.7109375, 403.37677574157715)"><g class="label" data-id="L_L1_RDS_0" transform="translate(-45.1328125, -21)"><foreignObject width="90.265625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>mariadb-dump<br>→ import</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_ECR_ECS_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_PC_ALB_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="mmd0-141690-flowchart-L1-0" data-look="classic" transform="translate(123.65625, 403.37677574157715)"><path d="M0,13.925802879291252 a78.59375,13.925802879291252 0,0,0 157.1875,0 a78.59375,13.925802879291252 0,0,0 -157.1875,0 l0,69.92580287929125 a78.59375,13.925802879291252 0,0,0 157.1875,0 l0,-69.92580287929125" class="basic label-container outer-path" style="" label-offset-y="13.925802879291252" transform="translate(-78.59375, -48.88870431893688)"></path><g class="label" style="" transform="translate(-71.59375, -11.666666666666666)"><rect></rect><foreignObject width="143.1875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>srv-lnx-01<br>MariaDB de production</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-141690-flowchart-REG-1" data-look="classic" transform="translate(123.65625, 258.3154773712158)"><path d="M0,12.115062491946913 a58.765625,12.115062491946913 0,0,0 117.53125,0 a58.765625,12.115062491946913 0,0,0 -117.53125,0 l0,68.11506249194692 a58.765625,12.115062491946913 0,0,0 117.53125,0 l0,-68.11506249194692" class="basic label-container outer-path" style="" label-offset-y="12.115062491946913" transform="translate(-58.765625, -46.17259373792037)"></path><g class="label" style="" transform="translate(-51.765625, -11.666666666666666)"><rect></rect><foreignObject width="103.53125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>registre local<br>10.20.N.50:5000</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-141690-flowchart-ECR-2" data-look="classic" transform="translate(484.0859375, 258.3154773712158)"><path d="M0,13.071807717540405 a68.4921875,13.071807717540405 0,0,0 136.984375,0 a68.4921875,13.071807717540405 0,0,0 -136.984375,0 l0,69.07180771754041 a68.4921875,13.071807717540405 0,0,0 136.984375,0 l0,-69.07180771754041" class="basic label-container outer-path" style="" label-offset-y="13.071807717540405" transform="translate(-68.4921875, -47.60771157631061)"></path><g class="label" style="" transform="translate(-61.4921875, -11.666666666666666)"><rect></rect><foreignObject width="122.984375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>ECR<br>hexalog/intranet:1.1</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-141690-flowchart-ALB-3" data-look="classic" transform="translate(484.0859375, 105.70776557922363)"><rect class="basic label-container" style="" x="-66.5390625" y="-35" width="133.078125" height="70"></rect><g class="label" style="" transform="translate(-38.5390625, -21)"><rect></rect><foreignObject width="77.078125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Répartiteur<br>écoute 8090</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-141690-flowchart-ECS-4" data-look="classic" transform="translate(806.640625, 182.01162147521973)"><rect class="basic label-container" style="" x="-63.796875" y="-35" width="127.59375" height="70"></rect><g class="label" style="" transform="translate(-35.796875, -21)"><rect></rect><foreignObject width="71.59375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Tâche ECS<br>intranet 1.1</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-141690-flowchart-RDS-5" data-look="classic" transform="translate(1013.3125, 254.5422706604004)"><path d="M0,14.94368463395012 a92.875,14.94368463395012 0,0,0 185.75,0 a92.875,14.94368463395012 0,0,0 -185.75,0 l0,70.94368463395011 a92.875,14.94368463395012 0,0,0 185.75,0 l0,-70.94368463395011" class="basic label-container outer-path" style="" label-offset-y="14.94368463395012" transform="translate(-92.875, -50.41552695092518)"></path><g class="label" style="" transform="translate(-85.875, -11.666666666666666)"><rect></rect><foreignObject width="171.75" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>RDS MariaDB<br>chiffrée, 7 j de sauvegardes</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-141690-flowchart-S3-6" data-look="classic" transform="translate(1013.3125, 525.5703201293945)"><path d="M0,11.323851203501093 a51.75,11.323851203501093 0,0,0 103.5,0 a51.75,11.323851203501093 0,0,0 -103.5,0 l0,46.32385120350109 a51.75,11.323851203501093 0,0,0 103.5,0 l0,-46.32385120350109" class="basic label-container outer-path" style="" label-offset-y="11.323851203501093" transform="translate(-51.75, -34.48577680525164)"></path><g class="label" style="" transform="translate(-44.75, -1.166666666666666)"><rect></rect><foreignObject width="89.5" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>S3 documents</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-141690-flowchart-PC-15" data-look="classic" transform="translate(123.65625, 105.70776557922363)"><rect class="basic label-container" style="" x="-90.65625" y="-35" width="181.3125" height="70"></rect><g class="label" style="" transform="translate(-62.65625, -21)"><rect></rect><foreignObject width="125.3125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Votre PC<br>http://localhost:8090</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd0-141690-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd0-141690-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd0-141690-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f3a5f" stop-opacity="1"></stop><stop offset="100%" stop-color="#2d6a3e" stop-opacity="1"></stop></linearGradient></svg></div></div>
+<h2 id="partie-a.-avant-de-commencer-10-min">Partie A. Avant de commencer (10 min)</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="bu">cd</span> ~/floci <span class="kw">&amp;&amp;</span> <span class="ex">docker</span> compose ps <span class="at">--format</span> <span class="st">'{{.Name}} {{.Status}}'</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/aws <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> plan <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-1</span></span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.50:5000/v2/hexalog/intranet/tags/list</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="fu">ssh</span> sysadmin@10.20.N.20 <span class="st">"curl -s http://localhost/sante.php"</span></span></code></pre></div></div>
+<p>Résultat attendu : Floci démarré, aucun changement en attente, l’image <code>1.1</code> dans le registre local (TP 4), et la production en bonne santé. Notez le nombre d’expéditions de la production.</p>
+<h2 id="partie-b.-préparer-le-poste-de-contrôle-15-min">Partie B. Préparer le poste de contrôle (15 min)</h2>
+<ol type="1">
+<li>Le registre émulé d’AWS s’appelle <code>000000000000.dkr.ecr.eu-west-3.localhost:4566</code> (dans le vrai AWS : <code>COMPTE.dkr.ecr.eu-west-3.amazonaws.com</code>, en HTTPS). Le poste de contrôle doit trouver ce nom, et Docker l’accepter en HTTP. Le redémarrage de Docker se fait maintenant, avant que la base RDS ne tourne :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"127.0.0.1 000000000000.dkr.ecr.eu-west-3.localhost"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee <span class="at">-a</span> /etc/hosts</span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'{ "insecure-registries": ["10.20.N.50:5000", "000000000000.dkr.ecr.eu-west-3.localhost:4566"] }'</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/docker/daemon.json</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a><span class="fu">sudo</span> systemctl restart docker</span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a><span class="fu">sleep</span> 10 <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/floci <span class="kw">&amp;&amp;</span> <span class="ex">docker</span> compose ps <span class="at">--format</span> <span class="st">'{{.Name}} {{.Status}}'</span></span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Les secrets. Deux mots de passe : celui de l’<strong>administrateur</strong> de la base RDS (nouveau, aléatoire), et celui du <strong>compte applicatif</strong> <code>intranet</code> (le même qu’en conteneur et sur le cloud privé). Ils vont dans un fichier protégé, hors du dépôt :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> ~/.config/hexalog/aws.env <span class="op">&lt;&lt;EOF</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="st"># Secrets de la migration vers AWS : ne jamais copier dans le dépôt</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="st">export TF_VAR_mdp_admin_base='</span><span class="va">$(</span><span class="ex">openssl</span> rand <span class="at">-base64</span> 24 <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'/+='</span><span class="va">)</span><span class="st">'</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a><span class="st">export TF_VAR_mdp_base='</span><span class="va">$(</span><span class="fu">grep</span> DB_MOTDEPASSE ~/hexalog/conteneurs/.env <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-d</span><span class="op">=</span> <span class="at">-f2</span><span class="va">)</span><span class="st">'</span></span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a><span class="fu">chmod</span> 600 ~/.config/hexalog/aws.env</span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a><span class="bu">source</span> ~/.config/hexalog/aws.env</span></code></pre></div></div>
+<h2 id="partie-c.-le-registre-les-documents-et-la-base-en-code-30-min">Partie C. Le registre, les documents et la base, en code (30 min)</h2>
+<ol type="1">
+<li>Le fichier des données :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/aws/donnees.tf</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code># Les données d'Hexalog dans AWS : registre d'images, documents, base de données gérée
+resource "aws_ecr_repository" "intranet" {
+  name                 = "hexalog/intranet"
+  image_tag_mutability = "IMMUTABLE" # une version publiée ne peut plus être remplacée
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+}
+
+# Le seau créé à la main au TP 8, désormais géré par le code (tofu import)
+resource "aws_s3_bucket" "documents" {
+  bucket = "hexalog-documents-etu${var.n}"
+}
+
+resource "aws_s3_bucket_versioning" "documents" {
+  bucket = aws_s3_bucket.documents.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_db_subnet_group" "intranet" {
+  name       = "hexalog-intranet"
+  subnet_ids = [for s in aws_subnet.prive : s.id]
+}
+
+resource "aws_db_instance" "intranet" {
+  identifier              = "hexalog-intranet"
+  engine                  = "mariadb"
+  instance_class          = "db.t4g.micro"
+  allocated_storage       = 20
+  storage_encrypted       = true
+  db_name                 = "intranet"
+  username                = "admin_base"
+  password                = var.mdp_admin_base
+  db_subnet_group_name    = aws_db_subnet_group.intranet.name
+  vpc_security_group_ids  = [aws_security_group.base.id]
+  publicly_accessible     = false
+  backup_retention_period = 7
+  skip_final_snapshot     = true
+}
+
+variable "mdp_admin_base" {
+  description = "Mot de passe de l'administrateur de la base RDS"
+  type        = string
+  sensitive   = true
+}</code></pre></div>
+<p>Repérez dans ce code les choix de sécurité et de continuité : base dans les sous-réseaux <strong>privés</strong>, non publique, filtrée par le groupe <code>hexalog-base</code>, disque <strong>chiffré</strong>, sauvegardes automatiques conservées <strong>7 jours</strong>.</p>
+<ol start="2" type="1">
+<li>Le seau existe déjà (créé à la CLI au TP 8). Plutôt que de le recréer, on l’<strong>importe</strong> dans l’état d’OpenTofu :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/aws <span class="kw">&amp;&amp;</span> <span class="fu">nano</span> donnees.tf</span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="ex">tofu</span> import aws_s3_bucket.documents hexalog-documents-etuN</span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan</span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a><span class="ex">tofu</span> apply plan.tfplan</span></code></pre></div></div>
+<p>Le plan doit créer le registre, le versionnage (déjà actif : c’est sans effet), le groupe de sous-réseaux et la base. La création de la base démarre un conteneur MariaDB : une à deux minutes.</p>
+<ol start="3" type="1">
+<li>Ajoutez à <code>sorties.tf</code> :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/aws/sorties.tf (à la fin)</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code>output "depot_image" {
+  value = aws_ecr_repository.intranet.repository_url
+}
+output "base_adresse" {
+  value = aws_db_instance.intranet.address
+}
+output "base_port" {
+  value = aws_db_instance.intranet.port
+}</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="ex">tofu</span> apply</span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="ex">aws</span> rds describe-db-instances <span class="at">--query</span> <span class="st">'DBInstances[].[DBInstanceIdentifier,Engine,DBInstanceStatus,StorageEncrypted,BackupRetentionPeriod]'</span></span></code></pre></div></div>
+<h2 id="partie-d.-migrer-limage-20-min">Partie D. Migrer l’image (20 min)</h2>
+<ol type="1">
+<li>Authentification auprès du registre (jeton temporaire, comme dans le vrai AWS), puis publication de l’image <strong>déjà testée</strong> sur Kubernetes au TP 4 :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/aws</span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a><span class="va">ECR</span><span class="op">=</span><span class="va">$(</span><span class="ex">tofu</span> output <span class="at">-raw</span> depot_image<span class="va">)</span> <span class="kw">;</span> <span class="bu">echo</span> <span class="va">$ECR</span></span>
+<span id="cb9-3"><a aria-hidden="true" href="#cb9-3" tabindex="-1"></a><span class="ex">aws</span> ecr get-login-password <span class="kw">|</span> <span class="ex">docker</span> login <span class="at">--username</span> AWS <span class="at">--password-stdin</span> <span class="va">${ECR</span><span class="op">%%</span>/<span class="pp">*</span><span class="va">}</span></span>
+<span id="cb9-4"><a aria-hidden="true" href="#cb9-4" tabindex="-1"></a><span class="ex">docker</span> pull 10.20.N.50:5000/hexalog/intranet:1.1</span>
+<span id="cb9-5"><a aria-hidden="true" href="#cb9-5" tabindex="-1"></a><span class="ex">docker</span> tag 10.20.N.50:5000/hexalog/intranet:1.1 <span class="va">$ECR</span>:1.1</span>
+<span id="cb9-6"><a aria-hidden="true" href="#cb9-6" tabindex="-1"></a><span class="ex">docker</span> push <span class="va">$ECR</span>:1.1</span>
+<span id="cb9-7"><a aria-hidden="true" href="#cb9-7" tabindex="-1"></a><span class="ex">aws</span> ecr describe-images <span class="at">--repository-name</span> hexalog/intranet <span class="at">--query</span> <span class="st">'imageDetails[].[imageTags[0],imageSizeInBytes,imagePushedAt]'</span></span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Essayez de republier une autre image sous la même étiquette (<code>docker tag intranet:1.0 $ECR:1.1 &amp;&amp; docker push $ECR:1.1</code>) : que répond le registre, et pourquoi est-ce souhaitable ?</li>
+</ol>
+<h2 id="partie-e.-migrer-les-données-35-min">Partie E. Migrer les données (35 min)</h2>
+<ol type="1">
+<li>Le <strong>compte applicatif</strong> : l’application n’utilisera pas l’administrateur, mais un compte limité à sa base. La base RDS n’est joignable que du poste de contrôle (port <code>7001</code> en local) :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="va">BASE</span><span class="op">=</span><span class="st">"mariadb -h 127.0.0.1 -P </span><span class="va">$(</span><span class="ex">tofu</span> output <span class="at">-raw</span> base_port<span class="va">)</span><span class="st"> -u admin_base -p</span><span class="va">$TF_VAR_mdp_admin_base</span><span class="st"> intranet"</span></span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="va">$BASE</span> <span class="at">-e</span> <span class="st">"CREATE USER IF NOT EXISTS 'intranet'@'%' IDENTIFIED BY '</span><span class="va">$TF_VAR_mdp_base</span><span class="st">';</span></span>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="st">          GRANT SELECT, INSERT, UPDATE, DELETE ON intranet.* TO 'intranet'@'%';</span></span>
+<span id="cb10-4"><a aria-hidden="true" href="#cb10-4" tabindex="-1"></a><span class="st">          SHOW GRANTS FOR 'intranet'@'%';"</span></span></code></pre></div></div>
+<ol start="2" type="1">
+<li>L’export de la <strong>production</strong> (srv-lnx-01), rapatrié sur le poste de contrôle, importé dans RDS, puis <strong>supprimé</strong> des deux côtés :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-t</span> sysadmin@10.20.N.20 <span class="st">"sudo mariadb-dump --single-transaction intranet expeditions &gt; /tmp/migration.sql"</span></span>
+<span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a><span class="fu">scp</span> sysadmin@10.20.N.20:/tmp/migration.sql /tmp/ <span class="kw">&amp;&amp;</span> <span class="fu">ssh</span> sysadmin@10.20.N.20 rm /tmp/migration.sql</span>
+<span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"INSERT"</span> /tmp/migration.sql</span>
+<span id="cb11-4"><a aria-hidden="true" href="#cb11-4" tabindex="-1"></a><span class="va">$BASE</span> <span class="op">&lt;</span> /tmp/migration.sql</span>
+<span id="cb11-5"><a aria-hidden="true" href="#cb11-5" tabindex="-1"></a><span class="fu">rm</span> /tmp/migration.sql</span></code></pre></div></div>
+<ol start="3" type="1">
+<li>La <strong>vérification</strong> d’intégrité : même nombre de lignes et même empreinte du contenu, des deux côtés.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a><span class="va">Q</span><span class="op">=</span><span class="st">"SELECT COUNT(*) AS lignes, MD5(GROUP_CONCAT(reference, client, destination, statut, date_prevue ORDER BY reference)) AS empreinte FROM expeditions"</span></span>
+<span id="cb12-2"><a aria-hidden="true" href="#cb12-2" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-t</span> sysadmin@10.20.N.20 <span class="st">"sudo mariadb intranet -e </span><span class="dt">\"</span><span class="va">$Q</span><span class="dt">\"</span><span class="st">"</span></span>
+<span id="cb12-3"><a aria-hidden="true" href="#cb12-3" tabindex="-1"></a><span class="va">$BASE</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$Q</span><span class="st">"</span></span></code></pre></div></div>
+<p>Reportez les deux résultats dans <code>~/hexalog/docs/repetition-migration.md</code>, avec l’heure de début et de fin de l’export et de l’import : c’est la durée d’interruption à prévoir pour la bascule.</p>
+<ol start="4" type="1">
+<li>Les documents : la synchronisation ne recopie que ce qui a changé.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a><span class="ex">aws</span> s3 sync ~/hexalog/docs s3://hexalog-documents-etuN/docs</span>
+<span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a><span class="ex">aws</span> s3 sync ~/hexalog/docs s3://hexalog-documents-etuN/docs</span></code></pre></div></div>
+<p>La seconde commande ne transfère rien. C’est ainsi qu’on fait une longue copie à l’avance, puis une courte copie finale pendant la bascule.</p>
+<h2 id="partie-f.-déployer-lapplication-35-min">Partie F. Déployer l’application (35 min)</h2>
+<ol type="1">
+<li>Le fichier de l’application : un cluster ECS, une définition de tâche (l’image et sa configuration), un service, un répartiteur de charge :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/aws/application.tf</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code># L'application dans AWS : le conteneur de l'intranet sur ECS, derrière un répartiteur de charge
+resource "aws_ecs_cluster" "hexalog" {
+  name = "hexalog"
+}
+
+resource "aws_ecs_task_definition" "intranet" {
+  family                   = "intranet"
+  network_mode             = "bridge"
+  requires_compatibilities = ["EC2"]
+  container_definitions = jsonencode([{
+    name         = "web"
+    image        = "${aws_ecr_repository.intranet.repository_url}:${var.version_intranet}"
+    memory       = 256
+    essential    = true
+    portMappings = [{ containerPort = 80, hostPort = 8081, protocol = "tcp" }]
+    environment = [
+      { name = "DB_HOTE", value = aws_db_instance.intranet.address },
+      { name = "DB_PORT", value = tostring(aws_db_instance.intranet.port) },
+      { name = "DB_BASE", value = "intranet" },
+      { name = "DB_UTILISATEUR", value = "intranet" },
+      { name = "DB_MOTDEPASSE", value = var.mdp_base },
+      { name = "APP_LIEU", value = "AWS Paris, ECS" }
+    ]
+  }])
+}
+
+resource "aws_ecs_service" "intranet" {
+  name            = "intranet"
+  cluster         = aws_ecs_cluster.hexalog.id
+  task_definition = aws_ecs_task_definition.intranet.arn
+  desired_count   = 1
+}
+
+resource "aws_lb" "intranet" {
+  name               = "hexalog-alb"
+  load_balancer_type = "application"
+  subnets            = [for s in aws_subnet.public : s.id]
+  security_groups    = [aws_security_group.web.id]
+}
+
+resource "aws_lb_target_group" "intranet" {
+  name        = "hexalog-intranet"
+  port        = 8081
+  protocol    = "HTTP"
+  target_type = "ip"
+  vpc_id      = aws_vpc.hexalog.id
+  health_check {
+    path    = "/sante.php"
+    matcher = "200"
+  }
+}
+
+# Émulateur : la tâche ECS publie le port 8081 sur ctl-lnx-01, que Floci joint par 172.17.0.1.
+# Dans le vrai AWS, ECS enregistre lui-même ses tâches dans le groupe cible (bloc load_balancer du service).
+resource "aws_lb_target_group_attachment" "intranet" {
+  target_group_arn = aws_lb_target_group.intranet.arn
+  target_id        = "172.17.0.1"
+  port             = 8081
+}
+
+resource "aws_lb_listener" "http" {
+  load_balancer_arn = aws_lb.intranet.arn
+  port              = 8090 # émulateur ; 80 dans le vrai AWS
+  protocol          = "HTTP"
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.intranet.arn
+  }
+}
+
+variable "version_intranet" {
+  description = "Version de l'image de l'intranet à déployer"
+  type        = string
+  default     = "1.1"
+}
+
+variable "mdp_base" {
+  description = "Mot de passe du compte applicatif intranet"
+  type        = string
+  sensitive   = true
+}</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/aws/sorties.tf (à la fin)</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code>output "entree_publique" {
+  value = "http://${aws_lb.intranet.dns_name}:8090 (émulateur : http://localhost:8090)"
+}</code></pre></div>
+<ol start="2" type="1">
+<li>Déployez, puis vérifiez de bout en bout :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> apply plan.tfplan</span>
+<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a><span class="ex">aws</span> ecs describe-services <span class="at">--cluster</span> hexalog <span class="at">--services</span> intranet <span class="at">--query</span> <span class="st">'services[].[serviceName,status,runningCount]'</span></span>
+<span id="cb16-3"><a aria-hidden="true" href="#cb16-3" tabindex="-1"></a><span class="fu">sleep</span> 20</span>
+<span id="cb16-4"><a aria-hidden="true" href="#cb16-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:8090/sante.php</span>
+<span id="cb16-5"><a aria-hidden="true" href="#cb16-5" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:8090/ <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> <span class="st">"Version.*"</span></span>
+<span id="cb16-6"><a aria-hidden="true" href="#cb16-6" tabindex="-1"></a><span class="ex">aws</span> elbv2 describe-target-health <span class="at">--target-group-arn</span> <span class="va">$(</span><span class="ex">aws</span> elbv2 describe-target-groups <span class="at">--names</span> hexalog-intranet <span class="at">--query</span> <span class="st">'TargetGroups[0].TargetGroupArn'</span> <span class="at">--output</span> text<span class="va">)</span> <span class="at">--query</span> <span class="st">'TargetHealthDescriptions[].TargetHealth.State'</span></span></code></pre></div></div>
+<p>Résultat attendu : le même nombre d’expéditions que la production, « Version 1.1, servie par AWS Paris, ECS », et une cible <code>healthy</code>. Sur votre PC (fenêtre <code>ssh ctl-lnx-01</code> ouverte) : <code>http://localhost:8090</code>.</p>
+<ol start="3" type="1">
+<li>Le mot de passe applicatif est maintenant écrit en clair dans la définition de tâche, et donc dans l’état d’OpenTofu :</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a aria-hidden="true" href="#cb17-1" tabindex="-1"></a><span class="ex">aws</span> ecs describe-task-definition <span class="at">--task-definition</span> intranet <span class="at">--query</span> <span class="st">'taskDefinition.containerDefinitions[0].environment[?name==`DB_MOTDEPASSE`]'</span></span></code></pre></div></div>
+<p>Notez-le comme défaut à corriger : la séance 12 le range dans le gestionnaire de secrets.</p>
+<h2 id="partie-g.-migrer-une-vm-les-formats-de-disque-facultatif-25-min">Partie G. Migrer une VM : les formats de disque (facultatif, 25 min)</h2>
+<p>L’intranet migre en conteneur, mais d’autres serveurs d’Hexalog migreront tels quels (rehost). Préparez le disque d’une VM pour trois destinations :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a aria-hidden="true" href="#cb18-1" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> qemu-utils</span>
+<span id="cb18-2"><a aria-hidden="true" href="#cb18-2" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /var/tmp/v2v <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> /var/tmp/v2v</span>
+<span id="cb18-3"><a aria-hidden="true" href="#cb18-3" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-q</span> <span class="at">--show-progress</span> https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2</span>
+<span id="cb18-4"><a aria-hidden="true" href="#cb18-4" tabindex="-1"></a><span class="ex">qemu-img</span> info debian-13-genericcloud-amd64.qcow2</span>
+<span id="cb18-5"><a aria-hidden="true" href="#cb18-5" tabindex="-1"></a><span class="ex">qemu-img</span> convert <span class="at">-p</span> <span class="at">-f</span> qcow2 <span class="at">-O</span> vmdk <span class="at">-o</span> subformat=streamOptimized debian-13-genericcloud-amd64.qcow2 debian13-aws.vmdk</span>
+<span id="cb18-6"><a aria-hidden="true" href="#cb18-6" tabindex="-1"></a><span class="ex">qemu-img</span> convert <span class="at">-p</span> <span class="at">-f</span> qcow2 <span class="at">-O</span> vpc <span class="at">-o</span> subformat=fixed,force_size debian-13-genericcloud-amd64.qcow2 debian13-azure.vhd</span>
+<span id="cb18-7"><a aria-hidden="true" href="#cb18-7" tabindex="-1"></a><span class="ex">qemu-img</span> convert <span class="at">-p</span> <span class="at">-f</span> qcow2 <span class="at">-O</span> raw debian-13-genericcloud-amd64.qcow2 disk.raw</span>
+<span id="cb18-8"><a aria-hidden="true" href="#cb18-8" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lsh</span></span>
+<span id="cb18-9"><a aria-hidden="true" href="#cb18-9" tabindex="-1"></a><span class="fu">sha256sum</span> debian13-aws.vmdk <span class="op">&gt;</span> debian13-aws.vmdk.sha256</span></code></pre></div></div>
+<p>Comparez taille apparente et place réellement occupée (<code>ls -s</code>) pour chaque format. Puis la procédure d’import dans AWS : le disque est déposé dans S3, et l’import demandé.</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a aria-hidden="true" href="#cb19-1" tabindex="-1"></a><span class="ex">aws</span> s3 cp debian13-aws.vmdk s3://hexalog-documents-etuN/import/debian13-aws.vmdk</span>
+<span id="cb19-2"><a aria-hidden="true" href="#cb19-2" tabindex="-1"></a><span class="ex">aws</span> ec2 import-image <span class="at">--description</span> <span class="st">"Debian 13 depuis Proxmox"</span> <span class="dt">\</span></span>
+<span id="cb19-3"><a aria-hidden="true" href="#cb19-3" tabindex="-1"></a>  <span class="at">--disk-containers</span> <span class="st">"Format=vmdk,UserBucket={S3Bucket=hexalog-documents-etuN,S3Key=import/debian13-aws.vmdk}"</span></span></code></pre></div></div>
+<p>L’émulateur répond <code>UnsupportedOperation</code> : il ne convertit pas de disques. Dans le vrai AWS, cette commande lance une tâche d’import (suivie par <code>aws ec2 describe-import-image-tasks</code>), qui exige un rôle IAM <code>vmimport</code> et produit une image (AMI). Rédigez dans <code>docs/repetition-migration.md</code> la procédure complète d’import d’une VM de votre cluster vers AWS, puis vers Azure (format, préparation de la VM, dépôt, import, démarrage). Enfin, libérez la place :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a aria-hidden="true" href="#cb20-1" tabindex="-1"></a><span class="ex">aws</span> s3 rm s3://hexalog-documents-etuN/import/ <span class="at">--recursive</span></span>
+<span id="cb20-2"><a aria-hidden="true" href="#cb20-2" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> /var/tmp/v2v</span></code></pre></div></div>
+<h2 id="partie-h.-le-chemin-du-retour-facultatif-20-min">Partie H. Le chemin du retour (facultatif, 20 min)</h2>
+<p>Une migration n’est maîtrisée que si l’on sait <strong>revenir</strong>. Ramenez l’application et les données du cloud vers le site :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a aria-hidden="true" href="#cb21-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/aws</span>
+<span id="cb21-2"><a aria-hidden="true" href="#cb21-2" tabindex="-1"></a><span class="ex">docker</span> pull <span class="va">$(</span><span class="ex">tofu</span> output <span class="at">-raw</span> depot_image<span class="va">)</span>:1.1</span>
+<span id="cb21-3"><a aria-hidden="true" href="#cb21-3" tabindex="-1"></a><span class="ex">docker</span> tag <span class="va">$(</span><span class="ex">tofu</span> output <span class="at">-raw</span> depot_image<span class="va">)</span>:1.1 10.20.N.50:5000/hexalog/intranet:1.1-retour</span>
+<span id="cb21-4"><a aria-hidden="true" href="#cb21-4" tabindex="-1"></a><span class="ex">docker</span> push 10.20.N.50:5000/hexalog/intranet:1.1-retour</span>
+<span id="cb21-5"><a aria-hidden="true" href="#cb21-5" tabindex="-1"></a><span class="ex">mariadb-dump</span> <span class="at">-h</span> 127.0.0.1 <span class="at">-P</span> <span class="va">$(</span><span class="ex">tofu</span> output <span class="at">-raw</span> base_port<span class="va">)</span> <span class="at">-u</span> admin_base <span class="at">-p</span><span class="va">$TF_VAR_mdp_admin_base</span> <span class="at">--single-transaction</span> intranet expeditions <span class="op">&gt;</span> /tmp/retour.sql</span>
+<span id="cb21-6"><a aria-hidden="true" href="#cb21-6" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/conteneurs <span class="kw">&amp;&amp;</span> <span class="ex">docker</span> compose exec <span class="at">-T</span> base mariadb <span class="at">-u</span> intranet <span class="at">-p</span><span class="st">"</span><span class="va">$(</span><span class="fu">grep</span> DB_MOTDEPASSE .env <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-d</span><span class="op">=</span> <span class="at">-f2</span><span class="va">)</span><span class="st">"</span> intranet <span class="op">&lt;</span> /tmp/retour.sql</span>
+<span id="cb21-7"><a aria-hidden="true" href="#cb21-7" tabindex="-1"></a><span class="fu">rm</span> /tmp/retour.sql</span>
+<span id="cb21-8"><a aria-hidden="true" href="#cb21-8" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:8080/sante.php</span></code></pre></div></div>
+<p>Les données et l’application tournent de nouveau sur site, avec Docker Compose. Notez dans le dossier combien de temps a pris ce retour, et ce qui serait plus long dans un vrai projet (volume de données, services propres au fournisseur).</p>
+<h2 id="partie-i.-enregistrer-10-min">Partie I. Enregistrer (10 min)</h2>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a aria-hidden="true" href="#cb22-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> status <span class="at">--short</span></span>
+<span id="cb22-2"><a aria-hidden="true" href="#cb22-2" tabindex="-1"></a><span class="fu">git</span> add aws/<span class="pp">*</span>.tf docs/repetition-migration.md</span>
+<span id="cb22-3"><a aria-hidden="true" href="#cb22-3" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Répète la migration de l'intranet vers AWS"</span></span></code></pre></div></div>
+<p>Snapshot <code>10-migration</code> de ctl-lnx-01. Laissez Floci tourner : la bascule a lieu à la séance 11.</p>
+<h2 id="vérifications">Vérifications</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">Secrets dans <code>~/.config/hexalog/aws.env</code> (<code>600</code>) ; aucun dans le dépôt.</label></li>
+<li><label><input type="checkbox">Seau importé dans l’état ; registre immuable ; base RDS privée, chiffrée, sauvegardée 7 jours.</label></li>
+<li><label><input type="checkbox">Image <code>1.1</code> poussée dans ECR après authentification ; republication sous la même étiquette refusée.</label></li>
+<li><label><input type="checkbox">Compte applicatif <code>intranet</code> limité à sa base ; données de production importées ; nombre de lignes et empreinte identiques ; export supprimé.</label></li>
+<li><label><input type="checkbox">Intranet servi par ECS derrière le répartiteur : <code>BASE-OK</code>, cible <code>healthy</code>, visible sur <code>http://localhost:8090</code>.</label></li>
+<li><label><input type="checkbox"><code>docs/repetition-migration.md</code> : durées, vérifications, défaut du mot de passe en clair noté.</label></li>
+</ul>
+<h2 id="questions">Questions</h2>
+<ol type="1">
+<li>Combien de temps ont pris l’export et l’import ? Que deviendrait cette durée avec 50 Go de données ? Quelle méthode utiliseriez-vous alors ?</li>
+<li>Pourquoi supprimer <code>migration.sql</code> après l’import ? Que contient-il ?</li>
+<li>Pourquoi la base RDS est-elle dans les sous-réseaux privés, alors que vous l’atteignez depuis ctl-lnx-01 ? (Pensez à ce qui serait différent dans le vrai AWS.)</li>
+<li>Comparez avec le TP 7 : qu’avez-vous dû faire pour installer MariaDB et PHP dans le cloud ? Qui applique maintenant les correctifs de MariaDB ?</li>
+<li>Vous voulez déployer la version 1.2. Quelles commandes, dans quel ordre ? Comment revenir en arrière ?</li>
+</ol>
+<h2 id="dépannage">Dépannage</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Symptôme</th>
+<th>Piste</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tofu import</code> : <em>Cannot import non-existent remote object</em></td>
+<td>le seau du TP 8 a un autre nom : <code>aws s3 ls</code> ; sinon supprimez l’import, OpenTofu le créera</td>
+</tr>
+<tr class="even">
+<td>création de la base : <em>DBInstanceAlreadyExists</em></td>
+<td>un essai précédent : <code>aws rds describe-db-instances</code>, puis <code>tofu import aws_db_instance.intranet hexalog-intranet</code></td>
+</tr>
+<tr class="odd">
+<td><code>docker login</code> ou <code>push</code> : <em>http: server gave HTTP response to HTTPS client</em></td>
+<td>registre absent de <code>/etc/docker/daemon.json</code>, ou Docker pas redémarré</td>
+</tr>
+<tr class="even">
+<td><code>push</code> : <em>no such host</em></td>
+<td>ligne de <code>/etc/hosts</code> manquante</td>
+</tr>
+<tr class="odd">
+<td><code>push</code> : <em>tag invalid … already exists</em></td>
+<td>l’étiquette est immuable : c’est voulu ; publiez une nouvelle version</td>
+</tr>
+<tr class="even">
+<td><code>mariadb</code> : <em>Can’t connect to server on ‘127.0.0.1’ (port 7001)</em></td>
+<td>base pas encore prête (<code>DBInstanceStatus</code>), ou port différent : <code>tofu output base_port</code></td>
+</tr>
+<tr class="odd">
+<td><code>mariadb</code> : erreur de certificat TLS</td>
+<td>ajoutez <code>--skip-ssl-verify-server-cert</code> (émulateur, connexion locale)</td>
+</tr>
+<tr class="even">
+<td><code>sante.php</code> : <code>BASE-KO</code> sur <code>localhost:8090</code></td>
+<td>compte <code>intranet</code> créé sur RDS ? données importées ? <code>docker logs</code> du conteneur <code>floci-aws-ecs-…-web</code></td>
+</tr>
+<tr class="odd">
+<td><code>localhost:8090</code> ne répond pas</td>
+<td>écouteur créé (<code>aws elbv2 describe-listeners</code>) ? port <code>8090</code> publié par Floci (<code>docker compose ps</code>) ?</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../cours/s10-migrer.html" data-seance="10"><span class="dir">‹ Page précédente</span><span class="titre">Séance 10 : Migrer : machines, conteneurs, données</span></a><a class="next" href="../cours/s11-mise-en-production.html" data-seance="11"><span class="dir">Page suivante ›</span><span class="titre">Séance 11 : Mettre en production</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+
+
+</body></html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Séance 14 : Projet de synthèse | BLOC 3 Architecture et Virtualisation</title>
+<meta name="description" content="Dernière séance de travail : tout reconstruire depuis le code, conduire une évolution de bout en bout, terminer le dossier technique et préparer l&#x27;oral. Ce cours rappelle comment le titre professionne">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../../acces.js"></script>
+</head>
+<body class="kind-cours">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">Bachelor Informatique</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">BLOC 3 : Architecture et Virtualisation</a>
+  <nav class="raccourcis">
+    <a href="../lab.html">Le lab</a>
+    <a href="../memo.html">Aide-mémoire</a>
+    <a href="../glossaire.html">Glossaire</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-section-title">Le bloc</div><div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div><div class="nav-item"><a class="nav-link" href="../lab.html"><span>Le lab du BLOC 3</span></a></div><div class="nav-section-title">A. Virtualisation et haute disponibilité</div><div class="nav-item" data-seance="1"><a class="nav-link" href="s01-architecture.html" data-seance="1"><span class="num">1.</span><span>Architecture d&#x27;une infrastructure virtualisée</span></a><a class="nav-tp" href="../tp/tp01-architecture.html" title="Travaux pratiques" data-seance="1">TP</a></div><div class="nav-item" data-seance="2"><a class="nav-link" href="s02-cluster-ha.html" data-seance="2"><span class="num">2.</span><span>Cluster et haute disponibilité</span></a><a class="nav-tp" href="../tp/tp02-cluster-ha.html" title="Travaux pratiques" data-seance="2">TP</a></div><div class="nav-section-title">B. Conteneurs et orchestration</div><div class="nav-item" data-seance="3"><a class="nav-link" href="s03-conteneurs.html" data-seance="3"><span class="num">3.</span><span>Conteneurs : Docker et registres</span></a><a class="nav-tp" href="../tp/tp03-conteneurs.html" title="Travaux pratiques" data-seance="3">TP</a></div><div class="nav-item" data-seance="4"><a class="nav-link" href="s04-kubernetes.html" data-seance="4"><span class="num">4.</span><span>Orchestrer : Kubernetes et DevOps</span></a><a class="nav-tp" href="../tp/tp04-kubernetes.html" title="Travaux pratiques" data-seance="4">TP</a></div><div class="nav-section-title">C. Automatiser : infrastructure as code et Ansible</div><div class="nav-item" data-seance="5"><a class="nav-link" href="s05-opentofu.html" data-seance="5"><span class="num">5.</span><span>L&#x27;infrastructure en code : OpenTofu</span></a><a class="nav-tp" href="../tp/tp05-opentofu.html" title="Travaux pratiques" data-seance="5">TP</a></div><div class="nav-item" data-seance="6"><a class="nav-link" href="s06-ansible.html" data-seance="6"><span class="num">6.</span><span>Configurer en code : Ansible</span></a><a class="nav-tp" href="../tp/tp06-ansible.html" title="Travaux pratiques" data-seance="6">TP</a></div><div class="nav-item" data-seance="7"><a class="nav-link" href="s07-ansible-roles.html" data-seance="7"><span class="num">7.</span><span>Rôles, secrets et chaîne complète</span></a><a class="nav-tp" href="../tp/tp07-ansible-roles.html" title="Travaux pratiques" data-seance="7">TP</a></div><div class="nav-section-title">D. Concevoir et migrer vers le cloud</div><div class="nav-item" data-seance="8"><a class="nav-link" href="s08-cloud-public.html" data-seance="8"><span class="num">8.</span><span>Le cloud public : AWS, Azure, GCP</span></a><a class="nav-tp" href="../tp/tp08-cloud-public.html" title="Travaux pratiques" data-seance="8">TP</a></div><div class="nav-item" data-seance="9"><a class="nav-link" href="s09-concevoir.html" data-seance="9"><span class="num">9.</span><span>Concevoir une évolution</span></a><a class="nav-tp" href="../tp/tp09-concevoir.html" title="Travaux pratiques" data-seance="9">TP</a></div><div class="nav-item" data-seance="10"><a class="nav-link" href="s10-migrer.html" data-seance="10"><span class="num">10.</span><span>Migrer : machines, conteneurs, données</span></a><a class="nav-tp" href="../tp/tp10-migrer.html" title="Travaux pratiques" data-seance="10">TP</a></div><div class="nav-item" data-seance="11"><a class="nav-link" href="s11-mise-en-production.html" data-seance="11"><span class="num">11.</span><span>Mettre en production</span></a><a class="nav-tp" href="../tp/tp11-mise-en-production.html" title="Travaux pratiques" data-seance="11">TP</a></div><div class="nav-section-title">E. Exploiter le cloud, multi-cloud</div><div class="nav-item" data-seance="12"><a class="nav-link" href="s12-exploiter-cloud.html" data-seance="12"><span class="num">12.</span><span>Exploiter et sécuriser le cloud</span></a><a class="nav-tp" href="../tp/tp12-exploiter-cloud.html" title="Travaux pratiques" data-seance="12">TP</a></div><div class="nav-item" data-seance="13"><a class="nav-link" href="s13-multi-cloud.html" data-seance="13"><span class="num">13.</span><span>Azure, GCP et souveraineté</span></a><a class="nav-tp" href="../tp/tp13-multi-cloud.html" title="Travaux pratiques" data-seance="13">TP</a></div><div class="nav-section-title">F. Synthèse et évaluation</div><div class="nav-item active" data-seance="14"><a class="nav-link" href="s14-synthese.html" data-seance="14"><span class="num">14.</span><span>Projet de synthèse</span></a><a class="nav-tp" href="../tp/tp14-synthese.html" title="Travaux pratiques" data-seance="14">TP</a></div><div class="nav-item" data-seance="15"><a class="nav-link" href="s15-evaluation.html" data-seance="15"><span class="num">15.</span><span>Évaluation finale</span></a></div><div class="nav-section-title">Ressources</div><div class="nav-item"><a class="nav-link" href="../memo.html"><span>Aide-mémoire des commandes</span></a></div><div class="nav-item"><a class="nav-link" href="../glossaire.html"><span>Glossaire</span></a></div><div class="nav-item"><a class="nav-link" href="../modeles.html"><span>Modèles de livrables</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Module F : Synthèse et évaluation</span><span class="sep">›</span><span>Séance 14</span></div>
+<header class="hero">
+  <span class="surtitre">Cours de la séance 14</span>
+  <h1>Projet de synthèse : préparer le titre</h1>
+  <p class="lead">Dernière séance de travail : tout reconstruire depuis le code, conduire une évolution de bout en bout, terminer le dossier technique et préparer l'oral. Ce cours rappelle comment le titre professionnel évalue ces compétences, comment présenter un projet technique, et comment aborder le questionnaire professionnel.</p>
+  <table class="fiche-seance"><tr><th>Durée</th><td>4 h</td></tr><tr><th>Prérequis</th><td>séances 1 à 13 ; dépôt `~/hexalog` à jour</td></tr><tr><th>Travaux pratiques</th><td><a href="../tp/tp14-synthese.html" data-seance="14">TP 14 : Tout reconstruire, documenter, présenter</a></td></tr></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#objectifs-de-la-séance">Objectifs de la séance</a></li><li><a href="#titre">1. Ce que le titre évalue</a></li><li><a href="#presenter">2. Présenter un projet technique</a></li><li><a href="#questionnaire">3. Le questionnaire professionnel</a></li><li><a href="#à-retenir">4. À retenir</a></li></ul></nav>
+<article class="content">
+<h2 id="objectifs-de-la-séance">Objectifs de la séance</h2>
+<ul>
+<li>Relier le travail du bloc aux compétences du titre (CP4, CP5, CP6) et rassembler les preuves.</li>
+<li>Structurer la présentation orale d’un projet et se préparer à l’entretien technique.</li>
+<li>Exploiter une documentation technique pour répondre à des questions précises.</li>
+</ul>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>30 min</td>
+<td>Cours</td>
+</tr>
+<tr class="even">
+<td>3 h 30</td>
+<td><a data-seance="14" href="../tp/tp14-synthese.html">TP 14 : Tout reconstruire, documenter, présenter</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="titre">1. Ce que le titre évalue</h2>
+<p>Le titre professionnel Administrateur d’infrastructures sécurisées (RNCP 37680) évalue chaque bloc de compétences par une <strong>présentation de projet</strong> avec un dossier, un <strong>entretien technique</strong>, et un <strong>questionnaire professionnel</strong>. Ce bloc prépare surtout :</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Compétence</th>
+<th>Ce que vous avez fait</th>
+<th>Où en est la preuve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CP4 Administrer et sécuriser les infrastructures virtualisées</td>
+<td>cluster Proxmox en haute disponibilité, conteneurs, registre, Kubernetes, ressources AWS, Azure et Google Cloud, migration de conteneurs, de données et de disques dans les deux sens, sauvegarde et restauration dans le cloud</td>
+<td><code>proxmox/</code>, <code>conteneurs/</code>, <code>kubernetes/</code>, <code>aws/</code>, <code>azure/</code>, <code>gcp/</code>, <code>docs/essai-pra-cloud.md</code></td>
+</tr>
+<tr class="even">
+<td>CP5 Concevoir une solution répondant à un besoin d’évolution</td>
+<td>dossier de conception : exigences, 7 R, grille pondérée, TCO, sécurité, RGPD, PRA, éco-conception, planning, présentation à la direction</td>
+<td><code>docs/dossier-conception.md</code></td>
+</tr>
+<tr class="odd">
+<td>CP6 Mettre en production des évolutions</td>
+<td>RFC, plan minuté, recette et PV, bascule, retour arrière essayé, documentation, transfert de compétences</td>
+<td><code>docs/rfc-…</code>, <code>plan-bascule.md</code>, <code>pv-recette-bascule.md</code>, <code>exploitation-intranet-aws.md</code></td>
+</tr>
+<tr class="even">
+<td>CP1, CP7, CP9 (en partie)</td>
+<td>journal des modifications, alarmes et budget, secrets et chiffrement, droits des exploitants</td>
+<td><code>aws/supervision.tf</code>, <code>aws/secrets.tf</code>, <code>aws/securite.tf</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Votre dépôt Git est votre <strong>portfolio</strong> : chaque commit est daté, chaque document a son historique.</p>
+<h2 id="presenter">2. Présenter un projet technique</h2>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Temps</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 min</td>
+<td>le contexte et le besoin, en une phrase chacun</td>
+</tr>
+<tr class="even">
+<td>2 min</td>
+<td>la solution choisie et pourquoi (critères, coûts) ; le schéma d’architecture</td>
+</tr>
+<tr class="odd">
+<td>4 min</td>
+<td>la réalisation : deux ou trois points techniques que vous maîtrisez, avec une démonstration ou une preuve</td>
+</tr>
+<tr class="even">
+<td>2 min</td>
+<td>la mise en production : plan, recette, retour arrière, ce qui s’est mal passé et comment vous l’avez traité</td>
+</tr>
+<tr class="odd">
+<td>1 min</td>
+<td>le bilan : ce qui reste à faire, ce que vous feriez autrement</td>
+</tr>
+</tbody>
+</table></div>
+<p>Conseils : un schéma vaut mieux qu’un paragraphe ; montrez du code ou une commande réelle, pas une capture de documentation ; dites « je » pour ce que vous avez fait ; préparez la réponse aux questions évidentes (pourquoi ce choix ? que se passe-t-il si… ? combien ça coûte ? et la sécurité ?). Pendant l’entretien technique, si vous ne savez pas, dites comment vous chercheriez.</p>
+<h2 id="questionnaire">3. Le questionnaire professionnel</h2>
+<p>Une page de documentation technique sur un outil ou un service du bloc, deux questions à choix unique, deux questions ouvertes auxquelles on répond en deux ou trois phrases. On note la justesse et la précision, pas la longueur.</p>
+<p>Méthode : lire les questions <strong>avant</strong> le texte ; repérer dans le texte les passages qui y répondent ; répondre avec les mots du texte et un argument technique (« parce que… ») ; relire les choix proposés en éliminant ceux que le texte contredit.</p>
+<h2 id="à-retenir">4. À retenir</h2>
+<div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
+<ul>
+<li>CP4, CP5, CP6 : chaque compétence a ses preuves dans votre dépôt.</li>
+<li>Présentation : besoin, choix argumenté, réalisation démontrée, mise en production, bilan ; 10 minutes, un schéma.</li>
+<li>Entretien : justifier, expliquer les conséquences, dire comment on chercherait.</li>
+<li>Questionnaire : lire les questions d’abord, répondre précisément avec les mots du texte.</li>
+</ul>
+</div></div>
+
+</article>
+<nav class="prevnext"><a class="prev" href="../tp/tp13-multi-cloud.html" data-seance="13"><span class="dir">‹ Page précédente</span><span class="titre">TP 13 : La même architecture sur Azure et Google Cloud</span></a><a class="next" href="../tp/tp14-synthese.html" data-seance="14"><span class="dir">Page suivante ›</span><span class="titre">TP 14 : Tout reconstruire, documenter, présenter</span></a></nav>
+<footer class="course-footer"><p>Bachelor Informatique, BLOC 3 : Architecture et Virtualisation</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+</body>
+</html>
