@@ -1,0 +1,5 @@
+# Même format que bloc2/corrections.yaml.
+# Quiz de la séance 11 : la dernière réponse (« 4740. ») était affichée comme une liste vide.
+- pages: '^s11'
+  motif: '<li><ol start="4740" type="1">\s*<li></li>\s*</ol></li>'
+  par: '<li>L’événement <strong>4740</strong>, dans le journal Sécurité du contrôleur de domaine.</li>'

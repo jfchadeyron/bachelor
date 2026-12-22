@@ -1,0 +1,63 @@
+# Corrections trouvées en exécutant les TP sur une maquette (décembre 2026).
+# Chaque règle remplace « cherche » par « par » (ou un « motif » d'expression régulière),
+# dans les pages dont le nom correspond à « pages » (toutes si absent).
+# À reporter un jour dans Sources/ ; tant que ce n'est pas fait, le script les applique.
+
+# Proxmox refuse un nom de snapshot qui commence par un chiffre
+# (« invalid configuration ID '01-lab-initial' ») : préfixe s comme séance.
+- motif: '(?<![\w.\-/])(\d{2}-(?:lab-initial|snmp|avant-nagios|nagios|avant-zabbix|zabbix-alertes|zabbix|prtg|avant-maj|journaux-maintenance|avant-parefeu|avant-glpi|glpi|avant-astreinte|apres-astreinte|sauvegarde|apres-pra|lab-final))(?![\w]|\.html)'
+  par: 's\1'
+- pages: '^lab'
+  cherche: '<code>NN-description</code> (NN = numéro de séance)'
+  par: '<code>sNN-description</code> (NN = numéro de séance ; la lettre <code>s</code> est obligatoire, Proxmox refuse un nom qui commence par un chiffre)'
+
+# TP 2 : avec -c 4, tcpdump s'arrêtait avant les paquets SNMPv3 chiffrés (2 paquets en v2c, 4 en v3)
+- pages: '^tp02'
+  cherche: '<span class="at">-c</span> 4 udp port 161'
+  par: '<span class="at">-c</span> 6 udp port 161'
+
+# TP 3 : nagios4 -v écrit « Checked 3 hosts. », le filtre ne trouvait rien
+- pages: '^tp03'
+  cherche: 'Checked (hosts|services)|Total'
+  par: 'Checked [0-9]+ (hosts|services)|Total'
+- pages: '^tp03'
+  cherche: 'Checked services|Total'
+  par: 'Checked [0-9]+ services|Total'
+
+# TP 4 et 7 : zabbix_agent2 est dans /usr/sbin, absent du PATH de sysadmin (« commande introuvable »)
+- pages: '^tp0[47]'
+  motif: '(?<!<span class="fu">sudo</span> )<span class="ex">zabbix_agent2</span> <span class="at">-t</span>'
+  par: '<span class="fu">sudo</span> <span class="ex">zabbix_agent2</span> <span class="at">-t</span>'
+
+# TP 5 : Zabbix refuse sysadmin@localhost (« Adresse de courrier électronique non valide »)
+- pages: '^tp05'
+  cherche: '<code>sysadmin@localhost</code>'
+  par: '<code>sysadmin@sup-lnx-01.hexalog.local</code>'
+- pages: '^tp05'
+  cherche: 'sur la ligne <em>Courriel</em>'
+  par: 'sur la ligne <em>Email</em>'
+- pages: '^tp05'
+  cherche: 'type <em>Courriel</em>, envoyer'
+  par: 'type <em>Email</em>, envoyer'
+- pages: '^tp05'
+  cherche: '<strong>Courriel</strong> (<em>Email</em>)'
+  par: '<strong>Email</strong> (courriel)'
+- pages: '^tp08'
+  cherche: '<em>Envoyer uniquement à</em> : <strong>Courriel</strong>'
+  par: '<em>Envoyer uniquement à</em> : <strong>Email</strong>'
+
+# TP 7 : sur un système en français, unattended-upgrade répond en français et le filtre ne trouvait rien
+- pages: '^tp07'
+  cherche: '<span class="fu">sudo</span> unattended-upgrade <span class="at">--dry-run</span>'
+  par: '<span class="fu">sudo</span> <span class="va">LC_ALL</span><span class="op">=</span>C unattended-upgrade <span class="at">--dry-run</span>'
+- pages: '^tp07'
+  cherche: 'Permettre la fermeture manuelle'
+  par: 'Autoriser la fermeture manuelle'
+
+# TP 8 : libellés réels de GLPI 11 et de Zabbix 7.0.33
+- pages: '^tp08'
+  cherche: 'source <em>Téléphone</em>'
+  par: 'source <em>Phone</em> (téléphone)'
+- pages: '^tp08'
+  motif: 'GLPi(?=</(?:strong|em)>)'
+  par: 'GLPI'

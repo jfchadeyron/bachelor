@@ -1,0 +1,11 @@
+# Même format que bloc2/corrections.yaml.
+# Proxmox refuse un nom de snapshot qui commence par un chiffre : préfixe s comme séance.
+- motif: '(?<![\w.\-/])(\d{2}-(?:cluster|ha|conteneurs|kubernetes|opentofu|ansible|roles|cloud|migration|bascule|exploitation|multi-cloud|final))(?![\w\-]|\.(?:html|yaml|yml|sql))'
+  par: 's\1'
+- pages: '^lab'
+  cherche: '<code>NN-sujet</code>'
+  par: '<code>sNN-sujet</code> (la lettre <code>s</code> est obligatoire : Proxmox refuse un nom qui commence par un chiffre)'
+# TP 14, questionnaire d'entraînement : les réponses « b. » et « c. » s'affichaient comme des listes vides
+- pages: '^tp14'
+  motif: '<li><ol start="2" type="a">\s*<li><ol start="2" type="1">\s*<li><ol start="3" type="a">\s*<li></li>\s*</ol></li>\s*</ol></li>\s*</ol></li>'
+  par: '<li><strong>Réponse b.</strong> Le texte parle du verrouillage : deux personnes ne peuvent pas appliquer des changements en même temps. La réponse a est vraie en partie (« améliore les performances »), mais ce n’est pas la raison donnée pour l’état <em>distant</em>.</li><li><strong>Réponse c.</strong> « Si la phrase de passe est perdue, l’état ne peut plus être récupéré » : elle se sauvegarde donc ailleurs que l’état.</li>'

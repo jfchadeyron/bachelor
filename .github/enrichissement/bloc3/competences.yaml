@@ -1,0 +1,152 @@
+# Compétences de chaque TP : encadré en tête, bilan en fin de page, page « Mes compétences ».
+# cp : compétence du titre RNCP 37680. L'ordre compte : ajouter à la fin pour ne pas décaler les bilans déjà remplis.
+tp01:
+  titre: 'Séance 1 : cluster Proxmox imbriqué'
+  competences:
+  - cp: CP4
+    texte: cloner un modèle cloud-init et expliquer ce qui se passe au premier démarrage
+  - cp: CP4
+    texte: installer trois nœuds Proxmox VE et former un cluster
+  - cp: CP4
+    texte: lire l'état du quorum et dire combien de nœuds on peut perdre
+  - cp: CP5
+    texte: repérer les points uniques de défaillance d'une architecture
+tp02:
+  titre: 'Séance 2 : haute disponibilité'
+  competences:
+  - cp: CP4
+    texte: mettre en place un stockage partagé et expliquer pourquoi la HA en a besoin
+  - cp: CP4
+    texte: migrer une VM à chaud et mesurer la coupure
+  - cp: CP4
+    texte: provoquer la panne d'un nœud et mesurer la reprise
+  - cp: CP4
+    texte: mettre un nœud en maintenance sans interrompre le service
+tp03:
+  titre: 'Séance 3 : conteneurs'
+  competences:
+  - cp: CP4
+    texte: écrire un Dockerfile et expliquer ses couches
+  - cp: CP4
+    texte: décrire une application à plusieurs services avec Compose
+  - cp: CP4
+    texte: garder les données hors du conteneur, dans un volume
+  - cp: CP4
+    texte: publier une image dans un registre privé
+  - cp: CP9
+    texte: analyser une image et la durcir, sans secret dedans
+tp04:
+  titre: 'Séance 4 : Kubernetes'
+  competences:
+  - cp: CP4
+    texte: installer k3s et lire l'état d'un cluster avec kubectl
+  - cp: CP4
+    texte: déployer une application (Deployment, Service, Secret, volume)
+  - cp: CP4
+    texte: diagnostiquer un pod qui ne démarre pas (describe, logs, events)
+  - cp: CP6
+    texte: mettre à jour sans coupure et revenir en arrière
+tp05:
+  titre: 'Séance 5 : OpenTofu'
+  competences:
+  - cp: CP4
+    texte: décrire une VM en code et la créer avec plan puis apply
+  - cp: CP9
+    texte: créer un jeton d'API limité au strict nécessaire
+  - cp: CP6
+    texte: lire un plan et repérer une modification dangereuse avant de l'appliquer
+  - cp: CP6
+    texte: détecter et corriger une dérive
+tp06:
+  titre: 'Séance 6 : Ansible'
+  competences:
+  - cp: CP3
+    texte: écrire un inventaire et lancer une commande sur plusieurs serveurs
+  - cp: CP3
+    texte: écrire un playbook idempotent et le prouver (changed=0)
+  - cp: CP3
+    texte: détecter une dérive avec --check --diff
+  - cp: CP9
+    texte: appliquer un socle de sécurité et le vérifier par des tests
+tp07:
+  titre: 'Séance 7 : rôles et reconstruction'
+  competences:
+  - cp: CP3
+    texte: organiser du code Ansible en rôles réutilisables
+  - cp: CP9
+    texte: protéger les secrets avec Ansible Vault
+  - cp: CP6
+    texte: reconstruire une infrastructure complète en une commande et mesurer la durée
+tp08:
+  titre: 'Séance 8 : le cloud public'
+  competences:
+  - cp: CP4
+    texte: utiliser la ligne de commande AWS (S3, EC2, IAM)
+  - cp: CP9
+    texte: écrire une politique IAM de moindre privilège et la vérifier par simulation
+  - cp: CP4
+    texte: décrire un réseau cloud en code (VPC, sous-réseaux, routes)
+  - cp: CP5
+    texte: estimer un coût mensuel et dire ce qui pèse le plus
+tp09:
+  titre: 'Séance 9 : concevoir une évolution'
+  competences:
+  - cp: CP5
+    texte: traduire une demande en exigences vérifiables et chiffrées
+  - cp: CP5
+    texte: comparer trois solutions avec une grille pondérée
+  - cp: CP5
+    texte: calculer un coût total de possession sur trois ans
+  - cp: CP5
+    texte: défendre une recommandation devant une direction en cinq minutes
+tp10:
+  titre: 'Séance 10 : migrer'
+  competences:
+  - cp: CP6
+    texte: migrer une image vers un registre cloud
+  - cp: CP6
+    texte: migrer une base et prouver qu'aucune donnée ne manque
+  - cp: CP4
+    texte: déployer une application managée derrière un répartiteur
+  - cp: CP6
+    texte: prévoir le chemin du retour
+tp11:
+  titre: 'Séance 11 : mettre en production'
+  competences:
+  - cp: CP6
+    texte: rédiger une demande de changement et un plan minuté
+  - cp: CP6
+    texte: conduire une bascule et décider go ou no go sur des critères
+  - cp: CP6
+    texte: exécuter un retour arrière et le chronométrer
+  - cp: CP6
+    texte: transmettre un service à l'équipe d'exploitation
+tp12:
+  titre: 'Séance 12 : exploiter et sécuriser le cloud'
+  competences:
+  - cp: CP9
+    texte: sortir un secret de la configuration et le chiffrer
+  - cp: CP9
+    texte: limiter les droits des exploitants et le prouver
+  - cp: CP7
+    texte: créer des alarmes et une métrique métier dans le cloud
+  - cp: CP4
+    texte: restaurer une base managée et mesurer le RTO
+tp13:
+  titre: 'Séance 13 : Azure, GCP, souveraineté'
+  competences:
+  - cp: CP4
+    texte: retrouver les mêmes services dans AWS, Azure et Google Cloud
+  - cp: CP4
+    texte: décrire un réseau dans Azure et dans Google Cloud
+  - cp: CP5
+    texte: rédiger une note argumentée sur la souveraineté des données
+tp14:
+  titre: 'Séance 14 : projet de synthèse'
+  competences:
+  - cp: CP6
+    texte: reconstruire un environnement complet et mesurer la durée
+  - cp: CP6
+    texte: livrer une nouvelle version de bout en bout
+  - cp: CP5
+    texte: rédiger un dossier technique et le défendre à l'oral

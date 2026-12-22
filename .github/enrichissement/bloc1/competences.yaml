@@ -1,0 +1,151 @@
+# Compétences de chaque TP : encadré en tête, bilan en fin de page, page « Mes compétences ».
+# cp : compétence du titre RNCP 37680. L'ordre compte : ajouter à la fin pour ne pas décaler les bilans déjà remplis.
+tp01:
+  titre: 'Séance 1 : VirtualBox et Debian'
+  competences:
+  - cp: CP4
+    texte: créer une machine virtuelle et expliquer ce que sont l'hôte et l'invité
+  - cp: CP3
+    texte: installer Debian 13 sans interface graphique
+  - cp: CP3
+    texte: utiliser les premières commandes d'administration avec sudo
+  - cp: CP4
+    texte: prendre un snapshot avant une modification
+tp02:
+  titre: 'Séance 2 : clones et réseaux virtuels'
+  competences:
+  - cp: CP4
+    texte: cloner une VM et la rendre unique (nom, machine-id, clés SSH, adresse MAC)
+  - cp: CP2
+    texte: choisir le mode réseau d'une VM (NAT, réseau NAT, pont) selon le besoin
+  - cp: CP1
+    texte: tenir un inventaire des machines
+tp03:
+  titre: 'Séance 3 : réseau, DNS, redirections'
+  competences:
+  - cp: CP2
+    texte: donner une adresse fixe à un serveur et vérifier passerelle et DNS
+  - cp: CP2
+    texte: rediriger un port et expliquer le trajet du paquet
+  - cp: CP3
+    texte: mettre un site en ligne avec nginx
+  - cp: CP2
+    texte: 'diagnostiquer dans l''ordre : adresse, passerelle, DNS, service'
+tp04:
+  titre: 'Séance 4 : le cloud'
+  competences:
+  - cp: CP5
+    texte: repérer les faiblesses d'une architecture et proposer une correction
+  - cp: CP4
+    texte: choisir entre IaaS, PaaS et SaaS et le justifier
+  - cp: CP5
+    texte: rédiger une fiche de choix courte et argumentée
+tp05:
+  titre: 'Séance 5 : Windows Server et domaine'
+  competences:
+  - cp: CP3
+    texte: installer Windows Server et le nommer avant de lui donner un rôle
+  - cp: CP3
+    texte: créer un domaine Active Directory
+  - cp: CP3
+    texte: 'vérifier un domaine : DNS, ouverture de session, consoles'
+tp06:
+  titre: 'Séance 6 : Active Directory'
+  competences:
+  - cp: CP3
+    texte: faire entrer un poste Windows 11 dans le domaine et résoudre un échec de jonction
+  - cp: CP3
+    texte: organiser des OU, des groupes et des comptes
+  - cp: CP9
+    texte: séparer le compte de bureau et le compte d'administration
+tp07:
+  titre: 'Séance 7 : partages et permissions NTFS'
+  competences:
+  - cp: CP3
+    texte: passer d'une matrice de droits à des groupes AGDLP
+  - cp: CP3
+    texte: régler les permissions NTFS et le partage, sans droit donné à un utilisateur
+  - cp: CP3
+    texte: prouver un droit ou un refus avec un vrai compte
+  - cp: CP3
+    texte: expliquer pourquoi le droit le plus restrictif l'emporte
+tp07bis:
+  titre: 'Séance 7 bis : autorisations avancées'
+  competences:
+  - cp: CP3
+    texte: utiliser les autorisations spéciales pour que chacun gère ses fichiers
+  - cp: CP3
+    texte: reprendre la main sur un fichier dont on n'est pas propriétaire
+  - cp: CP9
+    texte: déléguer une tâche d'administration sans donner les droits d'administrateur
+tp08:
+  titre: 'Séance 8 : administrer Linux'
+  competences:
+  - cp: CP3
+    texte: comparer des distributions et en recommander une pour un serveur
+  - cp: CP3
+    texte: gérer un service avec systemctl et lire ses journaux
+  - cp: CP3
+    texte: monter un disque de façon permanente par UUID
+  - cp: CP3
+    texte: diagnostiquer une panne de service à partir du message d'erreur
+tp09:
+  titre: 'Séance 9 : droits Linux'
+  competences:
+  - cp: CP3
+    texte: créer des comptes et des groupes, choisir le bon groupe principal
+  - cp: CP3
+    texte: préparer un dossier partagé avec setgid et ACL
+  - cp: CP9
+    texte: déléguer une commande précise avec sudo
+  - cp: CP3
+    texte: comparer les droits Windows et Linux
+tp10:
+  titre: 'Séance 10 : SSH'
+  competences:
+  - cp: CP3
+    texte: se connecter par clé et expliquer qui possède quelle clé
+  - cp: CP9
+    texte: vérifier l'empreinte d'un serveur avant de lui faire confiance
+  - cp: CP9
+    texte: durcir un serveur SSH sans se couper l'accès
+  - cp: CP10
+    texte: prouver qui s'est connecté, d'où et avec quelle clé
+tp11:
+  titre: 'Séance 11 : authentification'
+  competences:
+  - cp: CP9
+    texte: appliquer une politique de mots de passe adaptée aux utilisateurs et aux administrateurs
+  - cp: CP10
+    texte: expliquer un verrouillage de compte avec les journaux
+  - cp: CP9
+    texte: réinitialiser un mot de passe de façon sûre et tracée
+tp12:
+  titre: 'Séance 12 : accès distants'
+  competences:
+  - cp: CP2
+    texte: faire passer l'administration par un bastion
+  - cp: CP9
+    texte: utiliser ProxyJump sans copier sa clé privée
+  - cp: CP2
+    texte: ouvrir un bureau à distance dans un tunnel SSH
+  - cp: CP1
+    texte: rédiger une procédure d'accès pour un prestataire
+tp13:
+  titre: 'Séance 13 : comptes et audit'
+  competences:
+  - cp: CP9
+    texte: traiter une arrivée, un changement de poste et un départ sur Windows et Linux
+  - cp: CP8
+    texte: mener une revue d'accès et signaler les anomalies
+  - cp: CP10
+    texte: relier une action d'administration à sa trace dans les journaux
+tp14:
+  titre: 'Séance 14 : documenter et valider'
+  competences:
+  - cp: CP1
+    texte: remettre un système en conformité avec son dossier
+  - cp: CP1
+    texte: rédiger un dossier d'exploitation utilisable par un autre
+  - cp: CP6
+    texte: conduire une recette croisée

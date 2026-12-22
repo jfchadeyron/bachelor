@@ -1,0 +1,150 @@
+# Compétences de chaque TP : encadré en tête, bilan en fin de page, page « Mes compétences ».
+# cp : compétence du titre RNCP 37680. L'ordre compte : ajouter à la fin pour ne pas décaler les bilans déjà remplis.
+tp01:
+  titre: 'Séance 1 : Proxmox et installation du lab'
+  competences:
+  - cp: CP4
+    texte: créer une machine virtuelle dans Proxmox VE et justifier chaque réglage (ISO, VirtIO, agent invité, réseau)
+  - cp: CP3
+    texte: installer Debian 13 et Windows Server 2025 depuis une ISO, avec une adresse fixe
+  - cp: CP3
+    texte: accéder à un serveur par clé SSH, vérifier son empreinte, puis interdire les mots de passe
+  - cp: CP3
+    texte: créer un domaine Active Directory et ses enregistrements DNS
+  - cp: CP4
+    texte: prendre un snapshot et dire à quoi il sert, et à quoi il ne sert pas
+tp02:
+  titre: 'Séance 2 : plugins et SNMP'
+  competences:
+  - cp: CP7
+    texte: lancer un plugin de supervision et interpréter son code retour (0, 1, 2, 3)
+  - cp: CP7
+    texte: écrire un plugin qui teste vraiment le service rendu, pas seulement le port
+  - cp: CP7
+    texte: configurer un agent SNMP en v3 (authentifié et chiffré) et lire un OID
+  - cp: CP7
+    texte: trouver la cause d'une requête SNMP qui reste sans réponse
+  - cp: CP7
+    texte: 'construire une matrice de supervision : quoi, comment, quels seuils, qui prévenir'
+tp03:
+  titre: 'Séance 3 : Nagios'
+  competences:
+  - cp: CP7
+    texte: déclarer un hôte et un service dans Nagios, vérifier la configuration avant de la charger
+  - cp: CP7
+    texte: superviser une machine de l'intérieur avec un agent (NRPE, NCPA)
+  - cp: CP7
+    texte: lire un état SOFT ou HARD et calculer le délai avant l'alerte
+  - cp: CP7
+    texte: recevoir une alerte, l'acquitter, planifier un arrêt
+  - cp: CP9
+    texte: protéger l'interface d'un outil de supervision et ses secrets
+tp04:
+  titre: 'Séance 4 : Zabbix, installation et agents'
+  competences:
+  - cp: CP7
+    texte: installer un serveur Zabbix (dépôt de l'éditeur, base de données, interface web)
+  - cp: CP7
+    texte: raccorder un serveur Linux et un serveur Windows avec l'agent 2 et les bons modèles
+  - cp: CP7
+    texte: tester un agent depuis le serveur avec zabbix_get avant d'accuser l'interface
+  - cp: CP3
+    texte: créer un compte de supervision en lecture seule sur une base de données
+  - cp: CP7
+    texte: comparer deux outils sur une même panne, avec des mesures
+tp05:
+  titre: 'Séance 5 : alertes, scénario web, tableau de bord'
+  competences:
+  - cp: CP7
+    texte: régler toute la chaîne d'alerte (média, utilisateur, action) et la vérifier par une vraie panne
+  - cp: CP7
+    texte: tester une application comme un utilisateur, avec un scénario web
+  - cp: CP7
+    texte: écrire un déclencheur avec un seuil, une durée et une hystérésis
+  - cp: CP7
+    texte: 'réduire le bruit : macros d''hôte, dépendances, maintenance'
+  - cp: CP7
+    texte: construire un tableau de bord utile à l'astreinte
+tp06:
+  titre: 'Séance 6 : PRTG et le choix d''un outil'
+  competences:
+  - cp: CP7
+    texte: superviser Windows sans agent (WMI) et Linux en SNMP avec PRTG
+  - cp: CP9
+    texte: mesurer le risque d'un compte de supervision trop puissant et proposer mieux
+  - cp: CP5
+    texte: comparer des outils avec une grille de critères notés et justifiés
+  - cp: CP5
+    texte: recommander un outil adapté à une entreprise, en dix lignes
+tp07:
+  titre: 'Séance 7 : journaux et maintenance'
+  competences:
+  - cp: CP7
+    texte: centraliser les journaux de plusieurs serveurs sans en perdre pendant une coupure
+  - cp: CP3
+    texte: mettre toutes les machines à la même heure et dire pourquoi c'est indispensable
+  - cp: CP10
+    texte: détecter des tentatives de connexion dans les journaux et déclencher une alerte
+  - cp: CP3
+    texte: 'appliquer une politique de mises à jour : sécurité automatique, le reste en maintenance'
+  - cp: CP1
+    texte: conduire un changement de la demande à la clôture, avec retour arrière prévu
+tp08:
+  titre: 'Séance 8 : GLPI et gestion des incidents'
+  competences:
+  - cp: CP1
+    texte: installer GLPI en séparant code, configuration, données et journaux
+  - cp: CP1
+    texte: enregistrer, qualifier et prioriser un ticket (impact × urgence)
+  - cp: CP1
+    texte: tenir un suivi qui montre la démarche de diagnostic, jusqu'à la solution
+  - cp: CP1
+    texte: distinguer incident, demande et problème, et relier les tickets d'une même cause
+  - cp: CP7
+    texte: faire ouvrir un ticket par la supervision
+tp09:
+  titre: 'Séance 9 : exercice d''astreinte'
+  competences:
+  - cp: CP1
+    texte: traiter plusieurs incidents en choisissant le bon ordre
+  - cp: CP1
+    texte: diagnostiquer par hypothèses et tests, sans corriger au hasard
+  - cp: CP1
+    texte: tenir une main courante horodatée et informer les utilisateurs
+  - cp: CP1
+    texte: calculer MTTA et MTTR à partir de mes tickets
+  - cp: CP10
+    texte: rédiger un compte rendu après incident sans chercher de coupable
+tp10:
+  titre: 'Séance 10 : sauvegarder et restaurer'
+  competences:
+  - cp: CP4
+    texte: sauvegarder une VM dans Proxmox Backup Server et expliquer pourquoi la deuxième sauvegarde est plus rapide
+  - cp: CP3
+    texte: écrire une sauvegarde cohérente d'une base, planifiée et vérifiée
+  - cp: CP9
+    texte: copier les sauvegardes ailleurs avec un compte qui ne peut que lire
+  - cp: CP4
+    texte: restaurer un fichier, une table, une VM entière, et le prouver
+  - cp: CP7
+    texte: superviser l'âge des sauvegardes
+tp11:
+  titre: 'Séance 11 : plan de reprise d''activité'
+  competences:
+  - cp: CP5
+    texte: analyser l'impact d'un arrêt (BIA) et en déduire RTO et RPO
+  - cp: CP1
+    texte: rédiger une fiche de reprise que quelqu'un d'autre peut suivre
+  - cp: CP10
+    texte: 'réagir à un rançongiciel : isoler, préserver les preuves, fermer le point d''entrée'
+  - cp: CP4
+    texte: restaurer un service à partir d'un état sain et mesurer le RTO et le RPO réels
+tp12:
+  titre: 'Séance 12 : dossier de MCO'
+  competences:
+  - cp: CP1
+    texte: vérifier la conformité d'une infrastructure avec une liste de contrôle
+  - cp: CP1
+    texte: écrire une procédure exacte, testée par un tiers
+  - cp: CP6
+    texte: assembler un dossier d'exploitation à jour, sans aucun secret
