@@ -247,7 +247,18 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="à-retenir">9. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-quand-le-problème-souvre-t-il">Exercice guidé : quand le problème s’ouvre-t-il ?</h3>
+<p>Déclencheur sur le processeur : <strong>problème</strong> si <code>min(…,5m)&gt;90</code>, <strong>récupération</strong> si <code>max(…,5m)&lt;80</code>. Voici une mesure par minute, à partir de 14:00 :</p>
+<p><code>70, 95, 96, 88, 97, 98, 96, 95, 97, 92, 85, 79, 78, 82, 75, 74, 76, 73, 71</code></p>
+<p>À quelle minute le problème s’ouvre-t-il ? À quelle minute se ferme-t-il ? (On prend les cinq dernières mesures.)</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>Ouverture</strong> : il faut que la <strong>plus petite</strong> des cinq dernières valeurs dépasse 90. La valeur 88, à 14:03, remet le compte à zéro. On cherche donc cinq valeurs de suite au-dessus de 90 après elle : 97, 98, 96, 95, 97, de 14:04 à 14:08. Ouverture à <strong>14:08</strong>.</li>
+<li><strong>Fermeture</strong> : il faut que la <strong>plus grande</strong> des cinq dernières soit sous 80. La valeur 82, à 14:13, retarde encore. Il faut 75, 74, 76, 73, 71 : de 14:14 à 14:18. Fermeture à <strong>14:18</strong>.</li>
+<li><strong>Avec <code>last()&gt;90</code> à la place</strong>, le problème se serait ouvert à 14:01, fermé à 14:03, rouvert à 14:04 : trois messages pour un seul événement.</li>
+</ol>
+<p><code>min</code> pour ouvrir, <code>max</code> pour fermer : dans les deux cas, on demande que <strong>toutes</strong> les valeurs soient d’accord.</p></div></details>
+<!--/aide--><h2 id="à-retenir">9. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li><code>fonction(/hôte/clé,période)</code> : <code>last</code>, <code>min</code>, <code>avg</code>, <code>count</code>, <code>nodata</code> ; la fonction règle la durée.</li>

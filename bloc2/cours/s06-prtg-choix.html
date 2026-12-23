@@ -298,7 +298,18 @@
 <div class="callout tip"><div class="callout-body"><p class="callout-titre"><strong>Pas de « meilleur outil »</strong></p>
 <p>Une PME de 30 personnes avec un administrateur Windows à mi-temps, une ESN qui supervise 400 serveurs chez ses clients et une jeune entreprise qui déploie des microservices sur Kubernetes ne choisiront pas le même outil, et elles auront toutes raison. Ce qui compte, c’est la cohérence entre le contexte, les critères et le choix.</p>
 </div></div>
-<h2 id="à-retenir">7. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-compter-avant-de-choisir">Exercice guidé : compter avant de choisir</h3>
+<p>Une PME veut superviser gratuitement avec PRTG (100 capteurs) : 6 serveurs (ping, processeur, mémoire, 2 disques, 3 services chacun) et 2 commutateurs de 24 ports (un capteur par port, plus un ping). Est-ce possible ? Et dans un an, avec un commutateur de plus ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>Serveurs</strong> : 1 + 1 + 1 + 2 + 3 = 8 capteurs, × 6 = 48.</li>
+<li><strong>Commutateurs</strong> : 24 + 1 = 25 capteurs, × 2 = 50.</li>
+<li><strong>Total</strong> : 98. Cela passe… avec <strong>deux</strong> capteurs d’avance.</li>
+<li><strong>Dans un an</strong> : 123. Il faudra acheter une licence, ou choisir ce que l’on ne surveille plus.</li>
+</ol>
+<p><strong>La vraie question</strong> : faut-il un capteur par port ? Les liens entre commutateurs, vers les serveurs et vers Internet suffisent, soit 5 ports par appareil. Le total tombe à 48 + 12 = <strong>60</strong>, et les alertes inutiles (« le PC de l’accueil est éteint ») disparaissent avec.</p>
+<p>La licence oblige à se poser une question que l’on devrait se poser de toute façon : <strong>de quoi ai-je besoin d’être prévenu ?</strong></p></div></details>
+<!--/aide--><h2 id="à-retenir">7. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>PRTG : commercial, serveur sous Windows, découverte, licence par capteurs (100 gratuits).</li>

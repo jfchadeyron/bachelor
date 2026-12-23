@@ -226,7 +226,53 @@
 <li><strong>Les secrets</strong> (mots de passe de base, clés) ne s’écrivent jamais en clair dans les variables : Ansible Vault, séance 7.</li>
 <li><strong>La clé SSH du poste de contrôle</strong> ouvre tous les serveurs : elle reste sur ce poste, avec des droits <code>600</code>, et le pare-feu des serveurs n’accepte SSH que depuis lui.</li>
 </ul>
-<h2 id="à-retenir">9. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-idempotent-ou-pas">Exercice guidé : idempotent ou pas ?</h3>
+<p>Vous lancez deux fois de suite un playbook qui contient ces quatre tâches. Lesquelles abîment quelque chose, ou mentent, au second passage ?</p>
+<pre><code>A. shell: echo &quot;10.20.N.81 app-01&quot; &gt;&gt; /etc/hosts
+B. lineinfile: path=/etc/hosts line=&quot;10.20.N.81 app-01&quot;
+C. command: /opt/appli/installer.sh
+D. service: name=nginx state=restarted</code></pre>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th></th>
+<th>Au second passage</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>ajoute une <strong>deuxième</strong> ligne identique, puis une troisième…</td>
+<td>abîme</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>la ligne existe : <code>ok</code>, rien n’est fait</td>
+<td>idempotent</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>réinstalle tout, peut-être par-dessus une configuration modifiée</td>
+<td>dangereux</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td><strong>redémarre</strong> nginx à chaque fois, même si rien n’a changé : une coupure par passage</td>
+<td>trompeur</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Les corriger :</strong></p>
+<ul>
+<li>A : utiliser B ;</li>
+<li>C : ajouter <code>creates: /opt/appli/version</code>. La tâche est sautée si ce fichier existe ;</li>
+<li>D : écrire <code>state: started</code>, et confier le redémarrage à un <strong>gestionnaire</strong>, prévenu seulement par la tâche qui modifie la configuration.</li>
+</ul>
+<p>Le test est toujours le même : lancez <strong>deux fois</strong>. Au second passage, tout doit être vert, et <code>changed=0</code>.</p></div></details>
+<!--/aide--><h2 id="à-retenir">9. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Ansible : sans agent, par SSH, modules idempotents, poussé depuis le poste de contrôle.</li>

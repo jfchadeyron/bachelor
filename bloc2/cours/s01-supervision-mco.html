@@ -435,7 +435,18 @@
 </tbody>
 </table></div>
 <p>En entreprise, on clone plutôt des <strong>modèles</strong>, configurés au premier démarrage par <strong>cloud-init</strong>. Ici, vous installez tout vous-même une fois, pour comprendre ce que ces outils automatisent.</p>
-<h2 id="à-retenir">8. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-où-investir-en-premier">Exercice guidé : où investir en premier ?</h3>
+<p>L’intranet dépend de trois éléments, tous nécessaires : le serveur web (99,5 %), la base (99,9 %) et le réseau (99,9 %). La direction peut payer <strong>un</strong> seul doublement. Lequel, et que gagne-t-on par mois ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>La chaîne actuelle, en série</strong> : 0,995 × 0,999 × 0,999 = 0,9930, soit 99,30 %.</li>
+<li><strong>En heures</strong> : 0,70 % de 720 h ≈ <strong>5 h d’arrêt par mois</strong>.</li>
+<li><strong>Le maillon faible</strong> est le serveur web : à lui seul, il pèse 3 h 36.</li>
+<li><strong>Deux serveurs web en parallèle</strong> : l’intranet ne tombe que si les <strong>deux</strong> tombent. 0,005 × 0,005 = 0,000025, donc 99,9975 %.</li>
+<li><strong>La nouvelle chaîne</strong> : 0,999975 × 0,999 × 0,999 = 0,9980, soit 99,80 % ≈ <strong>1 h 27 par mois</strong>.</li>
+</ol>
+<p>Doubler la base à la place n’aurait presque rien changé (99,40 %). On renforce le maillon <strong>le plus faible</strong>, pas le plus cher ni le plus impressionnant.</p></div></details>
+<!--/aide--><h2 id="à-retenir">8. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>MCO = superviser, traiter, maintenir, sauvegarder, reprendre. Maintenances corrective (palliative, curative), préventive (systématique, conditionnelle, prévisionnelle), évolutive.</li>

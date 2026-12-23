@@ -269,7 +269,18 @@
 <li><strong>GitOps</strong> : l’état voulu du cluster est dans un dépôt Git ; un outil (Argo CD, Flux) l’applique. Revenir en arrière, c’est revenir à un commit.</li>
 </ul>
 <p>Pour l’administrateur, cela change le métier : on ne se connecte plus aux serveurs pour modifier, on modifie le code et on laisse la chaîne l’appliquer, de façon tracée et reproductible.</p>
-<h2 id="à-retenir">7. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-combien-de-pods-sur-ce-nœud">Exercice guidé : combien de pods sur ce nœud ?</h3>
+<p>Un nœud offre 2 processeurs et 3 Gio de mémoire aux pods. Chaque pod de l’intranet demande (<code>requests</code>) 250m de processeur et 512Mi de mémoire. Combien de pods peut-il accueillir ? Que se passe-t-il si vous en demandez huit ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>Par le processeur</strong> : 2 processeurs = 2000m. 2000 ÷ 250 = <strong>8</strong> pods.</li>
+<li><strong>Par la mémoire</strong> : 3 Gio = 3072 Mio. 3072 ÷ 512 = <strong>6</strong> pods.</li>
+<li><strong>La réponse est le plus petit des deux</strong> : 6. La mémoire est la ressource limitante.</li>
+<li><strong>Avec <code>replicas: 8</code></strong> : six pods tournent, deux restent <code>Pending</code>. Rien n’est en panne. <code>kubectl describe pod</code> le dit en toutes lettres : <code>Insufficient memory</code>.</li>
+<li><strong>Et pendant une mise à jour ?</strong> Avec six pods, le nœud est plein : aucun pod nouveau ne tient. Kubernetes doit d’abord en arrêter un ancien, et le service tourne à cinq pendant la mise à jour. Pour ne jamais descendre sous six, il faut garder <strong>une place libre</strong>.</li>
+</ol>
+<p><code>requests</code> est une <strong>réservation</strong>, pas une mesure : un pod qui ne fait rien occupe quand même sa place.</p></div></details>
+<!--/aide--><h2 id="à-retenir">7. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Orchestrateur : plusieurs nœuds, recréation automatique, mises à jour progressives, retour arrière, répartition.</li>

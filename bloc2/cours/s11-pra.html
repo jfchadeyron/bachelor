@@ -271,7 +271,21 @@
 </tbody>
 </table></div>
 <p>Chaque exercice se conclut par un <strong>retour d’expérience</strong> : RTO et RPO <strong>réels</strong> comparés aux objectifs, écarts, actions, mise à jour du PRA. Au moins une fois par an, et après chaque changement important.</p>
-<h2 id="à-retenir">9. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-ce-rto-est-il-tenable">Exercice guidé : ce RTO est-il tenable ?</h3>
+<p>La direction exige un RTO d’<strong>une heure</strong> pour l’intranet. Durées mesurées pendant l’essai : annuaire et DNS, 20 min ; base de données, 40 min ; serveur web, 15 min. L’intranet a besoin de la base, qui a besoin du DNS. La décision de lancer le plan prend 10 minutes. Que répondez-vous ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>L’ordre imposé</strong> : DNS, puis base, puis web. Rien ne peut se faire en parallèle sur ce chemin.</li>
+<li><strong>Le calcul</strong> : 10 + 20 + 40 + 15 = <strong>85 minutes</strong>. Le RTO d’une heure n’est pas tenu, et ce n’est pas une question de bonne volonté.</li>
+<li><strong>Où gagner 25 minutes ?</strong> On regarde l’étape la plus longue : la base.
+<ul>
+<li>Une copie de la base tenue à jour ailleurs (réplication) : 40 min deviennent 5. Total : 50 min. <strong>Tenu.</strong></li>
+<li>Un second contrôleur de domaine déjà allumé : 20 min deviennent 0. Total : 65 min. Pas tout à fait.</li>
+</ul></li>
+<li><strong>La réponse à la direction</strong> : « Aujourd’hui, nous savons revenir en 1 h 25, essai à l’appui. Pour une heure, il faut répliquer la base, ce qui coûte … par an. Sinon, le bon engagement est 1 h 30. »</li>
+</ol>
+<p>Annoncer un RTO jamais mesuré n’est pas un engagement, c’est un espoir.</p></div></details>
+<!--/aide--><h2 id="à-retenir">9. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>PCA : continuer (mode dégradé) ; PRA : reprendre. Toute l’entreprise est concernée.</li>

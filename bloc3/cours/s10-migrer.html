@@ -171,7 +171,18 @@
 </tbody>
 </table></div>
 <p>La bascule se fait sur le <strong>point d’entrée</strong> : un enregistrement DNS (avec une durée de vie courte, réduite quelques jours avant), ou un proxy inverse dont on change la destination. La séance 11 conduit la bascule de l’intranet, avec sa recette et son retour arrière.</p>
-<h2 id="à-retenir">6. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-combien-de-temps-dure-la-copie">Exercice guidé : combien de temps dure la copie ?</h3>
+<p>500 Go à envoyer vers le cloud par un lien de 100 Mbit/s, utilisable à 80 %. L’entreprise peut arrêter l’intranet <strong>une heure</strong>, dimanche matin. 2 Go changent chaque jour. Est-ce possible ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>Convertir</strong> : 500 Go = 500 × 8 = 4 000 gigabits.</li>
+<li><strong>Le débit utile</strong> : 80 % de 100 Mbit/s = 0,08 Gbit/s.</li>
+<li><strong>La copie complète</strong> : 4 000 ÷ 0,08 = 50 000 secondes, soit près de <strong>14 heures</strong>. Impossible en une heure.</li>
+<li><strong>Changer de méthode</strong> : copier tout <strong>à l’avance</strong>, service ouvert, puis seulement les différences. Dimanche, il reste environ 2 Go : 16 ÷ 0,08 = <strong>200 secondes</strong>.</li>
+<li><strong>La fenêtre</strong> : 3 min 20 de copie, plus les vérifications et la bascule. L’heure suffit largement.</li>
+</ol>
+<p>La durée de la coupure ne dépend pas de la <strong>taille</strong> des données, mais de ce qui a <strong>changé</strong> depuis la dernière copie. C’est le principe de toutes les migrations réussies.</p></div></details>
+<!--/aide--><h2 id="à-retenir">6. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Trois migrations : machines (disques), applications (images), données (bases, fichiers) ; chacune dans les deux sens.</li>

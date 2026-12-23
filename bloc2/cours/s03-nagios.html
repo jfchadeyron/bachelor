@@ -222,7 +222,54 @@
 </tbody>
 </table></div>
 <p>Ces limites expliquent le succès de Centreon, Icinga, Checkmk, et de Zabbix, qui stocke ses mesures dans une base et se configure par l’interface web (séances 4 et 5).</p>
-<h2 id="à-retenir">7. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-suivre-une-panne-à-la-seconde">Exercice guidé : suivre une panne à la seconde</h3>
+<p>Un service est contrôlé toutes les 2 minutes (<code>check_interval 2</code>), avec <code>retry_interval 1</code> et <code>max_check_attempts 3</code>. Le dernier contrôle, à 10:00:00, était bon. Le service tombe à 10:00:30. À quelle heure part la notification ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Heure</th>
+<th>Ce qui se passe</th>
+<th>État</th>
+<th>Notification ?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10:00:00</td>
+<td>contrôle réussi</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10:00:30</td>
+<td><strong>le service tombe</strong></td>
+<td>Nagios ne le sait pas</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>10:02:00</td>
+<td>1er échec</td>
+<td>CRITICAL, SOFT 1/3</td>
+<td>non</td>
+</tr>
+<tr class="even">
+<td>10:03:00</td>
+<td>2e échec</td>
+<td>CRITICAL, SOFT 2/3</td>
+<td>non</td>
+</tr>
+<tr class="odd">
+<td>10:04:00</td>
+<td>3e échec</td>
+<td>CRITICAL, <strong>HARD</strong> 3/3</td>
+<td><strong>oui</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Réponse : <strong>10:04:00</strong>, soit 3 min 30 après la panne.</p>
+<p>Et si le service était revenu à 10:02:30 ? Le contrôle de 10:03 aurait été bon : retour à OK, personne n’aurait été dérangé. C’est tout l’intérêt de SOFT. À vous : que gagne-t-on, et que perd-on, avec <code>max_check_attempts 1</code> ?</p></div></details>
+<!--/aide--><h2 id="à-retenir">7. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Un ordonnanceur lance des plugins, retient des états, notifie ; configuration en fichiers texte.</li>

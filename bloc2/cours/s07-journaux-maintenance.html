@@ -323,7 +323,17 @@
 <p>La <strong>demande de changement</strong> dit : quoi, pourquoi, sur quoi, quel <strong>impact</strong>, quel <strong>risque</strong>, comment on <strong>teste</strong>, comment on <strong>revient en arrière</strong>, quand (<strong>fenêtre</strong>), qui prévenir. La période de maintenance de Zabbix suspend les notifications ; le snapshot Proxmox est le retour arrière le plus simple (à supprimer une fois le changement validé).</p>
 <h2 id="capacite">9. La capacité</h2>
 <p>La maintenance <strong>prévisionnelle</strong> s’appuie sur les tendances : <code>timeleft(/hôte/clé,période,seuil)</code> donne le temps restant avant le seuil, <code>forecast(/hôte/clé,période,horizon)</code> la valeur prévue. Exemple : <code>timeleft(/srv-lnx-01/vfs.fs.dependent.size[/,pused],1h,100)&lt;1d</code> signale que <code>/</code> sera plein dans moins d’un jour. On commande le disque <strong>avant</strong> d’en avoir besoin.</p>
-<h2 id="à-retenir">10. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-quel-jour-le-disque-sera-t-il-plein">Exercice guidé : quel jour le disque sera-t-il plein ?</h3>
+<p>Un disque de 100 Go contenait 62 Go le 1er mars et 68 Go le 31 mars. Le seuil d’alerte est à 85 %. Quand l’alerte se déclenchera-t-elle ? Quand faut-il <strong>commander</strong> un disque, s’il est livré en trois semaines ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>La pente</strong> : 68 − 62 = 6 Go en 30 jours, soit 0,2 Go par jour.</li>
+<li><strong>Ce qu’il reste avant le seuil</strong> : 85 − 68 = 17 Go.</li>
+<li><strong>Le délai</strong> : 17 ÷ 0,2 = 85 jours après le 31 mars, soit le <strong>24 juin</strong>.</li>
+<li><strong>La commande</strong> : trois semaines avant, le 3 juin au plus tard. Avec une marge raisonnable, <strong>mi-mai</strong>.</li>
+</ol>
+<p><strong>La limite de ce calcul</strong> : il suppose que rien ne change. Une nouvelle application, un journal bavard, et la pente double. On refait donc le calcul chaque mois. C’est ce que <code>timeleft()</code> fait à votre place, en continu.</p></div></details>
+<!--/aide--><h2 id="à-retenir">10. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Centraliser pour corréler, survivre, résister à l’effacement, détecter, conserver.</li>

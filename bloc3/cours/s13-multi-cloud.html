@@ -193,7 +193,60 @@
 </tbody>
 </table></div>
 <p>Démarche : classer les données (publiques, internes, personnelles, sensibles), choisir le niveau d’hébergement par classe, préférer des formats et services standards, prévoir contractuellement la restitution des données, et documenter le choix.</p>
-<h2 id="à-retenir">5. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-ce-qui-vous-retient-vraiment">Exercice guidé : ce qui vous retient vraiment</h3>
+<p>Pour chaque brique de l’intranet, dites s’il est facile de partir chez un autre fournisseur, et pourquoi : l’image de conteneur, la base MariaDB gérée, les documents dans S3, les politiques IAM, le code OpenTofu, les alarmes CloudWatch.</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Brique</th>
+<th>Format</th>
+<th>Partir est…</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Image de conteneur</td>
+<td>standard ouvert (OCI)</td>
+<td>facile</td>
+<td>tourne partout, même chez vous</td>
+</tr>
+<tr class="even">
+<td>Base MariaDB gérée</td>
+<td>logiciel libre</td>
+<td>facile</td>
+<td>un export SQL, un import ; prévoir la coupure</td>
+</tr>
+<tr class="odd">
+<td>Documents S3</td>
+<td>fichiers ordinaires</td>
+<td>facile, mais long</td>
+<td>une simple copie ; regardez le volume et le trafic sortant</td>
+</tr>
+<tr class="even">
+<td>Politiques IAM</td>
+<td>propre à AWS</td>
+<td><strong>à réécrire</strong></td>
+<td>l’idée se garde (qui a le droit de quoi), pas le texte</td>
+</tr>
+<tr class="odd">
+<td>Code OpenTofu</td>
+<td>langage commun, ressources propres</td>
+<td><strong>à réécrire en grande partie</strong></td>
+<td><code>aws_vpc</code> n’existe pas chez les autres</td>
+</tr>
+<tr class="even">
+<td>Alarmes CloudWatch</td>
+<td>propre à AWS</td>
+<td><strong>à refaire</strong></td>
+<td>les seuils et les raisons se gardent, s’ils sont <strong>écrits</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La conclusion à en tirer</strong> : les <strong>données</strong> partent facilement, c’est l’<strong>exploitation</strong> qui retient. D’où deux habitudes qui coûtent peu : choisir des formats ouverts pour les données et l’application, et documenter l’intention (« qui peut faire quoi, et pourquoi ») en dehors du code propre au fournisseur.</p></div></details>
+<!--/aide--><h2 id="à-retenir">5. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Hiérarchies : compte (AWS), abonnement et groupe de ressources (Azure), projet (Google Cloud) ; VPC mondial chez Google.</li>

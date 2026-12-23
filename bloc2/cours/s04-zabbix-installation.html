@@ -332,7 +332,17 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="à-retenir">9. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-quelle-taille-pour-la-base">Exercice guidé : quelle taille pour la base ?</h3>
+<p>Vous supervisez 40 machines, avec 80 éléments chacune, relevés toutes les minutes. Vous gardez l’historique détaillé 14 jours. Quelle place prévoir ? (Comptez environ 90 octets par valeur.)</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>Valeurs par seconde</strong> : 40 × 80 ÷ 60 ≈ <strong>53</strong>. C’est la mesure de la charge d’un serveur Zabbix.</li>
+<li><strong>Valeurs par jour</strong> : 53,3 × 86 400 ≈ 4,6 millions.</li>
+<li><strong>Octets par jour</strong> : 4,6 millions × 90 ≈ 415 Mo.</li>
+<li><strong>Sur 14 jours</strong> : 415 Mo × 14 ≈ <strong>5,8 Go</strong>, plus les tendances et les événements. Prévoyez 10 Go.</li>
+</ol>
+<p><strong>Ce que l’on règle pour réduire</strong> : relever l’espace disque toutes les 5 minutes plutôt que chaque minute divise ces valeurs-là par cinq, sans rien perdre d’utile. Personne n’a besoin de connaître la place libre à la minute près. L’état d’un service, si.</p></div></details>
+<!--/aide--><h2 id="à-retenir">9. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Serveur, base (configuration <strong>et</strong> mesures), interface PHP, agents, proxys.</li>

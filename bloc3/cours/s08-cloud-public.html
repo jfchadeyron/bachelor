@@ -294,7 +294,53 @@
 <div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Dans ce bloc : un cloud émulé</strong></p>
 <p>Un compte AWS, Azure ou Google demande une carte bancaire. Nous utilisons <strong>Floci</strong>, un émulateur libre qui répond aux mêmes API sur le poste de contrôle : la ligne de commande et OpenTofu s’en servent comme du vrai cloud, en changeant seulement l’adresse d’accès. Ce qu’il ne fait pas : console web, application réelle des droits IAM (ils sont simulés), facturation. Les prix se calculent avec le simulateur officiel.</p>
 </div></div>
-<h2 id="à-retenir">7. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-cette-demande-est-elle-autorisée">Exercice guidé : cette demande est-elle autorisée ?</h3>
+<p>Julie est dans deux groupes. Le groupe <em>Développeurs</em> a : <code>Allow s3:*</code> sur le seau <code>hexalog-essais</code>. Le groupe <em>Stagiaires</em> a : <code>Deny s3:DeleteObject</code> sur <code>*</code>. Que peut faire Julie ?</p>
+<ol type="1">
+<li>Lire un fichier de <code>hexalog-essais</code> ; 2. en supprimer un ; 3. lire un fichier de <code>hexalog-documents</code> ; 4. supprimer le seau <code>hexalog-essais</code> lui-même.</li>
+</ol>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><p>Pour chaque demande, dans cet ordre : un <strong>Deny</strong> ? sinon un <strong>Allow</strong> ? sinon, non.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Demande</th>
+<th>Deny ?</th>
+<th>Allow ?</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. lire dans <em>essais</em></td>
+<td>non</td>
+<td>oui (<code>s3:*</code>)</td>
+<td><strong>autorisé</strong></td>
+</tr>
+<tr class="even">
+<td>2. supprimer un fichier</td>
+<td><strong>oui</strong></td>
+<td>on ne regarde même pas</td>
+<td><strong>refusé</strong> (explicite)</td>
+</tr>
+<tr class="odd">
+<td>3. lire dans <em>documents</em></td>
+<td>non</td>
+<td>non, autre seau</td>
+<td><strong>refusé</strong> (implicite)</td>
+</tr>
+<tr class="even">
+<td>4. supprimer le seau</td>
+<td>non : <code>DeleteObject</code> ne parle que des <strong>fichiers</strong></td>
+<td>oui, <code>s3:*</code> contient <code>DeleteBucket</code></td>
+<td><strong>autorisé !</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>La quatrième ligne est la leçon : l’interdiction semblait protéger de toute suppression. Il manquait <code>s3:DeleteBucket</code>. (AWS refuse de supprimer un seau encore plein, mais ce n’est pas une politique de sécurité.)</p>
+<p>C’est pour cela que l’on <strong>simule</strong> une politique avant de la donner, avec les actions auxquelles on n’avait pas pensé.</p></div></details>
+<!--/aide--><h2 id="à-retenir">7. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Région (localisation, RGPD, prix) et zones de disponibilité (haute disponibilité : au moins deux).</li>

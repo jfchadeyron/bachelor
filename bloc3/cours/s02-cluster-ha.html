@@ -244,7 +244,18 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="à-retenir">9. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-deux-salles-quatre-serveurs">Exercice guidé : deux salles, quatre serveurs</h3>
+<p>Une entreprise met deux nœuds dans la salle A et deux dans la salle B, « pour la sécurité ». Un samedi, le câble entre les deux salles est coupé. Que se passe-t-il ? Comment l’éviter sans acheter de serveur ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>Compter les votes</strong> : 4 votes, majorité à <strong>3</strong>.</li>
+<li><strong>Après la coupure</strong> : la salle A a 2 votes, la salle B aussi. Personne n’atteint 3.</li>
+<li><strong>Conséquence</strong> : les <strong>deux</strong> salles se figent. Aucun serveur n’est en panne, et pourtant plus rien ne peut être démarré ni modifié. Avec la haute disponibilité, les nœuds redémarrent même de force.</li>
+<li><strong>La solution</strong> : un cinquième vote, dans un <strong>troisième</strong> endroit (un QDevice sur une petite machine, dans les bureaux ou dans une agence). Majorité à 3 sur 5. La salle qui voit encore le QDevice a 3 votes et continue.</li>
+<li><strong>Le piège</strong> : mettre le QDevice dans la salle A. Si la salle A brûle, la salle B retombe à 2 sur 5.</li>
+</ol>
+<p>Avant de dessiner un cluster, demandez : « si je coupe <strong>ici</strong>, qui a la majorité ? »</p></div></details>
+<!--/aide--><h2 id="à-retenir">9. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Corosync : les battements de cœur ; quorum = majorité des votes ; nombre impair (3, 5) ; deux nœuds + QDevice.</li>

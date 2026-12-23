@@ -191,7 +191,19 @@
 </tbody>
 </table></div>
 <p>Les deux se combinent : images de base reconstruites régulièrement, configuration fine par Ansible. Dans tous les cas, <strong>les données</strong> (base, fichiers) se sauvegardent et se restaurent à part : reconstruire un serveur ne reconstruit pas son contenu.</p>
-<h2 id="à-retenir">7. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-quelle-valeur-gagne">Exercice guidé : quelle valeur gagne ?</h3>
+<p>La version de PHP est définie à quatre endroits : <code>defaults/main.yml</code> du rôle (8.4), <code>group_vars/all</code> (8.3), <code>host_vars/app-01</code> (8.2), et l’on lance <code>ansible-playbook site.yml -e php_version=8.5</code>. Quelle version sur <code>app-01</code> ? Sur <code>app-03</code>, sans <code>-e</code> ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>La règle, du plus faible au plus fort</strong> : valeurs par défaut du rôle, puis tous les serveurs, puis un groupe, puis <strong>un</strong> serveur, et enfin <code>-e</code> sur la ligne de commande.</li>
+<li><strong><code>app-01</code>, avec <code>-e</code></strong> : 8.5. <code>-e</code> l’emporte sur tout.</li>
+<li><strong><code>app-03</code>, sans <code>-e</code></strong> : pas de fichier <code>host_vars</code> pour lui. C’est <code>group_vars/all</code> qui gagne : 8.3.</li>
+<li><strong><code>app-01</code>, sans <code>-e</code></strong> : 8.2.</li>
+</ol>
+<p><strong>Moyen de retenir</strong> : plus c’est <strong>précis</strong>, plus c’est fort. Un réglage pour une seule machine l’emporte sur un réglage pour toutes.</p>
+<p><strong>Pour vérifier au lieu de deviner</strong> : <code>ansible app-01 -m debug -a "var=php_version"</code>. Attention, cette commande ne lit pas les valeurs par défaut du rôle, seulement l’inventaire.</p>
+<p>Et une question de fond : si une même valeur est définie à quatre endroits, le vrai problème est qu’il y en a trois de trop.</p></div></details>
+<!--/aide--><h2 id="à-retenir">7. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Rôle : <code>defaults</code>, <code>tasks</code>, <code>handlers</code>, <code>templates</code>, <code>files</code> ; le playbook associe rôles et groupes.</li>

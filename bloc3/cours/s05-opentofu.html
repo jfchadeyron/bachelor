@@ -255,7 +255,24 @@ Plan: 0 to add, 1 to change, 0 to destroy.</code></pre></div>
 <li><strong>Revue</strong> de chaque changement (plan joint à la demande de fusion), et <strong>analyse</strong> automatique du code (Trivy, Checkov) qui signale les erreurs classiques : port d’administration ouvert à Internet, stockage public, disque non chiffré.</li>
 <li>Le paramètre <code>insecure = true</code> accepte le certificat autosigné du cluster : acceptable dans le lab, à remplacer en production par un certificat signé par une autorité reconnue par le poste.</li>
 </ul>
-<h2 id="à-retenir">8. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-un-simple-changement-de-nom">Exercice guidé : un simple changement de nom</h3>
+<p>Pour plus de clarté, un collègue renomme la ressource <code>"vm" "app"</code> en <code>"vm" "serveur"</code> dans le code, sans rien changer d’autre. Il s’attend à un plan vide. Le plan annonce : <code>Plan: 2 to add, 0 to change, 2 to destroy</code>. Pourquoi ? Que faire ?</p>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>Ce qu’OpenTofu voit</strong> : l’état contient <code>vm.app["app-01"]</code> et <code>vm.app["app-02"]</code>. Le code contient <code>vm.serveur[…]</code>. Pour lui, deux ressources ont disparu, et deux nouvelles sont apparues. Il ne devine pas que ce sont les mêmes.</li>
+<li><strong>Ce qui arriverait</strong> : les deux VM seraient <strong>détruites</strong>, avec leurs données, puis recréées vides.</li>
+<li><strong>Ce qui a sauvé la situation</strong> : il a lu la dernière ligne du plan avant de taper <code>yes</code>.</li>
+<li><strong>La solution</strong> : le dire à OpenTofu, dans le code.</li>
+</ol>
+<pre><code>moved {
+  from = proxmox_virtual_environment_vm.app
+  to   = proxmox_virtual_environment_vm.serveur
+}</code></pre>
+<ol start="5" type="1">
+<li><strong>La preuve</strong> : le plan suivant annonce <code>0 to add, 0 to change, 0 to destroy</code>, et deux lignes <code>has moved to</code>.</li>
+</ol>
+<p>Le nom d’une ressource n’est pas une étiquette pour les humains : c’est son <strong>identité</strong> dans l’état.</p></div></details>
+<!--/aide--><h2 id="à-retenir">8. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>IaC : reproductible, versionné, relu, documenté ; reconstruire en une commande.</li>

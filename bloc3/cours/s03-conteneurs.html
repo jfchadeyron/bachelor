@@ -289,7 +289,22 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="à-retenir">7. À retenir</h2>
+<!--aide--><h3 id="exercice-guidé-deux-dockerfile-une-même-application">Exercice guidé : deux Dockerfile, une même application</h3>
+<p>Ces deux fichiers donnent la même application. L’équipe la reconstruit vingt fois par jour, en ne changeant que le code PHP. Lequel choisir ?</p>
+<pre><code># A                                        # B
+FROM php:8.4-apache                        FROM php:8.4-apache
+COPY app/ /var/www/html/                   RUN docker-php-ext-install mysqli
+RUN docker-php-ext-install mysqli          COPY app/ /var/www/html/</code></pre>
+<p>Cherchez d’abord sur papier, cinq minutes. Ouvrez la correction ensuite.</p>
+<details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La démarche, étape par étape</summary><div class="corps"><ol type="1">
+<li><strong>La règle du cache</strong> : dès qu’une instruction change, elle est refaite, <strong>et toutes celles d’en dessous aussi</strong>.</li>
+<li><strong>Fichier A</strong> : le code change, donc <code>COPY</code> est refait, donc l’extension <code>mysqli</code> est recompilée. Jusqu’à une minute selon la machine, à chaque fois.</li>
+<li><strong>Fichier B</strong> : <code>mysqli</code> est au-dessus de ce qui change. Docker affiche <code>CACHED</code> et ne refait que la copie. Moins de deux secondes.</li>
+<li><strong>Sur une journée</strong> : jusqu’à 20 minutes d’attente, contre 40 secondes.</li>
+<li><strong>Et à l’envoi</strong> : le registre possède déjà les couches du haut. Avec B, <code>docker push</code> n’envoie que le code, quelques kilo-octets.</li>
+</ol>
+<p>La règle à retenir : <strong>du plus stable, en haut, au plus changeant, en bas</strong>.</p></div></details>
+<!--/aide--><h2 id="à-retenir">7. À retenir</h2>
 <div class="callout check"><div class="callout-body"><p class="callout-titre"><strong>Points clés</strong></p>
 <ul>
 <li>Conteneur = processus isolé (namespaces, cgroups), noyau partagé ; VM = système complet. On combine les deux.</li>
