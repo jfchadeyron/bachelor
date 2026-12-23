@@ -112,7 +112,45 @@
 <span id="cb1-15"><a aria-hidden="true" href="#cb1-15" tabindex="-1"></a><span class="fu">## 11. Risques et retour arrière</span></span>
 <span id="cb1-16"><a aria-hidden="true" href="#cb1-16" tabindex="-1"></a><span class="fu">## 12. Recommandation</span></span></code></pre></div></div>
 <p>Dans la section 2, un tableau : <strong>identifiant</strong> (<code>EX-01</code>…), <strong>exigence</strong>, <strong>type</strong> (fonctionnelle, disponibilité, continuité, sécurité, réglementaire, coût, exploitation), <strong>critère de vérification</strong>. Chaque phrase du message de la direction doit donner au moins une exigence vérifiable. Traduisez notamment « une panne d’une journée n’est plus acceptable » et « pas plus d’une heure de saisies perdues » en RTO et RPO.</p>
-<h2 id="partie-b.-lexistant-20-min">Partie B. L’existant (20 min)</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>Transformer une phrase en exigence, sur un autre cas</summary><div class="corps"><p>La direction d’une clinique vétérinaire écrit : « <em>Les ordonnances doivent toujours être disponibles pendant les consultations.</em> »</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Id</th>
+<th>Exigence</th>
+<th>Type</th>
+<th>Critère de vérification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EX-01</td>
+<td>Le logiciel d’ordonnances est disponible du lundi au samedi de 8 h à 19 h</td>
+<td>disponibilité</td>
+<td>moins de 1 h d’arrêt par mois dans cette plage, mesurée par la supervision</td>
+</tr>
+<tr class="even">
+<td>EX-02</td>
+<td>Après une panne, le service revient en moins de 30 minutes</td>
+<td>continuité (<strong>RTO</strong>)</td>
+<td>essai de reprise chronométré, deux fois par an</td>
+</tr>
+<tr class="odd">
+<td>EX-03</td>
+<td>Aucune ordonnance validée depuis plus de 15 minutes n’est perdue</td>
+<td>continuité (<strong>RPO</strong>)</td>
+<td>essai de restauration : âge de la dernière donnée retrouvée</td>
+</tr>
+</tbody>
+</table></div>
+<p>« Toujours » n’est pas vérifiable. « Moins d’une heure par mois, mesurée par la supervision » l’est. <strong>Le test :</strong> si deux personnes honnêtes peuvent être en désaccord sur « c’est respecté ou non », le critère n’est pas assez précis.</p></div></details>
+<details class="volet comprendre"><summary><span class="genre">Comprendre</span>RTO et RPO sur une ligne de temps</summary><div class="corps"><pre><code>      dernière sauvegarde            panne                 service rétabli
+ ───────────●─────────────────────────✖──────────────────────────●──────────▶
+            │◀──── données perdues ───▶│◀──── durée d&#39;arrêt ─────▶│
+                      RPO                         RTO</code></pre>
+<p>Le <strong>RPO</strong> regarde en arrière et se règle avec la <strong>fréquence des sauvegardes</strong>. Le <strong>RTO</strong> regarde en avant et se règle avec la <strong>façon de reconstruire</strong>. On peut être excellent sur l’un et mauvais sur l’autre.</p></div></details>
+<!--/aide--><h2 id="partie-b.-lexistant-20-min">Partie B. L’existant (20 min)</h2>
 <p>Section 3 : décrivez l’intranet actuel à partir de ce que vous savez du BLOC 2 et de vos mesures :</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-t</span> sysadmin@10.20.N.20 <span class="st">"hostnamectl | grep -E 'Operating|Kernel' ; nproc ; free -h | grep Mem ; df -h / | tail -1"</span></span>
 <span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-t</span> sysadmin@10.20.N.20 <span class="st">"sudo du -sh /var/lib/mysql /var/www/intranet"</span></span></code></pre></div></div>
@@ -125,7 +163,46 @@
 <li><strong>Replatform</strong> : l’image de conteneur du TP 3 sur ECS, la base sur RDS, les documents sur S3, un répartiteur de charge, deux zones.</li>
 </ol>
 <p>Puis une grille de critères <strong>pondérés</strong> (poids fixés d’après le message de la direction, et justifiés), notes de 1 à 5 justifiées en une phrase, total pondéré. Mentionnez au moins une solution <strong>repurchase</strong> (un logiciel du marché en SaaS) et dites pourquoi vous l’écartez ou non.</p>
-<h2 id="partie-d.-le-coût-total-de-possession-40-min">Partie D. Le coût total de possession (40 min)</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>Une grille pondérée, sur un autre sujet : choisir un véhicule de livraison</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Critère</th>
+<th>Poids</th>
+<th>Utilitaire diesel</th>
+<th>Utilitaire électrique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Autonomie (tournées de 220 km)</td>
+<td>40 %</td>
+<td>5 (900 km)</td>
+<td>3 (300 km, suffisant l’été, juste l’hiver)</td>
+</tr>
+<tr class="even">
+<td>Coût sur 4 ans</td>
+<td>35 %</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Accès au centre-ville</td>
+<td>25 %</td>
+<td>1 (interdit en 2028)</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td>100 %</td>
+<td><strong>3,30</strong></td>
+<td><strong>3,85</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Le calcul : 0,40 × 5 + 0,35 × 3 + 0,25 × 1 = 3,30.</p>
+<p><strong>L’étape que presque tout le monde oublie :</strong> changer les poids pour voir si le résultat tient. Avec 60 % pour l’autonomie, 25 % pour le coût et 15 % pour l’accès, le diesel repasse devant (3,90 contre 3,55). Le choix dépend donc de l’importance de l’autonomie, et il faut <strong>le dire</strong>.</p></div></details>
+<!--/aide--><h2 id="partie-d.-le-coût-total-de-possession-40-min">Partie D. Le coût total de possession (40 min)</h2>
 <p>Section 5 : calculez le TCO <strong>sur 3 ans</strong> de la solution sur site et de la solution que vous recommandez dans le cloud, poste par poste, avec les hypothèses ci-dessus et votre estimation du TP 8. Détaillez les calculs (par exemple l’électricité : 0,180 kW × 24 h × 365 j × 0,25 €). Une petite feuille de calcul ou ce script vous évitent les erreurs :</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/docs/tco.py</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co"># Coût total de possession sur 3 ans : complétez les valeurs du cloud</span></span>
 <span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a>ANS <span class="op">=</span> <span class="dv">3</span></span>
@@ -148,7 +225,10 @@
 <span id="cb3-19"><a aria-hidden="true" href="#cb3-19" tabindex="-1"></a>    <span class="cf">for</span> poste, montant <span class="kw">in</span> postes.items():</span>
 <span id="cb3-20"><a aria-hidden="true" href="#cb3-20" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>poste<span class="sc">:22}</span><span class="ss"> </span><span class="sc">{</span>montant<span class="sc">:9.0f}</span><span class="ss"> €"</span>)</span>
 <span id="cb3-21"><a aria-hidden="true" href="#cb3-21" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span><span class="st">'TOTAL sur 3 ans'</span><span class="sc">:22}</span><span class="ss"> </span><span class="sc">{</span><span class="bu">sum</span>(postes.values())<span class="sc">:9.0f}</span><span class="ss"> €"</span>)</span></code></pre></div></div>
-<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/docs <span class="kw">&amp;&amp;</span> <span class="fu">nano</span> tco.py <span class="kw">&amp;&amp;</span> <span class="ex">python3</span> tco.py</span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/docs <span class="kw">&amp;&amp;</span> <span class="fu">nano</span> tco.py <span class="kw">&amp;&amp;</span> <span class="ex">python3</span> tco.py</span></code></pre></div></div><!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Le seuil de rentabilité, sans tâtonner</summary><div class="corps"><p>À partir de quel abonnement mensuel le cloud devient-il plus cher ? Les autres coûts du cloud sont fixes :</p>
+<p>seuil = (total sur site − administration cloud − projet de migration) ÷ 36 mois</p>
+<p>Calculez-le <strong>avant</strong> de regarder votre estimation. Vous saurez alors si votre conclusion est solide (l’abonnement est très loin du seuil) ou fragile (il en est proche : une petite erreur d’hypothèse change tout).</p></div></details>
+<!--/aide-->
 <p>Commentez : laquelle coûte le moins ? À partir de quel abonnement mensuel le cloud devient-il plus cher ? Qu’est-ce que le TCO ne mesure pas (disponibilité, risque) ?</p>
 <h2 id="partie-e.-architecture-sécurité-continuité-environnement-40-min">Partie E. Architecture, sécurité, continuité, environnement (40 min)</h2>
 <ol type="1">
@@ -163,12 +243,54 @@
 <li>Section 11 : au moins cinq risques (technique, sécurité, coût, humain, fournisseur), chacun avec sa probabilité, son impact et sa parade. Décrivez le <strong>plan de retour arrière</strong> : à quel signal on l’enclenche, combien de temps il prend, ce qu’on perd.</li>
 <li>Section 12 : votre recommandation en un paragraphe.</li>
 </ol>
-<h2 id="partie-g.-présenter-à-la-direction-15-min-de-préparation">Partie G. Présenter à la direction (15 min de préparation)</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>Un risque bien décrit, un risque mal décrit</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th></th>
+<th>Risque</th>
+<th>Probabilité</th>
+<th>Impact</th>
+<th>Parade</th>
+<th>Signal d’alerte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>✗</td>
+<td>« Problème réseau »</td>
+<td>moyenne</td>
+<td>fort</td>
+<td>« faire attention »</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>✓</td>
+<td>L’agence de Tulle perd sa connexion Internet pendant les heures de travail</td>
+<td>moyenne (2 fois en 2026)</td>
+<td>fort : 8 personnes sans intranet</td>
+<td>secours 4G sur le routeur, essai trimestriel</td>
+<td>la supervision ne voit plus l’agence depuis 2 min</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le bon risque dit <strong>quoi, où, pour qui</strong>, et sa parade peut être vérifiée.</p></div></details>
+<!--/aide--><h2 id="partie-g.-présenter-à-la-direction-15-min-de-préparation">Partie G. Présenter à la direction (15 min de préparation)</h2>
 <p>Préparez 5 diapositives au plus : le problème, la recommandation, le coût comparé, les risques et la parade, la décision attendue. Pas de jargon technique non expliqué : vous parlez à un comité de direction. Les présentations ont lieu en fin de séance ou au début de la séance 10, 5 minutes chacune, suivies de 2 minutes de questions.</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> add docs/dossier-conception.md docs/tco.py</span>
 <span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Dossier de conception de la migration de l'intranet"</span></span></code></pre></div></div>
 <p>Déposez aussi votre support de présentation dans <code>docs/</code> (format PDF).</p>
-<h2 id="vérifications">Vérifications</h2>
+<!--aide--><div class="callout tip"><div class="callout-body"><p class="callout-titre"><strong>Cinq diapositives, cinq phrases</strong></p>
+<p>Avant d’ouvrir le logiciel de présentation, écrivez <strong>une phrase par diapositive</strong>. Lues à la suite, elles doivent former un récit que la direction comprend :</p>
+<ol type="1">
+<li>« Notre serveur arrive en fin de garantie, et une panne comme celle de mars coûte une journée de travail. »</li>
+<li>« Nous recommandons … »</li>
+<li>« Sur trois ans, cela coûte … contre … »</li>
+<li>« Le principal risque est … ; voici comment nous le réduisons. »</li>
+<li>« Nous vous demandons de valider … avant le … »</li>
+</ol>
+<p>Le titre de chaque diapositive <strong>est</strong> cette phrase, pas « Coûts » ou « Risques ».</p></div></div>
+<!--/aide--><h2 id="vérifications">Vérifications</h2>
 <ul class="task-list">
 <li><label><input type="checkbox"/>Toutes les attentes de la direction traduites en exigences vérifiables, dont RTO et RPO chiffrés.</label></li>
 <li><label><input type="checkbox"/>Existant décrit et schématisé ; trois solutions comparées par une grille pondérée justifiée.</label></li>
@@ -185,7 +307,20 @@
 <li>Quel risque vous semble le plus sous-estimé dans les projets de migration vers le cloud ?</li>
 </ol>
 
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Énumérez ce qui doit tomber en panne pour que l’intranet s’arrête une journée. Combien y a-t-il d’éléments en un seul exemplaire ?</li>
+<li>Changez une seule valeur dans <code>tco.py</code>. Pour le RPO : quelle est la fréquence de vos sauvegardes ?</li>
+<li>Pour chaque brique, demandez : sous quel format est-ce que je récupère mes données ? Un autre fournisseur sait-il lire ce format ?</li>
+<li>Il n’y a pas de bonne réponse unique : choisissez-en un, dites pourquoi, et comment on s’en apercevrait à temps.</li>
+</ol></div></details>
+<div class="defi"><div class="titre">Défi : défendre la solution que vous n’avez pas choisie</div><div class="corps"><p>En deux minutes, plaidez pour la solution que votre dossier <strong>écarte</strong>, avec de vrais arguments. Votre binôme joue la direction et doit hésiter.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>aucun argument n’est faux ;</li>
+<li>vous avez trouvé au moins un cas où cette solution serait <strong>meilleure</strong> (taille, budget, contrainte) ;</li>
+<li>ce cas est ajouté à la section 12 de votre dossier : « notre recommandation changerait si… ».</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>traduire une demande en exigences vérifiables et chiffrées <span class="cp"></span></td><td class="niveaux" data-comp="tp09-1" data-cp="CP5">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>comparer trois solutions avec une grille pondérée <span class="cp"></span></td><td class="niveaux" data-comp="tp09-2" data-cp="CP5">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>calculer un coût total de possession sur trois ans <span class="cp"></span></td><td class="niveaux" data-comp="tp09-3" data-cp="CP5">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>défendre une recommandation devant une direction en cinq minutes <span class="cp"></span></td><td class="niveaux" data-comp="tp09-4" data-cp="CP5">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--></article>

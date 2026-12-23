@@ -75,7 +75,14 @@
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="fu">sudo</span> cp azure/tls/floci-az-selfsigned-ca.crt /usr/local/share/ca-certificates/floci-az.crt</span>
 <span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="fu">sudo</span> update-ca-certificates</span>
 <span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="st">"https://localhost:4577/metadata/endpoints?api-version=2022-09-01"</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-r</span> .suffixes.storage</span>
-<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="st">"http://localhost:4588/storage/v1/b?project=floci-local"</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-r</span> .kind</span></code></pre></div></div>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="st">"http://localhost:4588/storage/v1/b?project=floci-local"</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-r</span> .kind</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ curl -s "https://localhost:4577/metadata/endpoints?api-version=2022-09-01" | jq -r .suffixes.storage</span>
+core.windows.net<span class="rep">1</span>
+<span class="cmd">$ curl -s "http://localhost:4588/storage/v1/b?project=floci-local" | jq -r .kind</span>
+storage#buckets</pre></div>
+<div class="legende"><ol type="1">
+<li>Aucune option <code>-k</code> : <code>curl</code> a vérifié le certificat et l’a accepté, parce que vous avez ajouté l’autorité. Réponse vide ? Relancez sans <code>-s</code> pour lire l’erreur.</li>
+</ol></div>
+<!--/aide-->
 <p>Résultat attendu : <code>core.windows.net</code> (sans erreur de certificat), puis <code>storage#buckets</code>.</p>
 <div class="callout warn"><div class="callout-body"><p class="callout-titre"><strong>Ajouter une autorité de confiance n'est pas anodin</strong></p>
 <p>Toute autorité ajoutée peut signer un certificat pour n’importe quel site, que le poste croira authentique. On ne le fait que pour une autorité que l’on contrôle, sur une machine précise, et on la retire quand elle ne sert plus (<code>sudo rm /usr/local/share/ca-certificates/floci-az.crt &amp;&amp; sudo update-ca-certificates --fresh</code>).</p>
@@ -221,7 +228,52 @@ resource "azurerm_mysql_flexible_server" "intranet" {
   sku_name               = "B_Standard_B1ms"
   backup_retention_days  = 7
 }</code></pre></div>
-<h2 id="partie-c.-google-cloud-40-min">Partie C. Google Cloud (40 min)</h2>
+<!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>AWS et Azure : la même idée, rangée autrement</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>AWS (TP 8)</th>
+<th>Azure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dans quoi range-t-on ?</td>
+<td>un compte, des étiquettes</td>
+<td>un <strong>groupe de ressources</strong> : le supprimer supprime tout</td>
+</tr>
+<tr class="even">
+<td>Le sous-réseau est-il lié à une zone ?</td>
+<td>oui</td>
+<td>non, il couvre toute la région</td>
+</tr>
+<tr class="odd">
+<td>Où pose-t-on le pare-feu ?</td>
+<td>sur la ressource (<em>security group</em>)</td>
+<td>sur le sous-réseau <strong>ou</strong> la carte réseau (NSG)</td>
+</tr>
+<tr class="even">
+<td>Règles d’interdiction ?</td>
+<td>non : seulement des autorisations</td>
+<td>oui, avec des <strong>priorités</strong> (la plus petite gagne)</td>
+</tr>
+<tr class="odd">
+<td>Nom du stockage</td>
+<td>unique au monde, tirets permis</td>
+<td>unique au monde, 24 caractères au plus, <strong>ni tiret ni majuscule</strong></td>
+</tr>
+</tbody>
+</table></div></div></details>
+<div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre>Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+sous_reseaux = [
+  "snet-web 10.110.1.0/24",
+  "snet-base 10.110.2.0/24",
+]
+<span class="cmd">$ tofu plan</span>
+No changes. Your infrastructure matches the configuration.</pre></div>
+<div class="legende"><p>Cinq : le groupe de ressources, le NSG, le réseau, le compte de stockage, le conteneur. Les sous-réseaux sont écrits <strong>dans</strong> le réseau : ils ne comptent pas à part.</p></div>
+<!--/aide--><h2 id="partie-c.-google-cloud-40-min">Partie C. Google Cloud (40 min)</h2>
 <p>Sur Google Cloud, tout appartient à un <strong>projet</strong>. Le réseau VPC est <strong>mondial</strong>, ses sous-réseaux régionaux. Les règles de pare-feu sont posées sur le réseau et s’appliquent aux VM qui portent une <strong>étiquette réseau</strong>.</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/gcp/main.tf</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code># L'architecture d'Hexalog sur Google Cloud, émulé par floci-gcp (port 4588)
 terraform {
@@ -313,7 +365,16 @@ output "vm_web" {
 <span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="ex">tofu</span> init <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> fmt <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> validate</span>
 <span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> apply plan.tfplan</span>
 <span id="cb10-4"><a aria-hidden="true" href="#cb10-4" tabindex="-1"></a><span class="ex">tofu</span> plan</span>
-<span id="cb10-5"><a aria-hidden="true" href="#cb10-5" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="st">"http://localhost:4588/compute/v1/projects/floci-local/zones/europe-west9-a/instances"</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-r</span> <span class="st">'.items[] | [.name, .machineType, .status] | @tsv'</span></span></code></pre></div></div>
+<span id="cb10-5"><a aria-hidden="true" href="#cb10-5" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="st">"http://localhost:4588/compute/v1/projects/floci-local/zones/europe-west9-a/instances"</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-r</span> <span class="st">'.items[] | [.name, .machineType, .status] | @tsv'</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre>Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+vm_web = "10.120.1.2"<span class="rep">1</span>
+<span class="cmd">$ curl -s "http://localhost:4588/compute/v1/…/instances" | jq -r '…'</span>
+vm-web-01   …/machineTypes/e2-micro   RUNNING</pre></div>
+<div class="legende"><ol type="1">
+<li>Pourquoi <code>.2</code> et pas <code>.1</code> ? La première adresse est réservée à la passerelle, comme dans votre lab.</li>
+</ol></div>
+<details class="volet comprendre"><summary><span class="genre">Comprendre</span>La particularité de Google Cloud : l’étiquette réseau</summary><div class="corps"><p>La règle <code>autoriser-http-web</code> ne cite ni adresse ni machine. Elle dit : « pour toute VM qui porte l’étiquette <code>web</code> ». Ajoutez <code>tags = ["web"]</code> à une seconde VM, et son port 80 s’ouvre sans toucher au pare-feu. Pratique, et dangereux pour la même raison : <strong>qui peut poser une étiquette peut ouvrir un port</strong>.</p>
+<p>Ne confondez pas <code>tags</code> (réseau, agit sur le pare-feu) et <code>labels</code> (rangement et facturation, sans effet).</p></div></details>
+<!--/aide-->
 <p>Résultat attendu : 5 ressources, une VM <code>vm-web-01</code> à l’adresse <code>10.120.1.2</code>, puis aucun changement.</p>
 <h2 id="partie-d.-comparer-les-trois-clouds-40-min">Partie D. Comparer les trois clouds (40 min)</h2>
 <ol type="1">
@@ -321,7 +382,29 @@ output "vm_web" {
 <li>Comptez les lignes de code de chaque version (<code>wc -l ~/hexalog/aws/reseau.tf ~/hexalog/azure/main.tf ~/hexalog/gcp/main.tf</code>). Qu’est-ce qui a été réutilisable tel quel d’un cloud à l’autre ? Qu’a-t-il fallu réécrire ?</li>
 <li>Sur votre PC, estimez le coût mensuel de l’architecture du TP 8 (2 petits conteneurs ou 1 petite VM, une base MySQL gérée de petite taille, 10 Go de stockage objet, 10 Go de trafic sortant) avec le <a href="https://azure.microsoft.com/fr-fr/pricing/calculator/" rel="noopener" target="_blank">simulateur de prix d’Azure</a> (région France Centre) et celui de <a href="https://cloud.google.com/products/calculator" rel="noopener" target="_blank">Google Cloud</a> (région europe-west9, Paris). Comparez avec votre estimation AWS, en précisant les hypothèses : des écarts de quelques euros ne doivent pas décider seuls.</li>
 </ol>
-<h2 id="partie-e.-souveraineté-la-note-à-la-direction-45-min">Partie E. Souveraineté : la note à la direction (45 min)</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>Une ligne de tableau qui apprend quelque chose</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>AWS</th>
+<th>Azure</th>
+<th>Google Cloud</th>
+<th>Ce qui diffère vraiment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Filtrage</td>
+<td><code>aws_security_group</code></td>
+<td><code>azurerm_network_security_group</code></td>
+<td><code>google_compute_firewall</code></td>
+<td>AWS filtre à la ressource, Azure au sous-réseau, Google par étiquette. Une règle « tout refuser sauf » ne s’écrit pas pareil : le code n’est <strong>pas</strong> réutilisable, l’intention si</td>
+</tr>
+</tbody>
+</table></div>
+<p>La dernière colonne est la plus importante. « Même chose avec un autre nom » est rarement vrai.</p></div></details>
+<!--/aide--><h2 id="partie-e.-souveraineté-la-note-à-la-direction-45-min">Partie E. Souveraineté : la note à la direction (45 min)</h2>
 <p>Rédigez <code>~/hexalog/docs/note-souverainete.md</code> (une à deux pages), destinée à la direction, qui répond à ses trois questions :</p>
 <ol type="1">
 <li><strong>Classer les données</strong> de l’intranet : lesquelles sont personnelles (clients, destinataires, adresses), lesquelles sont sensibles pour l’entreprise ? Quelles exigences en découlent (RGPD, durée de conservation, localisation) ?</li>
@@ -329,7 +412,10 @@ output "vm_web" {
 <li><strong>Pouvoir partir</strong> : à partir de votre comparaison et de la séance 12, ce qui rend la sortie facile ou difficile pour Hexalog, et ce que change le règlement européen sur les données (<em>Data Act</em>) pour le changement de fournisseur.</li>
 </ol>
 <p>Terminez par une recommandation argumentée, et ce qu’elle implique (coût, délai, compétences).</p>
-<h2 id="partie-f.-ranger-et-enregistrer-10-min">Partie F. Ranger et enregistrer (10 min)</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>Répondre à une direction, en trois phrases</summary><div class="corps"><p><strong>À éviter :</strong> « Le Cloud Act et la section 702 du FISA permettent un accès extraterritorial, d’où l’intérêt de SecNumCloud 3.2. »</p>
+<p><strong>Mieux :</strong> « Nos données clients peuvent rester à Paris et être tout de même demandées par une autorité étrangère, si l’hébergeur dépend d’une maison mère américaine. Pour un suivi d’expéditions, ce risque est faible et il existe des parades. Pour des données de santé, il serait inacceptable. »</p>
+<p>La règle : une phrase pour le <strong>risque</strong>, une pour <strong>nous</strong>, une pour la <strong>limite</strong> de la réponse. Les noms des lois vont en note de bas de page, avec la date de consultation.</p></div></details>
+<!--/aide--><h2 id="partie-f.-ranger-et-enregistrer-10-min">Partie F. Ranger et enregistrer (10 min)</h2>
 <p>Les ressources émulées d’Azure et de Google Cloud ne serviront plus : détruisez-les, c’est le bon réflexe dans un vrai cloud.</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/azure <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> destroy</span>
 <span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/gcp <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> destroy</span>
@@ -352,7 +438,13 @@ output "vm_web" {
 <li>Quelle part de votre travail des séances 3 à 12 serait réutilisable telle quelle pour migrer l’intranet vers Azure ?</li>
 <li>Une offre qualifiée SecNumCloud coûte en général plus cher. Pour l’intranet d’Hexalog, ce surcoût vous semble-t-il justifié ? Et pour un hôpital ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Que fait Azure d’office, qu’AWS vous demande d’écrire ? Pour la sortie : cherchez « NAT Gateway » dans la version Azure du cours.</li>
+<li>Regardez <code>target_tags</code>. Sur AWS, à quoi attache-t-on un groupe de sécurité ? Sur Azure, à quoi peut-on attacher un NSG, en plus du sous-réseau ?</li>
+<li>Faites deux colonnes, « tel quel » et « à réécrire » : l’image, <code>compose.yaml</code>, les manifestes Kubernetes, les rôles Ansible, les fichiers <code>.tf</code>, l’export SQL.</li>
+<li>Qui serait touché si les données étaient divulguées, et avec quelles conséquences ? La loi impose-t-elle quelque chose dans l’un des deux cas ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -385,7 +477,14 @@ output "vm_web" {
 </tbody>
 </table></div>
 
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : le même changement, trois fois</div><div class="corps"><p>La direction veut ouvrir le port 443 en plus du port 80, et <strong>seulement</strong> depuis l’adresse publique des deux agences (prenez <code>203.0.113.10</code> et <code>203.0.113.20</code>). Faites-le dans les trois codes.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>chaque plan ne modifie <strong>que</strong> le filtrage, rien n’est recréé ;</li>
+<li>vous avez chronométré les trois, et vous savez pourquoi l’un a pris plus de temps ;</li>
+<li>vous complétez votre comparaison avec ce que cet exercice vous a appris.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>retrouver les mêmes services dans AWS, Azure et Google Cloud <span class="cp"></span></td><td class="niveaux" data-comp="tp13-1" data-cp="CP4">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>décrire un réseau dans Azure et dans Google Cloud <span class="cp"></span></td><td class="niveaux" data-comp="tp13-2" data-cp="CP4">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>rédiger une note argumentée sur la souveraineté des données <span class="cp"></span></td><td class="niveaux" data-comp="tp13-3" data-cp="CP5">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--></article>

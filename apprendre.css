@@ -121,3 +121,7 @@ table.grille td { font-size: 0.86rem; }
 
 .volet pre, .defi pre { background: var(--code-fond); border: 1px solid var(--trait); padding: 10px 14px; margin: 8px 0 14px; overflow-x: auto; font-size: 0.86rem; }
 .volet blockquote { margin: 8px 0 14px; }
+
+/* Un bloc de sortie dans un encadré reste un bloc (le style du site met les codes d'encadré en ligne) */
+.callout pre { margin: 8px 0; padding: 8px 12px; overflow-x: auto; background: #fff; border: 1px solid var(--trait, #d0d7de); }
+.callout pre code { white-space: pre !important; overflow-wrap: normal; padding: 0; border: 0; background: none; font-size: .85em; }

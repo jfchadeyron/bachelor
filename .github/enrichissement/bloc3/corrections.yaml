@@ -9,3 +9,110 @@
 - pages: '^tp14'
   motif: '<li><ol start="2" type="a">\s*<li><ol start="2" type="1">\s*<li><ol start="3" type="a">\s*<li></li>\s*</ol></li>\s*</ol></li>\s*</ol></li>'
   par: '<li><strong>Réponse b.</strong> Le texte parle du verrouillage : deux personnes ne peuvent pas appliquer des changements en même temps. La réponse a est vraie en partie (« améliore les performances »), mais ce n’est pas la raison donnée pour l’état <em>distant</em>.</li><li><strong>Réponse c.</strong> « Si la phrase de passe est perdue, l’état ne peut plus être récupéré » : elle se sauvegarde donc ailleurs que l’état.</li>'
+
+# --- Corrections trouvées en exécutant les TP 2 à 8 et 10 à 13 sur une maquette (décembre 2026) ---
+
+# Le fichier de plan contient les variables en clair, jeton et mots de passe compris : il ne doit jamais être versionné
+- pages: '^tp01'
+  cherche: "*.tfvars\n"
+  par: "*.tfvars\n*.tfplan\n"
+- pages: '^tp14'
+  cherche: '"tfstate|\.env$|coffre\.txt|kube/config"'
+  par: '"tfstate|tfplan|\.env$|coffre\.txt|kube/config"'
+
+# Proxmox VE 9 en français : les libellés réels de l'interface
+- pages: '^tp01'
+  cherche: '<strong>Cluster</strong> → <strong>Créer un cluster</strong> : nom'
+  par: '<strong>Grappe de serveurs</strong> (c’est ainsi que l’interface en français nomme le cluster) → <strong>Créer une grappe de serveurs</strong> : nom'
+- pages: '^tp01'
+  cherche: '<strong>Informations de jonction</strong> → <strong>Copier les informations</strong>'
+  par: '<strong>Information de jonction</strong> → <strong>Copier l’information</strong>'
+- pages: '^tp01'
+  cherche: '<strong>Cluster</strong> → <strong>Rejoindre un cluster</strong>'
+  par: '<strong>Grappe de serveurs</strong> → <strong>Rejoindre la grappe de serveurs</strong>'
+- pages: '^tp02'
+  cherche: '<strong>Ajouter</strong> → <strong>NFS</strong> :</p>'
+  par: '<strong>Ajouter</strong> → type <strong>NFS</strong> → <strong>Suivant</strong> :</p>'
+- pages: '^tp02'
+  cherche: '<em>Max. Restart</em> <code>1</code>, <em>Max. Relocate</em> <code>1</code>'
+  par: '<em>Nombre maximum de redémarrages</em> <code>1</code>, <em>Nombre max. de déménagements</em> <code>1</code>'
+- pages: '^tp05'
+  cherche: '<strong>Démarrer au boot</strong>'
+  par: '<strong>Démarrer à l’amorçage</strong>'
+
+# Au premier démarrage, cloud-init met le système à jour (Proxmox écrit package_upgrade: true) et verrouille apt :
+# « Could not get lock /var/lib/apt/lists/lock »
+- pages: '^tp01'
+  cherche: '<span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt <span class="at">-y</span> full-upgrade'
+  par: '<span class="ex">cloud-init</span> status --wait <span class="kw">;</span> <span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt <span class="at">-y</span> full-upgrade'
+- pages: '^tp02'
+  cherche: '"hostname ; df -h / | tail -1"'
+  par: '"hostname ; cloud-init status --wait ; df -h / | tail -1"'
+- pages: '^tp07'
+  motif: '(<span class="fu">timeout</span><span class="kw">:</span><span class="at"> </span><span class="dv">300</span></span>)(?!\n    - name: Premier)'
+  par: |-
+    \1
+        - name: Premier démarrage terminé (cloud-init met à jour le système et verrouille apt)
+          ansible.builtin.command: cloud-init status --wait
+          register: premier_demarrage
+          changed_when: false
+          failed_when: premier_demarrage.rc not in [0, 2]
+
+# TP 3 : « password » trouvait une option de compilation de PHP (--with-password-argon2), jamais « aucun secret » ;
+# « tail -20 » cachait la ligne Total, en tête du rapport de Trivy ; les journaux d'un conteneur sortent aussi sur stderr
+- pages: '^tp03'
+  cherche: '"motdepasse|password"'
+  par: '"motdepasse|mariadb_"'
+- pages: '^tp03'
+  cherche: 'intranet:1.0 <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-20</span>'
+  par: 'intranet:1.0 <span class="op">&gt;</span> /tmp/trivy.txt <span class="kw">;</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">"^(intranet|Total)"</span> /tmp/trivy.txt'
+- pages: '^tp03'
+  cherche: 'logs essai-web <span class="kw">|</span>'
+  par: 'logs essai-web <span class="dv">2</span><span class="op">&gt;&amp;1</span> <span class="kw">|</span>'
+
+# TP 4 : renvois vers des parties qui n'existent pas
+- pages: '^tp04'
+  cherche: 'relancez la boucle de la partie D.2'
+  par: 'relancez la boucle de la partie D'
+- pages: '^tp04'
+  cherche: 'commande <code>sed</code> de la partie B.4'
+  par: 'commande <code>sed</code> de la partie B'
+
+# TP 5 : la VM redémarre (« No route to host » tout de suite après l'apply) ; « tail -3 » montrait une note, pas le décompte
+- pages: '^tp05'
+  cherche: '<span class="fu">ssh</span> sysadmin@10.20.N.82 <span class="st">"free -m | grep Mem ; uptime"</span>'
+  par: '<span class="fu">sleep</span> 45 <span class="kw">;</span> <span class="fu">ssh</span> sysadmin@10.20.N.82 <span class="st">"free -m | grep Mem ; uptime"</span>'
+- pages: '^tp05'
+  motif: '(<span class="ex">tofu</span> plan <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">\|</span> )<span class="fu">tail</span> <span class="at">-3</span>'
+  par: '\1<span class="fu">grep</span> <span class="st">"Plan:"</span>'
+
+# TP 11 : « nginx -t » ne lit que les sites actifs, donc pas les deux fichiers préparés ; et un rechargement prend un instant
+- pages: '^tp11'
+  cherche: '<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span></span>'
+  par: |-
+    <span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a># « nginx -t » seul ne lit que les sites actifs : on essaie chaque nouveau site à part</span>
+    for s in maintenance intranet-cloud ; do
+      printf 'events {}\nhttp { include /etc/nginx/sites-available/%s; }\n' $s &gt; /tmp/essai-$s.conf
+      sudo nginx -t -c /tmp/essai-$s.conf
+    done
+    rm /tmp/essai-*.conf
+- pages: '^tp11'
+  motif: 'systemctl reload nginx(?! &amp;&amp;)(</span>)'
+  par: 'systemctl reload nginx &amp;&amp; sleep 1\1'
+- pages: '^tp11'
+  cherche: 'préparées et validées (<code>nginx -t</code>) avant la fenêtre'
+  par: 'préparées et validées une par une (<code>nginx -t -c</code>) avant la fenêtre'
+
+# TP 12 : l'affichage en tableau de la CLI échoue sur cette requête (« list index out of range ») ;
+# le PATH de cron ne contient pas /usr/local/bin, où l'installeur d'AWS place la commande aws
+- pages: '^tp12'
+  cherche: "<span class=\"st\">'taskDefinition.[revision,executionRoleArn,containerDefinitions[0].secrets]'</span>"
+  par: "<span class=\"st\">'taskDefinition.[revision,executionRoleArn,containerDefinitions[0].secrets]'</span> <span class=\"at\">--output</span> json"
+- pages: '^tp12'
+  motif: '(sur la page de santé de l.intranet</span></span>)(?!\nPATH)'
+  par: "\\1\nPATH=/usr/local/bin:/usr/bin:/bin   # cron ne connaît pas /usr/local/bin, où se trouve la commande aws"
+
+# TP 7 : sur app-01 et app-02, le mot de passe n'est en clair que dans le pool PHP-FPM ; le second endroit est le .env du poste de contrôle
+- pages: '^tp07'
+  cherche: 'apparaît en clair à deux endroits sur les serveurs. Lesquels'
+  par: 'apparaît en clair à deux endroits au moins, poste de contrôle compris. Lesquels'

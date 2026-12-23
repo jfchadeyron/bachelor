@@ -67,14 +67,88 @@
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">--name</span> essai-web <span class="at">-p</span> 8085:80 nginx:1.29</span>
 <span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="ex">docker</span> ps</span>
-<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:8085 <span class="kw">|</span> <span class="fu">head</span> <span class="at">-4</span></span></code></pre></div></div>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:8085 <span class="kw">|</span> <span class="fu">head</span> <span class="at">-4</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ docker ps</span>
+CONTAINER ID   IMAGE        …   STATUS         PORTS                  NAMES
+d7ba223b7199   nginx:1.29   …   Up 2 seconds   0.0.0.0:8085-&gt;80/tcp   essai-web<span class="rep">1</span>
+<span class="cmd">$ curl -s http://localhost:8085 | head -4</span>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;</pre></div>
+<div class="legende"><ol type="1">
+<li>Se lit de gauche à droite : le port 8085 de <strong>la machine</strong> mène au port 80 <strong>du conteneur</strong>.</li>
+</ol></div>
+<details class="volet comprendre"><summary><span class="genre">Comprendre</span><code>docker run -d --name essai-web -p 8085:80 nginx:1.29</code>, mot à mot</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Morceau</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>run</code></td>
+<td>créer un conteneur <strong>et</strong> le démarrer</td>
+</tr>
+<tr class="even">
+<td><code>-d</code></td>
+<td>en arrière-plan (<em>detached</em>) : vous récupérez la main</td>
+</tr>
+<tr class="odd">
+<td><code>--name essai-web</code></td>
+<td>un nom, sinon Docker en invente un</td>
+</tr>
+<tr class="even">
+<td><code>-p 8085:80</code></td>
+<td>port de la machine <strong>:</strong> port du conteneur</td>
+</tr>
+<tr class="odd">
+<td><code>nginx:1.29</code></td>
+<td>l’image et sa version. Sans version, Docker prend <code>latest</code>, qui change sans prévenir</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<!--/aide-->
 <ol start="2" type="1">
 <li>Un conteneur est un processus de l’hôte :</li>
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="fu">ps</span> <span class="at">-ef</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="st">"nginx: master"</span></span>
 <span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="ex">docker</span> exec essai-web cat /etc/os-release <span class="kw">|</span> <span class="fu">head</span> <span class="at">-2</span></span>
 <span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="ex">docker</span> top essai-web</span>
-<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a><span class="ex">docker</span> logs essai-web <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-3</span></span></code></pre></div></div>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a><span class="ex">docker</span> logs essai-web <span class="dv">2</span><span class="op">&gt;&amp;1</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-3</span></span></code></pre></div></div><!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Un conteneur n’est pas une petite VM</summary><div class="corps"><p><code>ps -ef</code> sur <code>ctl-lnx-01</code> montre le processus <code>nginx: master</code> : il tourne <strong>sur votre machine</strong>, avec <strong>votre</strong> noyau. Ce qui est isolé, c’est ce qu’il voit : ses fichiers, ses processus, son réseau. <code>docker exec … cat /etc/os-release</code> montre les fichiers de l’image, pas un second système démarré.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>VM</th>
+<th>Conteneur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Démarre en</td>
+<td>une minute</td>
+<td>une seconde</td>
+</tr>
+<tr class="even">
+<td>Noyau</td>
+<td>le sien</td>
+<td>celui de la machine</td>
+</tr>
+<tr class="odd">
+<td>Contient</td>
+<td>un système entier</td>
+<td>une application et ses bibliothèques</td>
+</tr>
+<tr class="even">
+<td>Isolation</td>
+<td>forte</td>
+<td>plus légère</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<!--/aide-->
 <p>Le processus nginx apparaît dans la liste de l’hôte ; vu de l’intérieur, le conteneur a son propre système de fichiers (une Debian réduite), sa propre liste de processus, ses propres journaux.</p>
 <ol start="3" type="1">
 <li>Jetable : on le détruit, on en recrée un autre identique en une seconde.</li>
@@ -97,7 +171,45 @@
 <span id="cb10-4"><a aria-hidden="true" href="#cb10-4" tabindex="-1"></a><span class="kw">COPY</span> <span class="op">--chown=root:www-data</span> app/ /var/www/html/</span>
 <span id="cb10-5"><a aria-hidden="true" href="#cb10-5" tabindex="-1"></a><span class="kw">RUN</span> <span class="fu">chmod</span> <span class="at">-R</span> o-rwx /var/www/html</span>
 <span id="cb10-6"><a aria-hidden="true" href="#cb10-6" tabindex="-1"></a><span class="kw">HEALTHCHECK</span> <span class="op">--interval=30s</span> <span class="op">--timeout=3s</span> <span class="op">--retries=3</span> \</span>
-<span id="cb10-7"><a aria-hidden="true" href="#cb10-7" tabindex="-1"></a>  <span class="kw">CMD</span> <span class="ex">curl</span> <span class="at">-fs</span> http://localhost/sante.php <span class="kw">||</span> <span class="bu">exit</span> 1</span></code></pre></div></div>
+<span id="cb10-7"><a aria-hidden="true" href="#cb10-7" tabindex="-1"></a>  <span class="kw">CMD</span> <span class="ex">curl</span> <span class="at">-fs</span> http://localhost/sante.php <span class="kw">||</span> <span class="bu">exit</span> 1</span></code></pre></div></div><!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Le Dockerfile, ligne par ligne</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Instruction</th>
+<th>Ce qu’elle fait</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>FROM php:8.4-apache</code></td>
+<td>part d’une image existante</td>
+<td>on ne réinstalle pas PHP et Apache</td>
+</tr>
+<tr class="even">
+<td><code>RUN docker-php-ext-install mysqli</code></td>
+<td>exécute une commande <strong>pendant la construction</strong></td>
+<td>ajoute le module qui parle à MariaDB</td>
+</tr>
+<tr class="odd">
+<td><code>COPY --chown=root:www-data app/ …</code></td>
+<td>copie votre code</td>
+<td>Apache pourra le lire, pas le modifier</td>
+</tr>
+<tr class="even">
+<td><code>RUN chmod -R o-rwx …</code></td>
+<td>retire les droits aux autres</td>
+<td>moindre privilège</td>
+</tr>
+<tr class="odd">
+<td><code>HEALTHCHECK … sante.php</code></td>
+<td>un test répété toutes les 30 s</td>
+<td>Docker saura dire <em>healthy</em> ou <em>unhealthy</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>Chaque ligne crée une <strong>couche</strong>, gardée en cache. Si vous changez seulement le code PHP, Docker reprend au <code>COPY</code> : les lignes du dessus ne sont pas refaites. D’où l’ordre : ce qui change le moins, en haut.</p></div></details>
+<!--/aide-->
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/conteneurs</span>
 <span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a><span class="fu">nano</span> Dockerfile</span>
 <span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> intranet:1.0 .</span>
@@ -108,7 +220,13 @@
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">--name</span> essai-intranet <span class="at">-p</span> 8085:80 intranet:1.0</span>
 <span id="cb12-2"><a aria-hidden="true" href="#cb12-2" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-w</span> <span class="st">" (code %{http_code})\n"</span> http://localhost:8085/sante.php</span>
 <span id="cb12-3"><a aria-hidden="true" href="#cb12-3" tabindex="-1"></a><span class="ex">docker</span> logs essai-intranet <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">|</span> <span class="fu">grep</span> sante <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-1</span></span>
-<span id="cb12-4"><a aria-hidden="true" href="#cb12-4" tabindex="-1"></a><span class="ex">docker</span> rm <span class="at">-f</span> essai-intranet</span></code></pre></div></div>
+<span id="cb12-4"><a aria-hidden="true" href="#cb12-4" tabindex="-1"></a><span class="ex">docker</span> rm <span class="at">-f</span> essai-intranet</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ curl -s -w " (code %{http_code})\n" http://localhost:8085/sante.php</span>
+BASE-KO
+ (code 500)<span class="rep">1</span></pre></div>
+<div class="legende"><ol type="1">
+<li>C’est le résultat <strong>attendu</strong> : l’application tourne, mais personne ne lui a donné de base de données.</li>
+</ol></div>
+<!--/aide-->
 <p>Résultat attendu : <code>BASE-KO (code 500)</code> : l’application tourne, mais elle n’a pas de base. C’est voulu : l’image ne contient <strong>aucune</strong> configuration propre à un environnement.</p>
 <h2 id="partie-e.-lapplication-complète-avec-compose-40-min">Partie E. L’application complète avec Compose (40 min)</h2>
 <ol type="1">
@@ -157,11 +275,23 @@
 <span id="cb14-34"><a aria-hidden="true" href="#cb14-34" tabindex="-1"></a><span class="at">        </span><span class="fu">condition</span><span class="kw">:</span><span class="at"> service_healthy</span></span>
 <span id="cb14-35"><a aria-hidden="true" href="#cb14-35" tabindex="-1"></a></span>
 <span id="cb14-36"><a aria-hidden="true" href="#cb14-36" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
-<span id="cb14-37"><a aria-hidden="true" href="#cb14-37" tabindex="-1"></a><span class="at">  </span><span class="fu">donnees</span><span class="kw">:</span></span></code></pre></div></div>
+<span id="cb14-37"><a aria-hidden="true" href="#cb14-37" tabindex="-1"></a><span class="at">  </span><span class="fu">donnees</span><span class="kw">:</span></span></code></pre></div></div><!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Comment <code>web</code> trouve-t-il <code>base</code> ?</summary><div class="corps"><p>Compose crée un réseau privé pour les deux conteneurs, avec un petit serveur DNS. Chaque <strong>nom de service</strong> y devient un nom de machine. <code>DB_HOTE: base</code> suffit donc : l’adresse peut changer à chaque démarrage, le nom reste.</p>
+<p>Et <code>${DB_MOTDEPASSE}</code> ? Compose le lit dans le fichier <code>.env</code> du même dossier. Le <code>compose.yaml</code> va dans Git, le <code>.env</code> jamais.</p></div></details>
+<!--/aide-->
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a><span class="fu">nano</span> compose.yaml</span>
 <span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">-d</span></span>
 <span id="cb15-3"><a aria-hidden="true" href="#cb15-3" tabindex="-1"></a><span class="ex">docker</span> compose ps</span>
-<span id="cb15-4"><a aria-hidden="true" href="#cb15-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:8080/sante.php</span></code></pre></div></div>
+<span id="cb15-4"><a aria-hidden="true" href="#cb15-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:8080/sante.php</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ docker compose ps</span>
+NAME                IMAGE          …   STATUS                    PORTS
+conteneurs-base-1   mariadb:11     …   Up 2 minutes (healthy)    3306/tcp<span class="rep">1</span>
+conteneurs-web-1    intranet:1.0   …   Up 2 minutes (healthy)    0.0.0.0:8080-&gt;80/tcp
+<span class="cmd">$ curl -s http://localhost:8080/sante.php</span>
+BASE-OK expeditions=8<span class="rep">2</span></pre></div>
+<div class="legende"><ol type="1">
+<li>La base n’a <strong>pas</strong> de flèche <code>-&gt;</code> : elle n’est joignable que par <code>web</code>, pas depuis la machine. C’est voulu.</li>
+<li>Les huit expéditions de départ, celles de <code>schema.sql</code>.</li>
+</ol></div>
+<!--/aide-->
 <p>Résultat attendu : les deux conteneurs <code>healthy</code> au bout d’une minute, et <code>BASE-OK expeditions=8</code> (les données de départ de <code>schema.sql</code>, chargées au premier démarrage de la base). Sur votre PC, avec la fenêtre <code>ssh ctl-lnx-01</code> ouverte : <code>http://localhost:8080</code>.</p>
 <ol start="3" type="1">
 <li>Les données survivent aux conteneurs, pas aux volumes :</li>
@@ -170,7 +300,38 @@
 <span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a>  <span class="at">-e</span> <span class="st">"INSERT INTO expeditions (reference, client, destination, statut, date_prevue) VALUES ('EXP-27-0100','Essai Compose','Brive','à planifier',CURDATE());"</span></span>
 <span id="cb16-3"><a aria-hidden="true" href="#cb16-3" tabindex="-1"></a><span class="ex">docker</span> compose down</span>
 <span id="cb16-4"><a aria-hidden="true" href="#cb16-4" tabindex="-1"></a><span class="ex">docker</span> volume ls</span>
-<span id="cb16-5"><a aria-hidden="true" href="#cb16-5" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">-d</span> <span class="kw">&amp;&amp;</span> <span class="fu">sleep</span> 20 <span class="kw">&amp;&amp;</span> <span class="ex">curl</span> <span class="at">-s</span> http://localhost:8080/sante.php</span></code></pre></div></div>
+<span id="cb16-5"><a aria-hidden="true" href="#cb16-5" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">-d</span> <span class="kw">&amp;&amp;</span> <span class="fu">sleep</span> 20 <span class="kw">&amp;&amp;</span> <span class="ex">curl</span> <span class="at">-s</span> http://localhost:8080/sante.php</span></code></pre></div></div><!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span><code>down</code>, <code>down -v</code>, <code>stop</code> : ce qui survit</summary><div class="corps"><div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Commande</th>
+<th>Conteneurs</th>
+<th>Réseau</th>
+<th>Volume (les données)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docker compose stop</code></td>
+<td>arrêtés</td>
+<td>gardé</td>
+<td>gardé</td>
+</tr>
+<tr class="even">
+<td><code>docker compose down</code></td>
+<td>supprimés</td>
+<td>supprimé</td>
+<td><strong>gardé</strong></td>
+</tr>
+<tr class="odd">
+<td><code>docker compose down -v</code></td>
+<td>supprimés</td>
+<td>supprimé</td>
+<td><strong>détruit</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Une lettre sépare « je redémarre proprement » de « j’ai perdu la base ». Avant tout <code>-v</code>, posez-vous la question : où est la sauvegarde ?</p></div></details>
+<!--/aide-->
 <p>Résultat attendu : <code>expeditions=9</code> après le redémarrage. Ne lancez <strong>pas</strong> <code>docker compose down -v</code> : expliquez dans votre journal ce qu’il ferait.</p>
 <h2 id="partie-f.-reprendre-les-données-de-lintranet-historique-20-min">Partie F. Reprendre les données de l’intranet historique (20 min)</h2>
 <p>Les vraies données d’Hexalog sont sur srv-lnx-01. On les exporte (la commande <code>sudo</code> demande votre mot de passe sur srv-lnx-01), on les rapatrie, on les importe dans la base conteneurisée.</p>
@@ -180,7 +341,16 @@
 <span id="cb17-4"><a aria-hidden="true" href="#cb17-4" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog/conteneurs <span class="kw">&amp;&amp;</span> <span class="fu">grep</span> <span class="at">-c</span> <span class="st">"INSERT"</span> historique.sql</span>
 <span id="cb17-5"><a aria-hidden="true" href="#cb17-5" tabindex="-1"></a><span class="ex">docker</span> compose exec <span class="at">-T</span> base mariadb <span class="at">-u</span> intranet <span class="at">-p</span><span class="st">"</span><span class="va">$(</span><span class="fu">grep</span> DB_MOTDEPASSE .env <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-d</span><span class="op">=</span> <span class="at">-f2</span><span class="va">)</span><span class="st">"</span> intranet <span class="op">&lt;</span> historique.sql</span>
 <span id="cb17-6"><a aria-hidden="true" href="#cb17-6" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost:8080/sante.php</span>
-<span id="cb17-7"><a aria-hidden="true" href="#cb17-7" tabindex="-1"></a><span class="fu">ssh</span> sysadmin@10.20.N.20 <span class="st">"curl -s http://localhost/sante.php"</span></span></code></pre></div></div>
+<span id="cb17-7"><a aria-hidden="true" href="#cb17-7" tabindex="-1"></a><span class="fu">ssh</span> sysadmin@10.20.N.20 <span class="st">"curl -s http://localhost/sante.php"</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ curl -s http://localhost:8080/sante.php</span>
+BASE-OK expeditions=14<span class="rep">1</span>
+<span class="cmd">$ ssh sysadmin@10.20.9.20 "curl -s http://localhost/sante.php"</span>
+BASE-OK expeditions=14</pre></div>
+<div class="legende"><ol type="1">
+<li>Le même nombre des deux côtés. C’est la preuve à écrire dans votre journal, pas « l’import a marché ».</li>
+</ol></div>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong><code>grep -c "INSERT"</code> affiche 1 : est-ce normal ?</strong></p>
+<p>Oui. <code>mariadb-dump</code> écrit toutes les lignes dans <strong>une seule</strong> instruction <code>INSERT INTO … VALUES (…),(…),(…)</code>. Un résultat de 0, en revanche, voudrait dire que l’export est vide.</p></div></div>
+<!--/aide-->
 <p>Résultat attendu : le même nombre d’expéditions des deux côtés. L’export contient des données d’Hexalog : il est dans <code>.gitignore</code> ? Ajoutez la ligne <code>historique.sql</code> au fichier <code>.gitignore</code> du dépôt.</p>
 <h2 id="partie-g.-publier-limage-dans-un-registre-privé-20-min">Partie G. Publier l’image dans un registre privé (20 min)</h2>
 <ol type="1">
@@ -199,7 +369,14 @@
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a aria-hidden="true" href="#cb20-1" tabindex="-1"></a><span class="ex">docker</span> tag intranet:1.0 10.20.N.50:5000/hexalog/intranet:1.0</span>
 <span id="cb20-2"><a aria-hidden="true" href="#cb20-2" tabindex="-1"></a><span class="ex">docker</span> push 10.20.N.50:5000/hexalog/intranet:1.0</span>
 <span id="cb20-3"><a aria-hidden="true" href="#cb20-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.50:5000/v2/_catalog</span>
-<span id="cb20-4"><a aria-hidden="true" href="#cb20-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.50:5000/v2/hexalog/intranet/tags/list</span></code></pre></div></div>
+<span id="cb20-4"><a aria-hidden="true" href="#cb20-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://10.20.N.50:5000/v2/hexalog/intranet/tags/list</span></code></pre></div></div><!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Le nom complet d’une image</summary><div class="corps"><p><code>10.20.N.50:5000/hexalog/intranet:1.0</code></p>
+<ul>
+<li><code>10.20.N.50:5000</code> : <strong>le registre</strong>. Sans lui, Docker suppose Docker Hub, sur Internet ;</li>
+<li><code>hexalog/intranet</code> : le dépôt ;</li>
+<li><code>1.0</code> : l’étiquette.</li>
+</ul>
+<p><code>docker tag</code> ne copie rien : il donne un second nom à la même image. C’est ce nom qui dit à <code>docker push</code> où l’envoyer.</p></div></details>
+<!--/aide-->
 <ol start="4" type="1">
 <li>Prouvez qu’on peut repartir du registre seul : supprimez la copie étiquetée, puis tirez l’image.</li>
 </ol>
@@ -212,12 +389,25 @@
 <p>Ce registre servira à Kubernetes à la séance 4, et le même principe, avec le registre du cloud, à la migration de la séance 10.</p>
 <h2 id="partie-h.-inspecter-et-durcir-20-min">Partie H. Inspecter et durcir (20 min)</h2>
 <h3 id="h.1-ce-que-contient-limage">H.1, Ce que contient l’image</h3>
-<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a aria-hidden="true" href="#cb22-1" tabindex="-1"></a><span class="ex">docker</span> history <span class="at">--no-trunc</span> intranet:1.0 <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-i</span> <span class="at">-E</span> <span class="st">"motdepasse|password"</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"aucun secret dans l'image"</span></span>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a aria-hidden="true" href="#cb22-1" tabindex="-1"></a><span class="ex">docker</span> history <span class="at">--no-trunc</span> intranet:1.0 <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-i</span> <span class="at">-E</span> <span class="st">"motdepasse|mariadb_"</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"aucun secret dans l'image"</span></span>
 <span id="cb22-2"><a aria-hidden="true" href="#cb22-2" tabindex="-1"></a><span class="ex">docker</span> inspect intranet:1.0 <span class="at">--format</span> <span class="st">'Utilisateur : "{{.Config.User}}"  Ports : {{.Config.ExposedPorts}}'</span></span>
-<span id="cb22-3"><a aria-hidden="true" href="#cb22-3" tabindex="-1"></a><span class="ex">docker</span> compose exec web sh <span class="at">-c</span> <span class="st">'grep -E "^(Name|Uid)" /proc/1/status'</span></span></code></pre></div></div>
+<span id="cb22-3"><a aria-hidden="true" href="#cb22-3" tabindex="-1"></a><span class="ex">docker</span> compose exec web sh <span class="at">-c</span> <span class="st">'grep -E "^(Name|Uid)" /proc/1/status'</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ docker history --no-trunc intranet:1.0 | grep -i -E "motdepasse|mariadb_" || echo "aucun secret dans l'image"</span>
+aucun secret dans l'image
+<span class="cmd">$ docker inspect intranet:1.0 --format 'Utilisateur : "{{.Config.User}}"  Ports : {{.Config.ExposedPorts}}'</span>
+Utilisateur : ""  Ports : map[80/tcp:{}]<span class="rep">1</span></pre></div>
+<div class="legende"><ol type="1">
+<li>Aucun utilisateur n’est indiqué : le processus principal est donc <code>root</code> (<code>Uid: 0</code> à la commande suivante). Apache confie ensuite le travail à <code>www-data</code>.</li>
+</ol></div>
+<!--/aide-->
 <p>Le processus principal d’Apache tourne en <code>root</code> (il ouvre le port 80), ses processus de travail en <code>www-data</code>. Quelle mesure du cours réduirait ce risque, et que faudrait-il changer pour l’appliquer ?</p>
 <p>Analysez les failles connues de l’image (la base de vulnérabilités se télécharge au premier lancement) :</p>
-<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a aria-hidden="true" href="#cb23-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image <span class="at">--severity</span> HIGH,CRITICAL <span class="at">--quiet</span> intranet:1.0 <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-20</span></span></code></pre></div></div>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a aria-hidden="true" href="#cb23-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image <span class="at">--severity</span> HIGH,CRITICAL <span class="at">--quiet</span> intranet:1.0 <span class="op">&gt;</span> /tmp/trivy.txt <span class="kw">;</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">"^(intranet|Total)"</span> /tmp/trivy.txt</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>résultat du 22 décembre 2026, le vôtre sera différent</i></div><pre>intranet:1.0 (debian 13.7)
+Total: 117 (HIGH: 115, CRITICAL: 2)<span class="rep">1</span></pre></div>
+<div class="legende"><ol type="1">
+<li>Presque toutes viennent de l’image de départ (<code>php:8.4-apache</code>), pas de votre code. Le détail, faille par faille, est dans <code>/tmp/trivy.txt</code>.</li>
+</ol></div>
+<details class="volet comprendre"><summary><span class="genre">Comprendre</span>117 failles : faut-il paniquer ?</summary><div class="corps"><p>Non, mais il faut un <strong>tri</strong>. Pour chaque faille critique : le composant est-il utilisé par l’intranet ? Est-il joignable depuis le réseau ? Existe-t-il une version corrigée (colonne <em>Fixed Version</em>) ? La réponse habituelle tient en une commande, à refaire chaque semaine : reconstruire l’image avec une base à jour (<code>docker build --pull</code>), puis relancer l’analyse.</p></div></details>
+<!--/aide-->
 <p>Notez le nombre de failles hautes et critiques, et d’où elles viennent (image de départ ou application).</p>
 <h3 id="h.2-limiter-les-ressources-facultatif">H.2, Limiter les ressources (facultatif)</h3>
 <p>Dans <code>compose.yaml</code>, ajoutez au service <code>web</code> une limite, puis relancez et vérifiez :</p>
@@ -250,7 +440,15 @@
 <li>Quelles étapes faudrait-il pour faire tourner cet intranet sur un autre serveur ? Qu’est-ce qui n’a pas besoin d’être refait ?</li>
 <li>L’analyse Trivy signale des failles. Que faites-vous concrètement, et à quel rythme ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li><code>docker history intranet:1.0</code> : cherchez vos quatre instructions, en haut. Tout ce qui est plus bas vient d’ailleurs.</li>
+<li>Combien de secondes MariaDB met-elle à accepter sa première connexion ? Que répondrait <code>sante.php</code> pendant ce temps ?</li>
+<li>Trois endroits à vérifier : l’image (<code>docker history</code>), le dépôt (<code>git ls-files</code>), le disque (<code>ls -l .env</code>).</li>
+<li>Quel est le nom du service dans <code>compose.yaml</code> ? Et la valeur de <code>DB_HOTE</code> ?</li>
+<li>Listez ce que contient votre dossier <code>conteneurs/</code>. Que manque-t-il sur le nouveau serveur ? (Deux choses : un programme et un fichier qui n’est pas dans Git.)</li>
+<li>D’où viennent les failles : de votre code ou de l’image de base ? Qui publie la correction, et comment la récupérez-vous ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -299,7 +497,16 @@
 </tbody>
 </table></div>
 
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : conteneuriser une application que vous ne connaissez pas</div><div class="corps"><p>Un collègue vous donne une page <code>heure.php</code> qui contient une seule ligne : <code>&lt;?php echo gethostname().' '.date('H:i:s'); ?&gt;</code>. Livrez-la en conteneur, en vingt minutes, sans relire les parties D et E.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li><code>docker compose up -d</code> suffit pour la démarrer, sur le port 8095 ;</li>
+<li>l’image a une étiquette de version, pas <code>latest</code> ;</li>
+<li>un <code>HEALTHCHECK</code> la montre <em>healthy</em> ;</li>
+<li>l’heure affichée est celle de Paris (indice : le réglage <code>date.timezone</code> de PHP, dans un fichier de <code>/usr/local/etc/php/conf.d/</code>) ;</li>
+<li>tout est supprimé à la fin, et <code>docker ps -a</code> le prouve.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>écrire un Dockerfile et expliquer ses couches <span class="cp"></span></td><td class="niveaux" data-comp="tp03-1" data-cp="CP4">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>décrire une application à plusieurs services avec Compose <span class="cp"></span></td><td class="niveaux" data-comp="tp03-2" data-cp="CP4">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>garder les données hors du conteneur, dans un volume <span class="cp"></span></td><td class="niveaux" data-comp="tp03-3" data-cp="CP4">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>publier une image dans un registre privé <span class="cp"></span></td><td class="niveaux" data-comp="tp03-4" data-cp="CP4">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>analyser une image et la durcir, sans secret dedans <span class="cp"></span></td><td class="niveaux" data-comp="tp03-5" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--></article>

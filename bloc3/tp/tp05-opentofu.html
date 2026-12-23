@@ -42,7 +42,40 @@
 <!--aide--><div class="competences"><p>Ce que vous saurez faire à la fin de ce TP</p><ul><li>décrire une VM en code et la créer avec plan puis apply <span class="cp">CP4</span></li><li>créer un jeton d’API limité au strict nécessaire <span class="cp">CP9</span></li><li>lire un plan et repérer une modification dangereuse avant de l’appliquer <span class="cp">CP6</span></li><li>détecter et corriger une dérive <span class="cp">CP6</span></li></ul><p class="note">CP : compétence du titre professionnel Administrateur d’infrastructures sécurisées. Vous ferez le bilan de ces compétences à la fin de la page.</p></div>
 <!--/aide--><h2 id="ce-que-vous-construisez">Ce que vous construisez</h2>
 <div class="diagram"><div class="mermaid-svg"><svg id="mmd0-468732" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 1009.671875px;" viewBox="0 0 1009.671875 817.5781860351562" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd0-468732{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd0-468732 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd0-468732 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd0-468732 .error-icon{fill:#f5f6f8;}#mmd0-468732 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd0-468732 .edge-thickness-normal{stroke-width:1px;}#mmd0-468732 .edge-thickness-thick{stroke-width:3.5px;}#mmd0-468732 .edge-pattern-solid{stroke-dasharray:0;}#mmd0-468732 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd0-468732 .edge-pattern-dashed{stroke-dasharray:3;}#mmd0-468732 .edge-pattern-dotted{stroke-dasharray:2;}#mmd0-468732 .marker{fill:#4a5563;stroke:#4a5563;}#mmd0-468732 .marker.cross{stroke:#4a5563;}#mmd0-468732 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd0-468732 p{margin:0;}#mmd0-468732 .label{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2530;}#mmd0-468732 .cluster-label text{fill:#1f3a5f;}#mmd0-468732 .cluster-label span{color:#1f3a5f;}#mmd0-468732 .cluster-label span p{background-color:transparent;}#mmd0-468732 .label text,#mmd0-468732 span{fill:#1d2530;color:#1d2530;}#mmd0-468732 .node rect,#mmd0-468732 .node circle,#mmd0-468732 .node ellipse,#mmd0-468732 .node polygon,#mmd0-468732 .node path{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1px;}#mmd0-468732 .rough-node .label text,#mmd0-468732 .node .label text,#mmd0-468732 .image-shape .label,#mmd0-468732 .icon-shape .label{text-anchor:middle;}#mmd0-468732 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd0-468732 .rough-node .label,#mmd0-468732 .node .label,#mmd0-468732 .image-shape .label,#mmd0-468732 .icon-shape .label{text-align:center;}#mmd0-468732 .node.clickable{cursor:pointer;}#mmd0-468732 .root .anchor path{fill:#4a5563!important;stroke-width:0;stroke:#4a5563;}#mmd0-468732 .arrowheadPath{fill:#000000;}#mmd0-468732 .edgePath .path{stroke:#4a5563;stroke-width:1px;}#mmd0-468732 .flowchart-link{stroke:#4a5563;fill:none;}#mmd0-468732 .edgeLabel{background-color:#ffffff;text-align:center;}#mmd0-468732 .edgeLabel p{background-color:#ffffff;}#mmd0-468732 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-468732 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd0-468732 .cluster rect{fill:#f5f6f8;stroke:#9aa5b4;stroke-width:1px;}#mmd0-468732 .cluster text{fill:#1f3a5f;}#mmd0-468732 .cluster span{color:#1f3a5f;}#mmd0-468732 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:12px;background:#f5f6f8;border:1px solid #9aa5b4;border-radius:2px;pointer-events:none;z-index:100;}#mmd0-468732 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1d2530;}#mmd0-468732 rect.text{fill:none;stroke-width:0;}#mmd0-468732 .icon-shape,#mmd0-468732 .image-shape{background-color:#ffffff;text-align:center;}#mmd0-468732 .icon-shape p,#mmd0-468732 .image-shape p{background-color:#ffffff;padding:2px;}#mmd0-468732 .icon-shape .label rect,#mmd0-468732 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-468732 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd0-468732 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd0-468732 .node .neo-node{stroke:#1f3a5f;}#mmd0-468732 [data-look="neo"].node rect,#mmd0-468732 [data-look="neo"].cluster rect,#mmd0-468732 [data-look="neo"].node polygon{stroke:url(#mmd0-468732-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-468732 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd0-468732 [data-look="neo"].node path{stroke:url(#mmd0-468732-gradient);stroke-width:1px;}#mmd0-468732 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-468732 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd0-468732 [data-look="neo"].node circle{stroke:url(#mmd0-468732-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-468732 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd0-468732 [data-look="neo"].icon-shape .icon{fill:url(#mmd0-468732-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-468732 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd0-468732-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-468732 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g><marker id="mmd0-468732_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-468732_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-468732_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-468732_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd0-468732_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-468732_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-468732_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-468732_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-468732_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-468732_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-468732_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd0-468732_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster " id="mmd0-468732-CL" data-look="classic"><rect style="" x="450.421875" y="429.5781936645508" width="551.25" height="380"></rect><g class="cluster-label " transform="translate(645.515625, 429.5781936645508)"><foreignObject width="161.0625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Cluster Proxmox imbriqué</p></span></div></foreignObject></g></g><g class="cluster " id="mmd0-468732-CTL" data-look="classic"><rect style="" x="8" y="8" width="647.28125" height="401.5781936645508"></rect><g class="cluster-label " transform="translate(287.2890625, 8)"><foreignObject width="88.703125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>ctl-lnx-01 · .50</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M243.484,78L364.852,78L450.422,78L531.198,181.14" id="mmd0-468732-L_CODE_TOFU_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CODE_TOFU_0" data-points="W3sieCI6MjQzLjQ4NDM3NSwieSI6Nzh9LHsieCI6MzY0Ljg1MTU2MjUsInkiOjc4fSx7IngiOjQ1MC40MjE4NzUsInkiOjc4fSx7IngiOjUzMy42NjM5NzQyMDMwMzE5LCJ5IjoxODQuMjg5MDk2ODMyMjc1NH1d" data-look="classic" marker-end="url(#mmd0-468732_flowchart-v2-pointEnd)"></path><path d="M212.547,208.789L364.852,208.789L450.422,208.789L475.422,208.789" id="mmd0-468732-L_ETAT_TOFU_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ETAT_TOFU_0" data-points="W3sieCI6MjEyLjU0Njg3NSwieSI6MjA4Ljc4OTA5NjgzMjI3NTR9LHsieCI6MzY0Ljg1MTU2MjUsInkiOjIwOC43ODkwOTY4MzIyNzU0fSx7IngiOjQ1MC40MjE4NzUsInkiOjIwOC43ODkwOTY4MzIyNzU0fSx7IngiOjQ3NS40MjE4NzUsInkiOjIwOC43ODkwOTY4MzIyNzU0fV0=" data-look="classic"></path><path d="M279.281,339.578L364.852,339.578L450.422,339.578L531.198,236.438" id="mmd0-468732-L_ENV_TOFU_0" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ENV_TOFU_0" data-points="W3sieCI6Mjc5LjI4MTI1LCJ5IjozMzkuNTc4MTkzNjY0NTUwOH0seyJ4IjozNjQuODUxNTYyNSwieSI6MzM5LjU3ODE5MzY2NDU1MDh9LHsieCI6NDUwLjQyMTg3NSwieSI6MzM5LjU3ODE5MzY2NDU1MDh9LHsieCI6NTMzLjY2Mzk3NDIwMzAzMTksInkiOjIzMy4yODkwOTY4MzIyNzU0fV0=" data-look="classic" marker-end="url(#mmd0-468732_flowchart-v2-pointEnd)"></path><path d="M630.281,208.789L655.281,208.789L733.008,499.578L806.734,499.578" id="mmd0-468732-L_TOFU_API_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TOFU_API_0" data-points="W3sieCI6NjMwLjI4MTI1LCJ5IjoyMDguNzg5MDk2ODMyMjc1NH0seyJ4Ijo2NTUuMjgxMjUsInkiOjIwOC43ODkwOTY4MzIyNzU0fSx7IngiOjczMy4wMDc4MTI1LCJ5Ijo0OTkuNTc4MTkzNjY0NTUwOH0seyJ4Ijo4MTAuNzM0Mzc1LCJ5Ijo0OTkuNTc4MTkzNjY0NTUwOH1d" data-look="classic" marker-end="url(#mmd0-468732_flowchart-v2-pointEnd)"></path><path d="M594.677,655.078L655.281,619.578L733.008,619.578L812.281,619.578" id="mmd0-468732-L_T_A1_0" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_T_A1_0" data-points="W3sieCI6NTk0LjY3NzAxODIyOTE2NjcsInkiOjY1NS4wNzgxOTM2NjQ1NTA4fSx7IngiOjY1NS4yODEyNSwieSI6NjE5LjU3ODE5MzY2NDU1MDh9LHsieCI6NzMzLjAwNzgxMjUsInkiOjYxOS41NzgxOTM2NjQ1NTA4fSx7IngiOjgxNi4yODEyNSwieSI6NjE5LjU3ODE5MzY2NDU1MDh9XQ==" data-look="classic" marker-end="url(#mmd0-468732_flowchart-v2-pointEnd)"></path><path d="M594.677,704.078L655.281,739.578L733.008,739.578L812.281,739.578" id="mmd0-468732-L_T_A2_0" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_T_A2_0" data-points="W3sieCI6NTk0LjY3NzAxODIyOTE2NjcsInkiOjcwNC4wNzgxOTM2NjQ1NTA4fSx7IngiOjY1NS4yODEyNSwieSI6NzM5LjU3ODE5MzY2NDU1MDh9LHsieCI6NzMzLjAwNzgxMjUsInkiOjczOS41NzgxOTM2NjQ1NTA4fSx7IngiOjgxNi4yODEyNSwieSI6NzM5LjU3ODE5MzY2NDU1MDh9XQ==" data-look="classic" marker-end="url(#mmd0-468732_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_CODE_TOFU_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_ETAT_TOFU_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(364.8515625, 339.5781936645508)"><g class="label" data-id="L_ENV_TOFU_0" transform="translate(-60.5703125, -10.5)"><foreignObject width="121.140625" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>TF_VAR_pve_jeton</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(733.0078125, 499.5781936645508)"><g class="label" data-id="L_TOFU_API_0" transform="translate(-42.015625, -10.5)"><foreignObject width="84.03125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>HTTPS, jeton</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(733.0078125, 619.5781936645508)"><g class="label" data-id="L_T_A1_0" transform="translate(-52.7265625, -10.5)"><foreignObject width="105.453125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>clone + cloud-init</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(733.0078125, 739.5781936645508)"><g class="label" data-id="L_T_A2_0" transform="translate(-52.7265625, -10.5)"><foreignObject width="105.453125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>clone + cloud-init</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="mmd0-468732-flowchart-CODE-0" data-look="classic" transform="translate(156.140625, 78)"><rect class="basic label-container" style="" x="-87.34375" y="-35" width="174.6875" height="70"></rect><g class="label" style="" transform="translate(-59.34375, -21)"><rect></rect><foreignObject width="118.6875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>~/hexalog/proxmox<br>*.tf (dans Git)</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-468732-flowchart-TOFU-1" data-look="classic" transform="translate(552.8515625, 208.7890968322754)"><rect class="basic label-container" style="" x="-77.4296875" y="-24.5" width="154.859375" height="49"></rect><g class="label" style="" transform="translate(-49.4296875, -10.5)"><rect></rect><foreignObject width="98.859375" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>tofu plan / apply</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-468732-flowchart-ETAT-2" data-look="classic" transform="translate(156.140625, 208.7890968322754)"><path d="M0,11.859395532194482 a56.40625,11.859395532194482 0,0,0 112.8125,0 a56.40625,11.859395532194482 0,0,0 -112.8125,0 l0,67.85939553219448 a56.40625,11.859395532194482 0,0,0 112.8125,0 l0,-67.85939553219448" class="basic label-container outer-path" style="" label-offset-y="11.859395532194482" transform="translate(-56.40625, -45.789093298291725)"></path><g class="label" style="" transform="translate(-49.40625, -11.666666666666666)"><rect></rect><foreignObject width="98.8125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>terraform.tfstate<br>(hors de Git)</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-468732-flowchart-ENV-4" data-look="classic" transform="translate(156.140625, 339.5781936645508)"><rect class="basic label-container" style="" x="-123.140625" y="-35" width="246.28125" height="70"></rect><g class="label" style="" transform="translate(-95.140625, -21)"><rect></rect><foreignObject width="190.28125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>~/.config/hexalog/proxmox.env<br>jeton d'API (hors de Git)</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-468732-flowchart-API-6" data-look="classic" transform="translate(893.703125, 499.5781936645508)"><rect class="basic label-container" style="" x="-82.96875" y="-35" width="165.9375" height="70"></rect><g class="label" style="" transform="translate(-54.96875, -21)"><rect></rect><foreignObject width="109.9375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>API pve-01:8006<br>compte tofu@pve</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-468732-flowchart-T-7" data-look="classic" transform="translate(552.8515625, 679.5781936645508)"><rect class="basic label-container" style="" x="-68.4765625" y="-24.5" width="136.953125" height="49"></rect><g class="label" style="" transform="translate(-40.4765625, -10.5)"><rect></rect><foreignObject width="80.953125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Modèle 9000</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-468732-flowchart-A1-8" data-look="classic" transform="translate(893.703125, 619.5781936645508)"><rect class="basic label-container" style="" x="-77.421875" y="-35" width="154.84375" height="70"></rect><g class="label" style="" transform="translate(-49.421875, -21)"><rect></rect><foreignObject width="98.84375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>app-01 · .81<br>VM 181, pve-01</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-468732-flowchart-A2-9" data-look="classic" transform="translate(893.703125, 739.5781936645508)"><rect class="basic label-container" style="" x="-77.421875" y="-35" width="154.84375" height="70"></rect><g class="label" style="" transform="translate(-49.421875, -21)"><rect></rect><foreignObject width="98.84375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>app-02 · .82<br>VM 182, pve-02</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd0-468732-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd0-468732-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd0-468732-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f3a5f" stop-opacity="1"></stop><stop offset="100%" stop-color="#2d6a3e" stop-opacity="1"></stop></linearGradient></svg></div></div>
-<h2 id="partie-a.-état-du-cluster-10-min">Partie A. État du cluster (10 min)</h2>
+<!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Les trois choses qu’OpenTofu compare sans arrêt</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th></th>
+<th>Où</th>
+<th>Qui l’écrit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ce que <strong>je veux</strong></td>
+<td>vos fichiers <code>*.tf</code></td>
+<td>vous</td>
+</tr>
+<tr class="even">
+<td>Ce que <strong>je crois avoir</strong></td>
+<td><code>terraform.tfstate</code> (l’état)</td>
+<td>OpenTofu</td>
+</tr>
+<tr class="odd">
+<td>Ce qui <strong>existe vraiment</strong></td>
+<td>le cluster Proxmox</td>
+<td>tout le monde, y compris le collègue pressé</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>tofu plan</code> lit les trois et annonce ce qu’il faut faire pour que la réalité rejoigne le code. Le reste du TP consiste à faire bouger <strong>une</strong> de ces trois choses à la fois, et à lire le plan :</p>
+<ul>
+<li>vous changez le code (F.1) ;</li>
+<li>quelqu’un change la réalité (F.2) ;</li>
+<li>vous perdez l’état (partie G).</li>
+</ul></div></details>
+<!--/aide--><h2 id="partie-a.-état-du-cluster-10-min">Partie A. État du cluster (10 min)</h2>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">ssh</span> root@10.20.N.61 <span class="st">"pvecm status | grep -E 'Quorate|Nodes:' ; qm list ; pvesm status | grep partage"</span></span>
 <span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="fu">ssh</span> root@10.20.N.61 <span class="st">"qm config 9000 | grep -E 'name|template|scsi0|ide2|ciuser'"</span></span></code></pre></div></div>
 <p>Résultat attendu : <code>Quorate: Yes</code>, 3 nœuds, le stockage <code>partage</code> actif, et le modèle <code>9000</code> (<code>template: 1</code>) avec son disque et son lecteur cloud-init sur <code>partage</code>. Sinon, reprenez la partie C du TP 2.</p>
@@ -105,7 +138,14 @@
 <li>Créez le jeton. Sa valeur secrète n’est affichée <strong>qu’une fois</strong> : copiez-la immédiatement.</li>
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : pve-01 (root)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="ex">pveum</span> user token add tofu@pve opentofu <span class="at">--privsep</span> 0 <span class="at">--comment</span> <span class="st">"OpenTofu, BLOC 3"</span></span>
-<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="bu">exit</span></span></code></pre></div></div>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="bu">exit</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>pve-01</span><i>lab 9</i></div><pre><span class="cmd">$ pveum user token add tofu@pve opentofu --privsep 0 --comment "OpenTofu, BLOC 3"</span>
+│ full-tokenid │ tofu@pve!opentofu                    │<span class="rep">1</span>
+│ value        │ fcc6a148-a379-…                      │<span class="rep">2</span></pre></div>
+<div class="legende"><ol type="1">
+<li>L’<strong>identité</strong> du jeton : le compte, puis <code>!</code>, puis le nom du jeton.</li>
+<li>Le <strong>secret</strong>, affiché une seule fois. Dans le fichier, on écrit les deux, séparés par <code>=</code>.</li>
+</ol></div>
+<!--/aide-->
 <p>L’option <code>--privsep 0</code> donne au jeton les droits de son compte, ni plus ni moins.</p>
 <ol start="3" type="1">
 <li>Sur ctl-lnx-01, rangez le jeton dans un fichier protégé, <strong>hors du dépôt</strong>. Remplacez <code>VALEUR</code> par la valeur copiée :</li>
@@ -121,7 +161,15 @@
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="bu">source</span> ~/.config/hexalog/proxmox.env</span>
 <span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sk</span> <span class="at">-H</span> <span class="st">"Authorization: PVEAPIToken=</span><span class="va">$TF_VAR_pve_jeton</span><span class="st">"</span> https://10.20.N.61:8006/api2/json/version <span class="kw">;</span> <span class="bu">echo</span></span>
 <span id="cb9-3"><a aria-hidden="true" href="#cb9-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sk</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">"%{http_code}\n"</span> <span class="at">-X</span> POST <span class="at">-H</span> <span class="st">"Authorization: PVEAPIToken=</span><span class="va">$TF_VAR_pve_jeton</span><span class="st">"</span> <span class="dt">\</span></span>
-<span id="cb9-4"><a aria-hidden="true" href="#cb9-4" tabindex="-1"></a>  <span class="at">--data-urlencode</span> <span class="st">"userid=pirate@pve"</span> https://10.20.N.61:8006/api2/json/access/users</span></code></pre></div></div>
+<span id="cb9-4"><a aria-hidden="true" href="#cb9-4" tabindex="-1"></a>  <span class="at">--data-urlencode</span> <span class="st">"userid=pirate@pve"</span> https://10.20.N.61:8006/api2/json/access/users</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ curl -sk -H "Authorization: PVEAPIToken=$TF_VAR_pve_jeton" https://10.20.9.61:8006/api2/json/version ; echo</span>
+{"data":{"version":"9.3.1","repoid":"4cbab754a7da645d","release":"9.3"}}<span class="rep">1</span>
+<span class="cmd">$ curl -sk -o /dev/null -w "%{http_code}\n" -X POST … --data-urlencode "userid=pirate@pve" …/access/users</span>
+403<span class="rep">2</span></pre></div>
+<div class="legende"><ol type="1">
+<li>Le jeton est reconnu.</li>
+<li><strong>403 est le bon résultat.</strong> Un droit ne se prouve pas seulement par ce qu’il permet, mais par ce qu’il refuse.</li>
+</ol></div>
+<!--/aide-->
 <p>Résultat attendu : la version de Proxmox VE, puis <code>403</code> : le jeton ne peut pas créer de compte. C’est le moindre privilège, vérifié.</p>
 <h2 id="partie-d.-décrire-les-vm-40-min">Partie D. Décrire les VM (40 min)</h2>
 <ol type="1">
@@ -245,7 +293,10 @@ resource "proxmox_virtual_environment_vm" "app" {
       keys     = [trimspace(file(pathexpand("~/.ssh/id_ed25519.pub")))]
     }
   }
-}</code></pre></div>
+}</code></pre></div><!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span><code>for_each</code>, sur un exemple plus petit</summary><div class="corps"><pre><code>for_each = { &quot;app-01&quot; = { octet = 81 }, &quot;app-02&quot; = { octet = 82 } }</code></pre>
+<p>OpenTofu crée <strong>une ressource par entrée</strong>. À chaque tour, <code>each.key</code> vaut <code>"app-01"</code> puis <code>"app-02"</code>, et <code>each.value</code> contient le reste. <code>vm_id = 100 + each.value.octet</code> donne donc 181, puis 182.</p>
+<p>Chaque VM est rangée sous son <strong>nom</strong> : <code>…vm.app["app-01"]</code>. C’est ce qui permettra, en F.4, de retirer une VM sans toucher aux autres.</p></div></details>
+<!--/aide-->
 <ol start="5" type="1">
 <li>Ce qu’OpenTofu affiche à la fin :</li>
 </ol>
@@ -268,13 +319,62 @@ output "adresses" {
 <li>Calculez le plan et enregistrez-le :</li>
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="bu">source</span> ~/.config/hexalog/proxmox.env</span>
-<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan</span></code></pre></div></div>
+<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9, un plan de près de 300 lignes : que lire ?</i></div><pre><span class="cmd">$ tofu plan -out=plan.tfplan</span>
+  # proxmox_virtual_environment_vm.app["app-01"] will be created<span class="rep">1</span>
+  + resource "proxmox_virtual_environment_vm" "app" {
+      + node_name                            = "pve-01"
+      + mac_addresses                        = (known after apply)<span class="rep">2</span>
+      …
+              + ipv4 {
+                  + address = "10.20.9.81/24"<span class="rep">3</span>
+…
+Plan: 2 to add, 0 to change, 0 to destroy.<span class="rep">4</span></pre></div>
+<div class="legende"><ol type="1">
+<li>Une ligne <code>#</code> par ressource : commencez par ne lire que celles-là (<code>tofu plan | grep "#"</code>).</li>
+<li>Ce qu’OpenTofu ne connaîtra qu’une fois la VM créée.</li>
+<li>Vos valeurs. Vérifiez votre numéro.</li>
+<li><strong>La ligne la plus importante.</strong> Lisez-la en premier : le troisième nombre doit être celui que vous attendez.</li>
+</ol></div>
+<details class="volet comprendre"><summary><span class="genre">Comprendre</span>Les symboles d’un plan</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Symbole</th>
+<th>Sens</th>
+<th>Réflexe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>+</code></td>
+<td>créer</td>
+<td>normal au début</td>
+</tr>
+<tr class="even">
+<td><code>~</code></td>
+<td>modifier sur place</td>
+<td>un redémarrage est-il possible ?</td>
+</tr>
+<tr class="odd">
+<td><code>-</code></td>
+<td>détruire</td>
+<td><strong>stop</strong> : est-ce voulu ?</td>
+</tr>
+<tr class="even">
+<td><code>-/+</code></td>
+<td>détruire <strong>puis</strong> recréer</td>
+<td><strong>stop</strong> : que contient cette ressource ?</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<!--/aide-->
 <p>Relisez-le avant d’aller plus loin : combien de ressources à créer, à modifier, à détruire ? Les adresses sont-elles les bonnes ? Le jeton apparaît-il quelque part ?</p>
 <ol start="2" type="1">
 <li>Appliquez <strong>exactement</strong> ce plan, et suivez les tâches dans l’interface d’un nœud (<code>https://localhost:8061</code>, journal des tâches en bas) :</li>
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a aria-hidden="true" href="#cb17-1" tabindex="-1"></a><span class="ex">tofu</span> apply plan.tfplan</span>
-<span id="cb17-2"><a aria-hidden="true" href="#cb17-2" tabindex="-1"></a><span class="ex">tofu</span> output</span></code></pre></div></div>
+<span id="cb17-2"><a aria-hidden="true" href="#cb17-2" tabindex="-1"></a><span class="ex">tofu</span> output</span></code></pre></div></div><!--aide--><figure class="capture"><div class="cadre"><img src="../fichiers/captures/cloud-prive.png" alt="Le cluster vu depuis l&#x27;interface, avec app-01 et app-02 et leurs étiquettes" width="1400" height="410" loading="lazy"></div><figcaption><p>Les deux VM dans l’interface. Les pastilles de couleur sont les étiquettes <code>hexalog</code> et <code>opentofu</code> : d’un coup d’œil, on sait qu’on ne les modifie pas à la main.</p></figcaption></figure>
+<!--/aide-->
 <p>Le clonage sur le stockage NFS prend une à deux minutes par VM. app-02 est clonée sur pve-01, là où se trouve le modèle, puis migrée vers pve-02.</p>
 <ol start="3" type="1">
 <li>Une minute après la fin, testez les VM :</li>
@@ -295,11 +395,34 @@ output "adresses" {
 <p>La base aura besoin de plus de mémoire. Dans <code>variables.tf</code>, passez <code>app-02</code> à <code>1024</code>, puis :</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a aria-hidden="true" href="#cb21-1" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan</span>
 <span id="cb21-2"><a aria-hidden="true" href="#cb21-2" tabindex="-1"></a><span class="ex">tofu</span> apply plan.tfplan</span>
-<span id="cb21-3"><a aria-hidden="true" href="#cb21-3" tabindex="-1"></a><span class="fu">ssh</span> sysadmin@10.20.N.82 <span class="st">"free -m | grep Mem ; uptime"</span></span></code></pre></div></div>
+<span id="cb21-3"><a aria-hidden="true" href="#cb21-3" tabindex="-1"></a><span class="fu">sleep</span> 45 <span class="kw">;</span> <span class="fu">ssh</span> sysadmin@10.20.N.82 <span class="st">"free -m | grep Mem ; uptime"</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ tofu plan -out=plan.tfplan</span>
+  # proxmox_virtual_environment_vm.app["app-02"] will be updated in-place
+      ~ memory {
+          ~ dedicated      = 768 -&gt; 1024
+        }
+Plan: 0 to add, 1 to change, 0 to destroy.
+<span class="cmd">$ tofu apply plan.tfplan</span>
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+<span class="cmd">$ ssh sysadmin@10.20.9.82 "free -m | grep Mem ; uptime"</span>
+ssh: connect to host 10.20.9.82 port 22: No route to host<span class="rep">1</span></pre></div>
+<div class="legende"><ol type="1">
+<li>Trop tôt ! La VM redémarre. C’est la raison du <code>sleep 45</code>. Si cela ne suffit pas, attendez encore un peu et recommencez.</li>
+</ol></div>
+<!--/aide-->
 <p>Le plan annonce une modification sur place (<code>~</code>). La VM a redémarré pour prendre en compte la mémoire : regardez <code>uptime</code>. En production, ce type de changement se planifie.</p>
 <h3 id="f.2-dériver">F.2, Dériver</h3>
-<p>Un collègue pressé modifie app-01 <strong>à la main</strong> : dans l’interface (<code>https://localhost:8061</code>), VM <code>181</code> → <strong>Matériel</strong> → <strong>Mémoire</strong> : <code>1536</code> Mio, et <strong>Options</strong> → <strong>Démarrer au boot</strong> : Non. Puis :</p>
-<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a aria-hidden="true" href="#cb22-1" tabindex="-1"></a><span class="ex">tofu</span> plan</span></code></pre></div></div>
+<p>Un collègue pressé modifie app-01 <strong>à la main</strong> : dans l’interface (<code>https://localhost:8061</code>), VM <code>181</code> → <strong>Matériel</strong> → <strong>Mémoire</strong> : <code>1536</code> Mio, et <strong>Options</strong> → <strong>Démarrer à l’amorçage</strong> : Non. Puis :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a aria-hidden="true" href="#cb22-1" tabindex="-1"></a><span class="ex">tofu</span> plan</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9, après la modification à la main</i></div><pre>  ~ resource "proxmox_virtual_environment_vm" "app" {
+      ~ on_boot                              = false -&gt; true<span class="rep">1</span>
+      ~ memory {
+          ~ dedicated      = 1536 -&gt; 768
+        }
+Plan: 0 to add, 1 to change, 0 to destroy.</pre></div>
+<div class="legende"><ol type="1">
+<li>À lire « ce qui <strong>est</strong> → ce qui <strong>sera</strong> ». La valeur de gauche est celle du collègue, celle de droite est la vôtre.</li>
+</ol></div>
+<figure class="capture"><div class="cadre"><img src="../fichiers/captures/vm-options.png" alt="Page Options d&#x27;une VM : Démarrer à l&#x27;amorçage" width="1100" height="120" loading="lazy"></div><figcaption><p>Le réglage à modifier : <strong>Options</strong> → <strong>Démarrer à l’amorçage</strong>.</p></figcaption></figure>
+<!--/aide-->
 <p>OpenTofu détecte la <strong>dérive</strong> et propose de revenir au code. Ici, le changement n’était pas voulu : appliquez (<code>tofu apply</code>, répondez <code>yes</code> après relecture). Notez dans votre journal comment vous auriez procédé s’il avait été voulu.</p>
 <h3 id="f.3-remplacer-plutôt-que-réparer">F.3, Remplacer plutôt que réparer</h3>
 <p>Une VM « abîmée » ne se répare pas à la main : on la reconstruit depuis le code.</p>
@@ -307,27 +430,50 @@ output "adresses" {
 <p>Lisez le plan (<code>-/+</code>) avant de répondre <code>yes</code>. Ensuite, la connexion SSH à app-02 affiche un avertissement : <em>REMOTE HOST IDENTIFICATION HAS CHANGED</em>. Pourquoi ? Une fois la cause comprise, et seulement alors :</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a aria-hidden="true" href="#cb24-1" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-R</span> 10.20.N.82</span>
 <span id="cb24-2"><a aria-hidden="true" href="#cb24-2" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-o</span> StrictHostKeyChecking=accept-new sysadmin@10.20.N.82 hostname</span></code></pre></div></div>
-<h3 id="f.4-ajouter-et-retirer">F.4, Ajouter et retirer</h3>
+<!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>« REMOTE HOST IDENTIFICATION HAS CHANGED » : alerte ou pas ?</summary><div class="corps"><p>SSH se souvient de la clé de chaque serveur. Une clé différente à la même adresse a deux explications possibles :</p>
+<ol type="1">
+<li>la machine a été <strong>réinstallée</strong> (c’est votre cas : vous venez de le faire, à l’instant) ;</li>
+<li>quelqu’un s’est <strong>mis à sa place</strong> pour lire votre session.</li>
+</ol>
+<p>La bonne question n’est pas « quelle commande efface le message ? » mais « <strong>ai-je une raison de m’attendre à ce changement ?</strong> ». Si non, on ne se connecte pas, et on appelle un collègue.</p></div></details>
+<!--/aide--><h3 id="f.4-ajouter-et-retirer">F.4, Ajouter et retirer</h3>
 <p>Ajoutez une troisième VM dans la variable <code>machines</code> :</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Fichier : ~/hexalog/proxmox/variables.tf (extrait)</span><button class="copy" type="button">Copier</button></div><pre class="hcl"><code>    "app-03" = { octet = 83, noeud = "pve-03", memoire = 768 }</code></pre></div>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a aria-hidden="true" href="#cb26-1" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> apply plan.tfplan</span></code></pre></div></div>
 <p>Le plan ne touche <strong>que</strong> app-03. Retirez maintenant la ligne <code>app-03</code>, relancez <code>plan</code> puis <code>apply</code> : seule app-03 est détruite. C’est ainsi qu’on fait grandir ou rétrécir une infrastructure.</p>
-<h2 id="partie-g.-létat-et-le-dépôt-15-min">Partie G. L’état et le dépôt (15 min)</h2>
+<!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9, au retrait de <code>app-03</code></i></div><pre>  # proxmox_virtual_environment_vm.app["app-03"] will be destroyed
+  # (because key ["app-03"] is not in for_each map)<span class="rep">1</span>
+Plan: 0 to add, 0 to change, 1 to destroy.</pre></div>
+<div class="legende"><ol type="1">
+<li>OpenTofu donne la raison. Lisez-la avant de répondre <code>yes</code>.</li>
+</ol></div>
+<!--/aide--><h2 id="partie-g.-létat-et-le-dépôt-15-min">Partie G. L’état et le dépôt (15 min)</h2>
 <ol type="1">
 <li>Le fichier d’état contient tout ce qu’OpenTofu sait de vos VM :</li>
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a aria-hidden="true" href="#cb27-1" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> terraform.tfstate<span class="pp">*</span></span>
 <span id="cb27-2"><a aria-hidden="true" href="#cb27-2" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'"vm_id"'</span> terraform.tfstate</span>
 <span id="cb27-3"><a aria-hidden="true" href="#cb27-3" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-m2</span> <span class="at">-o</span> <span class="st">'ssh-ed25519 [A-Za-z0-9+/]\{20\}'</span> terraform.tfstate</span>
-<span id="cb27-4"><a aria-hidden="true" href="#cb27-4" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> ~/hexalog check-ignore <span class="at">-v</span> terraform.tfstate plan.tfplan</span></code></pre></div></div>
+<span id="cb27-4"><a aria-hidden="true" href="#cb27-4" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> ~/hexalog check-ignore <span class="at">-v</span> terraform.tfstate plan.tfplan</span></code></pre></div></div><!--aide--><div class="callout danger"><div class="callout-body"><p class="callout-titre"><strong>Le fichier de plan contient votre jeton</strong></p>
+<p><code>plan.tfplan</code> est une archive. Ouvrez-la (<code>python3 -m zipfile -l plan.tfplan</code>) : elle contient la configuration, l’état <strong>et la valeur des variables</strong>, jeton compris. <code>sensitive = true</code> le masque à l’écran, pas dans ce fichier.</p>
+<p><code>git check-ignore</code> doit donc afficher <strong>deux</strong> lignes, une pour l’état et une pour le plan. S’il n’en affiche qu’une, ajoutez <code>*.tfplan</code> à <code>~/hexalog/.gitignore</code> tout de suite.</p></div></div>
+<!--/aide-->
 <p>La clé publique y figure en clair. Si la configuration contenait un mot de passe (<code>user_account { password = … }</code>), il y serait aussi, en clair.</p>
 <ol start="2" type="1">
 <li>Que se passerait-il si ce fichier était perdu ? Faites l’expérience sans risque, en le mettant de côté :</li>
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a aria-hidden="true" href="#cb28-1" tabindex="-1"></a><span class="fu">mv</span> terraform.tfstate /tmp/etat-de-cote.tfstate</span>
-<span id="cb28-2"><a aria-hidden="true" href="#cb28-2" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-3</span></span>
+<span id="cb28-2"><a aria-hidden="true" href="#cb28-2" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="st">"Plan:"</span></span>
 <span id="cb28-3"><a aria-hidden="true" href="#cb28-3" tabindex="-1"></a><span class="fu">mv</span> /tmp/etat-de-cote.tfstate terraform.tfstate</span>
-<span id="cb28-4"><a aria-hidden="true" href="#cb28-4" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-1</span></span></code></pre></div></div>
+<span id="cb28-4"><a aria-hidden="true" href="#cb28-4" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-1</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ tofu plan 2&gt;&amp;1 | grep "Plan:"</span>
+Plan: 2 to add, 0 to change, 0 to destroy.<span class="rep">1</span>
+<span class="cmd">$ mv /tmp/etat-de-cote.tfstate terraform.tfstate</span>
+<span class="cmd">$ tofu plan | tail -1</span>
+No changes. Your infrastructure matches the configuration.</pre></div>
+<div class="legende"><ol type="1">
+<li>Les VM existent, mais OpenTofu a perdu la mémoire : il veut les créer une seconde fois.</li>
+</ol></div>
+<!--/aide-->
 <p>Sans état, OpenTofu veut <strong>créer</strong> deux VM… qui existent déjà (et l’<code>apply</code> échouerait sur les numéros de VM pris). Avec l’état restauré : plus d’écart.</p>
 <ol start="3" type="1">
 <li>Enregistrez le code, et seulement le code :</li>
@@ -378,7 +524,17 @@ terraform {
 <span id="cb33-2"><a aria-hidden="true" href="#cb33-2" tabindex="-1"></a><span class="bu">source</span> ~/.config/hexalog/proxmox.env</span>
 <span id="cb33-3"><a aria-hidden="true" href="#cb33-3" tabindex="-1"></a><span class="ex">tofu</span> apply</span>
 <span id="cb33-4"><a aria-hidden="true" href="#cb33-4" tabindex="-1"></a><span class="fu">head</span> <span class="at">-c</span> 300 terraform.tfstate <span class="kw">;</span> <span class="bu">echo</span></span>
-<span id="cb33-5"><a aria-hidden="true" href="#cb33-5" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> ssh-ed25519 terraform.tfstate</span></code></pre></div></div>
+<span id="cb33-5"><a aria-hidden="true" href="#cb33-5" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> ssh-ed25519 terraform.tfstate</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ head -c 300 terraform.tfstate ; echo</span>
+{"serial":7,"lineage":"484bec59-…","meta":{"key_provider.pbkdf2.cle":"eyJzYWx0Ijo…"},"encrypted_data":"tcncG1s93xOEQ6B3hWw93rs…<span class="rep">1</span>
+<span class="cmd">$ grep -c ssh-ed25519 terraform.tfstate</span>
+0
+<span class="cmd">$ TF_VAR_phrase_etat=mauvaise-phrase-de-passe tofu plan</span>
+Error message: failed to write backup file: decryption failed for all provided methods<span class="rep">2</span></pre></div>
+<div class="legende"><ol type="1">
+<li><code>encrypted_data</code> : illisible sans la phrase. Le numéro de série et le « sel » restent en clair, c’est normal.</li>
+<li>Aucune porte de secours. Tant que le bloc <code>fallback</code> est là, OpenTofu affiche aussi un avertissement <em>Unencrypted method configured</em> : c’est lui qui vous rappelle de le retirer.</li>
+</ol></div>
+<!--/aide-->
 <p>Résultat attendu : <code>Apply complete! Resources: 0 added…</code>, un état illisible, et <code>0</code>.</p>
 <ol start="3" type="1">
 <li>Retirez la solution de repli (la ligne <code>method "unencrypted"</code> et les deux blocs <code>fallback</code>), puis <code>tofu plan</code> : plus d’écart. Essayez avec une mauvaise phrase de passe (<code>TF_VAR_phrase_etat=mauvaise-phrase-de-passe tofu plan</code>) : que se passe-t-il ?</li>
@@ -412,7 +568,16 @@ terraform {
 <li>Sur 30 VM en production, préférez-vous <code>count</code> ou <code>for_each</code> ? Que se passe-t-il avec <code>count</code> si l’on retire la deuxième VM d’une liste ?</li>
 <li>Comment partageriez-vous l’état avec un collègue qui administre le même cluster ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Que peut faire quelqu’un qui trouve un jeton <code>root</code> ? Et le jeton de <code>tofu@pve</code> ? Cherchez <code>pveum user token remove</code>.</li>
+<li>Avez-vous écrit l’ordre quelque part ? Regardez quelles ressources en citent d’autres.</li>
+<li>« Sur place » parle de la VM (on ne la détruit pas), pas de son <strong>système</strong>.</li>
+<li>Dans un cas, qui sait pourquoi le changement a été fait ? Que dit <code>git log</code> ?</li>
+<li>Qu’est-ce qui a été détruit en même temps que le disque ?</li>
+<li>Avec <code>count</code>, les VM s’appellent <code>[0]</code>, <code>[1]</code>, <code>[2]</code>. Retirez la deuxième : que devient le numéro de la troisième ?</li>
+<li>Peut-il être dans Git ? Peut-on lancer deux <code>apply</code> en même temps ? Cherchez « backend » dans le cours.</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -465,7 +630,19 @@ terraform {
 </tbody>
 </table></div>
 
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Deux messages que vous rencontrerez</strong></p>
+<ul>
+<li><code>var.pve_jeton  Enter a value:</code> et rien ne bouge : OpenTofu attend le jeton au clavier. <code>Ctrl+C</code>, puis <code>source ~/.config/hexalog/proxmox.env</code>.</li>
+<li><code>Error acquiring the state lock</code> : un autre <code>tofu</code> tourne déjà, peut-être dans une autre fenêtre. Trouvez-le (<code>pgrep -a tofu</code>) et terminez-le proprement. N’utilisez <code>-lock=false</code> en aucun cas : deux écritures en même temps abîmeraient l’état.</li>
+</ul></div></div>
+<div class="defi"><div class="titre">Défi : lire un plan plus vite que l’erreur</div><div class="corps"><p>Un camarade modifie vos fichiers <code>.tf</code> pendant que vous ne regardez pas : <strong>une</strong> modification utile, et <strong>une</strong> qui ferait perdre des données (changer <code>vm_id</code>, renommer une VM, changer le stockage du disque…). Vous n’avez droit qu’à <code>tofu plan</code>.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>vous trouvez les deux modifications sans ouvrir les fichiers ;</li>
+<li>vous dites laquelle est dangereuse, et quel mot du plan vous l’a dit ;</li>
+<li>vous remettez le code en ordre avec <code>git diff</code> puis <code>git restore</code>, et le plan redevient vide.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>décrire une VM en code et la créer avec plan puis apply <span class="cp"></span></td><td class="niveaux" data-comp="tp05-1" data-cp="CP4">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>créer un jeton d’API limité au strict nécessaire <span class="cp"></span></td><td class="niveaux" data-comp="tp05-2" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>lire un plan et repérer une modification dangereuse avant de l’appliquer <span class="cp"></span></td><td class="niveaux" data-comp="tp05-3" data-cp="CP6">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>détecter et corriger une dérive <span class="cp"></span></td><td class="niveaux" data-comp="tp05-4" data-cp="CP6">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--></article>

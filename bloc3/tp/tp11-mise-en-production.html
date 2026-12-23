@@ -70,7 +70,52 @@
 <ol start="4" type="1">
 <li>Faites approuver la demande par M. CHADEYRON (le comité des changements) avant de passer à la suite.</li>
 </ol>
-<h2 id="partie-b.-la-production-continue-5-min">Partie B. La production continue (5 min)</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>Trois lignes d’un plan minuté</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>Heure prévue</th>
+<th>Étape</th>
+<th>Machine</th>
+<th>Commande ou action</th>
+<th>Critère de réussite</th>
+<th>Heure réelle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>20:00</td>
+<td>Page de maintenance</td>
+<td>srv-lnx-01</td>
+<td>D.1</td>
+<td><code>503</code></td>
+<td>20:01</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>20:05</td>
+<td>Synchronisation finale</td>
+<td>ctl-lnx-01</td>
+<td>D.2</td>
+<td>mêmes lignes, même empreinte, EXP-27-0300 présente</td>
+<td>20:09</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>20:15</strong></td>
+<td><strong>Point de décision</strong></td>
+<td></td>
+<td>tous les critères ?</td>
+<td>go / no go, décidé par : …</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Trois qualités : chaque critère est <strong>observable</strong> (un nombre, un mot affiché), chaque étape a une <strong>durée</strong>, et le <strong>point de décision</strong> a une heure. Sans heure, on ne renonce jamais : on essaie « encore cinq minutes ».</p></div></details>
+<details class="volet comprendre"><summary><span class="genre">Comprendre</span>Pourquoi écrire les critères de no go <strong>avant</strong> ?</summary><div class="corps"><p>À 20 h 40, fatigué, avec un chef derrière vous, « ça marche presque » devient facilement « ça marche ». Un critère écrit à froid décide à votre place. Un bon critère de no go contient un chiffre et une heure : « empreintes différentes à 20 h 15 → retour arrière ».</p></div></details>
+<!--/aide--><h2 id="partie-b.-la-production-continue-5-min">Partie B. La production continue (5 min)</h2>
 <p>Pendant que vous prépariez, les agences ont continué à travailler. Simulez une saisie sur la production :</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : srv-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="fu">sudo</span> mariadb intranet <span class="at">-e</span> <span class="st">"INSERT INTO expeditions (reference, client, destination, statut, date_prevue) VALUES ('EXP-27-0300','Saisie avant bascule','Brive-la-Gaillarde','à planifier',CURDATE())"</span></span>
 <span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost/sante.php</span></code></pre></div></div>
@@ -130,7 +175,27 @@ server {
 }</code></pre></div>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : srv-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="fu">sudo</span> nano /etc/nginx/sites-available/intranet-cloud</span>
 <span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> /etc/nginx/sites-enabled/</span>
-<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span></span></code></pre></div></div>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a># « nginx -t » seul ne lit que les sites actifs : on essaie chaque nouveau site à part</span>
+for s in maintenance intranet-cloud ; do
+  printf 'events {}\nhttp { include /etc/nginx/sites-available/%s; }\n' $s &gt; /tmp/essai-$s.conf
+  sudo nginx -t -c /tmp/essai-$s.conf
+done
+rm /tmp/essai-*.conf</code></pre></div></div><!--aide--><div class="callout warn"><div class="callout-body"><p class="callout-titre"><strong><code>nginx -t</code> ne vérifie que les sites actifs</strong></p>
+<p>Vos deux nouveaux fichiers sont dans <code>sites-available</code>, sans lien dans <code>sites-enabled</code>. Un simple <code>sudo nginx -t</code> répond <em>successful</em>… <strong>sans les avoir lus</strong>. L’erreur n’apparaîtrait que pendant la fenêtre, au pire moment. D’où la boucle : elle fabrique, pour chaque fichier, une petite configuration qui ne contient que lui.</p></div></div>
+<div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>srv-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ ls -l /etc/nginx/sites-enabled/</span>
+lrwxrwxrwx 1 root root 35 … intranet -&gt; /etc/nginx/sites-available/intranet<span class="rep">1</span>
+<span class="cmd">$ for s in maintenance intranet-cloud ; do … done</span>
+nginx: configuration file /tmp/essai-maintenance.conf test is successful
+nginx: configuration file /tmp/essai-intranet-cloud.conf test is successful<span class="rep">2</span></pre></div>
+<div class="legende"><ol type="1">
+<li>Le site actif est toujours l’intranet local : rien n’a changé pour les utilisateurs.</li>
+<li>Il vous faut <strong>deux</strong> fois <em>successful</em>.</li>
+</ol></div>
+<details class="volet comprendre"><summary><span class="genre">Comprendre</span>Basculer, c’est déplacer une flèche</summary><div class="corps"><pre><code>sites-enabled/intranet ──▶ sites-available/intranet         (avant)
+sites-enabled/intranet ──▶ sites-available/maintenance      (pendant)
+sites-enabled/intranet ──▶ sites-available/intranet-cloud   (après)</code></pre>
+<p><code>ln -sf</code> remplace le lien, puis <code>reload</code> fait relire la configuration sans couper les connexions en cours. Le retour arrière est le même geste, vers le premier fichier : c’est ce qui le rend si rapide.</p></div></details>
+<!--/aide-->
 <p>Le site actif est toujours <code>intranet</code> (le site local). Les deux nouveaux fichiers sont prêts mais inactifs. Basculer revient à changer le lien <code>/etc/nginx/sites-enabled/intranet</code>, puis recharger nginx.</p>
 <h2 id="partie-d.-la-fenêtre-de-maintenance-30-min-chronométrée">Partie D. La fenêtre de maintenance (30 min, chronométrée)</h2>
 <p>Suivez votre plan <strong>ligne par ligne</strong>, et notez l’heure réelle de chaque étape dans la dernière colonne. Annoncez chaque étape à voix haute à votre binôme, qui joue le rôle du responsable du changement.</p>
@@ -139,8 +204,15 @@ server {
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : srv-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="fu">date</span> +%T</span>
 <span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a><span class="fu">sudo</span> ln <span class="at">-sf</span> /etc/nginx/sites-available/maintenance /etc/nginx/sites-enabled/intranet</span>
-<span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> systemctl reload nginx</span>
-<span id="cb11-4"><a aria-hidden="true" href="#cb11-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">"%{http_code}\n"</span> http://localhost/</span></code></pre></div></div>
+<span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> systemctl reload nginx &amp;&amp; sleep 1</span>
+<span id="cb11-4"><a aria-hidden="true" href="#cb11-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">"%{http_code}\n"</span> http://localhost/</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>srv-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ sudo nginx -t &amp;&amp; sudo systemctl reload nginx &amp;&amp; sleep 1</span>
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+<span class="cmd">$ curl -s -o /dev/null -w "%{http_code}\n" http://localhost/</span>
+503<span class="rep">1</span></pre></div>
+<div class="legende"><ol type="1">
+<li>503 veut dire « service indisponible <strong>pour l’instant</strong> » : les navigateurs et la supervision comprennent que c’est temporaire. Le <code>sleep 1</code> laisse à nginx le temps de remplacer ses anciens processus ; sans lui, la première réponse vient parfois encore de l’ancien site.</li>
+</ol></div>
+<!--/aide-->
 <p>Critère : <code>503</code>, et la page de maintenance dans un navigateur.</p>
 <ol start="2" type="1">
 <li><strong>Synchronisation finale</strong> des données, depuis le poste de contrôle :</li>
@@ -154,16 +226,30 @@ server {
 <span id="cb12-7"><a aria-hidden="true" href="#cb12-7" tabindex="-1"></a><span class="va">Q</span><span class="op">=</span><span class="st">"SELECT COUNT(*) AS lignes, MD5(GROUP_CONCAT(reference, client, destination, statut, date_prevue ORDER BY reference)) AS empreinte FROM expeditions"</span></span>
 <span id="cb12-8"><a aria-hidden="true" href="#cb12-8" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-t</span> sysadmin@10.20.N.20 <span class="st">"sudo mariadb intranet -e </span><span class="dt">\"</span><span class="va">$Q</span><span class="dt">\"</span><span class="st">"</span></span>
 <span id="cb12-9"><a aria-hidden="true" href="#cb12-9" tabindex="-1"></a><span class="va">$BASE</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$Q</span><span class="st">"</span></span>
-<span id="cb12-10"><a aria-hidden="true" href="#cb12-10" tabindex="-1"></a><span class="fu">date</span> +%T</span></code></pre></div></div>
+<span id="cb12-10"><a aria-hidden="true" href="#cb12-10" tabindex="-1"></a><span class="fu">date</span> +%T</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ ssh -t sysadmin@10.20.9.20 "sudo mariadb intranet -e \"$Q\""</span>
+|     15 | 7994a405b582830d63fd270bd4cc2600 |
+<span class="cmd">$ $BASE -e "$Q"</span>
+|     15 | 7994a405b582830d63fd270bd4cc2600 |<span class="rep">1</span></pre></div>
+<div class="legende"><ol type="1">
+<li>Quinze, et non quatorze : la saisie EXP-27-0300 est arrivée. L’empreinte n’est plus celle de la répétition, et c’est normal, puisque les données ont changé. Ce qui compte, c’est qu’elle soit <strong>la même des deux côtés</strong>.</li>
+</ol></div>
+<!--/aide-->
 <p>Critère : mêmes lignes, même empreinte, et <code>EXP-27-0300</code> présente dans le cloud. Sinon : <strong>no go</strong>, retour arrière.</p>
 <ol start="3" type="1">
 <li><strong>Bascule</strong> du point d’entrée :</li>
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : srv-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a><span class="fu">date</span> +%T</span>
 <span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a><span class="fu">sudo</span> ln <span class="at">-sf</span> /etc/nginx/sites-available/intranet-cloud /etc/nginx/sites-enabled/intranet</span>
-<span id="cb13-3"><a aria-hidden="true" href="#cb13-3" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> systemctl reload nginx</span>
+<span id="cb13-3"><a aria-hidden="true" href="#cb13-3" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> systemctl reload nginx &amp;&amp; sleep 1</span>
 <span id="cb13-4"><a aria-hidden="true" href="#cb13-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost/sante.php</span>
-<span id="cb13-5"><a aria-hidden="true" href="#cb13-5" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost/ <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> <span class="st">"Version.*"</span></span></code></pre></div></div>
+<span id="cb13-5"><a aria-hidden="true" href="#cb13-5" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost/ <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> <span class="st">"Version.*"</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>srv-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ curl -s http://localhost/sante.php</span>
+BASE-OK expeditions=15
+<span class="cmd">$ curl -s http://localhost/ | grep -o "Version.*"</span>
+Version 1.1, servie par AWS Paris, ECS.&lt;/p&gt;<span class="rep">1</span></pre></div>
+<div class="legende"><ol type="1">
+<li>La seule preuve que la page vient bien du cloud. <code>BASE-OK</code> seul ne suffit pas : l’ancien site l’affichait aussi.</li>
+</ol></div>
+<!--/aide-->
 <p>Critère : <code>BASE-OK</code> avec le bon nombre d’expéditions, et « servie par AWS Paris, ECS ».</p>
 <h2 id="partie-e.-recette-et-décision-20-min">Partie E. Recette et décision (20 min)</h2>
 <p>Exécutez les tests, reportez chaque résultat dans <code>~/hexalog/docs/pv-recette-bascule.md</code> (test, résultat attendu, résultat obtenu, conforme oui ou non) :</p>
@@ -203,12 +289,18 @@ server {
 <p>Avant de rouvrir aux utilisateurs (donc avant le point de non-retour : aucune saisie n’a encore été faite dans le cloud), essayez le retour arrière, pour de vrai :</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : srv-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a><span class="fu">date</span> +%T</span>
 <span id="cb14-2"><a aria-hidden="true" href="#cb14-2" tabindex="-1"></a><span class="fu">sudo</span> ln <span class="at">-sf</span> /etc/nginx/sites-available/intranet /etc/nginx/sites-enabled/intranet</span>
-<span id="cb14-3"><a aria-hidden="true" href="#cb14-3" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> systemctl reload nginx</span>
+<span id="cb14-3"><a aria-hidden="true" href="#cb14-3" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> systemctl reload nginx &amp;&amp; sleep 1</span>
 <span id="cb14-4"><a aria-hidden="true" href="#cb14-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://localhost/sante.php</span>
 <span id="cb14-5"><a aria-hidden="true" href="#cb14-5" tabindex="-1"></a><span class="fu">date</span> +%T</span></code></pre></div></div>
 <p>L’intranet est de nouveau servi localement, avec ses données intactes. Mesurez la durée, puis rebasculez vers le cloud (partie D.3) et vérifiez de nouveau la page de santé. Complétez la section « Retour arrière » du plan avec la durée <strong>mesurée</strong>, et ce qu’il faudrait faire en plus <strong>après</strong> le point de non-retour (rapatrier les saisies faites dans le cloud : TP 10, partie H).</p>
 <p>Fin de la fenêtre : notez l’heure, calculez la durée totale d’interruption (de la page de maintenance à la fin de la recette), comparez avec la fenêtre autorisée.</p>
-<h2 id="partie-g.-après-la-bascule-45-min">Partie G. Après la bascule (45 min)</h2>
+<!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Le point de non-retour</summary><div class="corps"><pre><code> maintenance      bascule      recette      RÉOUVERTURE      première saisie
+ ─────●──────────────●────────────●──────────────●─────────────────●──────────▶
+      │◀── retour arrière sans rien perdre ─────▶│                 │
+                                                 │◀─ revenir = perdre
+                                                 │   ou rapatrier des saisies</code></pre>
+<p>Avant la réouverture, revenir en arrière ne coûte rien. Après la première saisie dans le cloud, cette saisie n’existe <strong>que</strong> là-bas. C’est pour cela que l’on essaie le retour arrière <strong>avant</strong> de rouvrir, et que la recette se fait portes fermées.</p></div></details>
+<!--/aide--><h2 id="partie-g.-après-la-bascule-45-min">Partie G. Après la bascule (45 min)</h2>
 <ol type="1">
 <li><strong>Communication</strong> : rédigez le message de fin de maintenance aux utilisateurs (5 lignes : c’est fait, ce qui change, ce qui ne change pas, qui contacter), dans <code>docs/communication-bascule.md</code>.</li>
 <li><strong>Fiche d’exploitation</strong> du nouveau service, dans <code>docs/exploitation-intranet-aws.md</code> : architecture (schéma), où sont les choses (code, secrets, état), comment vérifier que tout va bien, redémarrer l’application, déployer une nouvelle version, restaurer la base depuis une sauvegarde, revenir sur site ; contacts et escalade.</li>
@@ -219,10 +311,17 @@ server {
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> add docs</span>
 <span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Bascule de l'intranet vers AWS (RFC-2027-014) : plan, recette, exploitation"</span></span></code></pre></div></div>
 <p>Snapshot <code>s11-bascule</code> de ctl-lnx-01 et de srv-lnx-01. <strong>Ne supprimez rien</strong> sur srv-lnx-01 : la base locale reste la solution de repli pendant la période de surveillance.</p>
-<h2 id="vérifications">Vérifications</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>Un message de fin de maintenance</summary><div class="corps"><blockquote>
+<p><strong>Objet : l’intranet est de nouveau disponible</strong></p>
+<p>Bonjour, Le déménagement de l’intranet est terminé depuis 20 h 38. Vous y accédez comme avant, à la même adresse, et toutes vos expéditions sont là, y compris celles saisies aujourd’hui. Si une page ne s’affiche pas, actualisez-la une fois. Si le problème continue, ou si une expédition manque, appelez le support au poste 200 en donnant sa référence. Merci pour votre patience.</p>
+</blockquote>
+<p>Aucun mot technique : ni AWS, ni base de données. L’utilisateur veut savoir si c’est fini, si ses données sont là, et qui appeler.</p></div></details>
+<div class="callout tip"><div class="callout-body"><p class="callout-titre"><strong>Tester une fiche d’exploitation</strong></p>
+<p>La seule vraie relecture, c’est de <strong>regarder quelqu’un d’autre s’en servir sans parler</strong>. Chaque fois que votre binôme lève les yeux vers vous, il manque une phrase à la fiche. Notez-la.</p></div></div>
+<!--/aide--><h2 id="vérifications">Vérifications</h2>
 <ul class="task-list">
 <li><label><input type="checkbox">RFC rédigée et approuvée avant toute action ; plan minuté avec critères de réussite et de no go.</label></li>
-<li><label><input type="checkbox">Les deux configurations nginx préparées et validées (<code>nginx -t</code>) avant la fenêtre.</label></li>
+<li><label><input type="checkbox">Les deux configurations nginx préparées et validées une par une (<code>nginx -t -c</code>) avant la fenêtre.</label></li>
 <li><label><input type="checkbox">Synchronisation finale : <code>EXP-27-0300</code> dans le cloud, lignes et empreinte identiques.</label></li>
 <li><label><input type="checkbox">Bascule : l’intranet est servi par AWS via <code>http://10.20.N.20</code>.</label></li>
 <li><label><input type="checkbox">Recette des quatre niveaux, décision notée ; retour arrière essayé, chronométré, puis rebascule.</label></li>
@@ -236,7 +335,14 @@ server {
 <li>Qu’aurait changé une stratégie bleu-vert ici ? Et une réplication de la base au lieu de l’export final ?</li>
 <li>Qu’avez-vous appris pendant le transfert de compétences sur la qualité de votre fiche d’exploitation ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Vos <code>date +%T</code> sont faits pour cela. Quelle étape pourrait être préparée avant la fenêtre ?</li>
+<li>Refaites le jeu du TP 1 : débranchez-le en pensée. Et que faudrait-il changer pour que les navigateurs aillent directement au répartiteur ?</li>
+<li>Où a-t-elle pu être saisie ? À quelle heure, par rapport à la bascule ? Quelle base n’est plus consultée depuis ? Listez les journaux à croiser <strong>avant</strong> de conclure.</li>
+<li>Combien de temps les deux environnements vivraient-ils côte à côte ? Et qui écrirait dans quelle base ?</li>
+<li>Relisez vos notes : combien de fois votre binôme vous a-t-il posé une question ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -277,7 +383,14 @@ server {
 </tbody>
 </table></div>
 
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : la bascule racontée par ses journaux</div><div class="corps"><p>Sans utiliser vos notes, reconstituez l’heure exacte de chaque étape à partir des seuls journaux : <code>/var/log/nginx/access.log</code> et <code>journalctl -u nginx</code> sur <code>srv-lnx-01</code>, les journaux de Docker sur <code>ctl-lnx-01</code>.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>vous retrouvez l’heure du premier <code>503</code>, du premier <code>200</code> servi par le cloud et de l’essai de retour arrière ;</li>
+<li>l’écart avec votre plan minuté est inférieur à une minute, ou bien vous l’expliquez ;</li>
+<li>vous savez dire combien de requêtes ont reçu la page de maintenance (indice : <code>awk '$9 == 503'</code>).</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>rédiger une demande de changement et un plan minuté <span class="cp"></span></td><td class="niveaux" data-comp="tp11-1" data-cp="CP6">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>conduire une bascule et décider go ou no go sur des critères <span class="cp"></span></td><td class="niveaux" data-comp="tp11-2" data-cp="CP6">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>exécuter un retour arrière et le chronométrer <span class="cp"></span></td><td class="niveaux" data-comp="tp11-3" data-cp="CP6">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>transmettre un service à l’équipe d’exploitation <span class="cp"></span></td><td class="niveaux" data-comp="tp11-4" data-cp="CP6">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--></article>

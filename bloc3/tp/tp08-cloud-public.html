@@ -42,7 +42,55 @@
 <!--aide--><div class="competences"><p>Ce que vous saurez faire à la fin de ce TP</p><ul><li>utiliser la ligne de commande AWS (S3, EC2, IAM) <span class="cp">CP4</span></li><li>écrire une politique IAM de moindre privilège et la vérifier par simulation <span class="cp">CP9</span></li><li>décrire un réseau cloud en code (VPC, sous-réseaux, routes) <span class="cp">CP4</span></li><li>estimer un coût mensuel et dire ce qui pèse le plus <span class="cp">CP5</span></li></ul><p class="note">CP : compétence du titre professionnel Administrateur d’infrastructures sécurisées. Vous ferez le bilan de ces compétences à la fin de la page.</p></div>
 <!--/aide--><h2 id="ce-que-vous-construisez">Ce que vous construisez</h2>
 <div class="diagram"><div class="mermaid-svg"><svg id="mmd0-223469" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 798.046875px;" viewBox="0 0 798.046875 885.2656860351562" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd0-223469{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;fill:#1d2530;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd0-223469 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd0-223469 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd0-223469 .error-icon{fill:#f5f6f8;}#mmd0-223469 .error-text{fill:#1d2530;stroke:#1d2530;}#mmd0-223469 .edge-thickness-normal{stroke-width:1px;}#mmd0-223469 .edge-thickness-thick{stroke-width:3.5px;}#mmd0-223469 .edge-pattern-solid{stroke-dasharray:0;}#mmd0-223469 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd0-223469 .edge-pattern-dashed{stroke-dasharray:3;}#mmd0-223469 .edge-pattern-dotted{stroke-dasharray:2;}#mmd0-223469 .marker{fill:#4a5563;stroke:#4a5563;}#mmd0-223469 .marker.cross{stroke:#4a5563;}#mmd0-223469 svg{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:14px;}#mmd0-223469 p{margin:0;}#mmd0-223469 .label{font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2530;}#mmd0-223469 .cluster-label text{fill:#1f3a5f;}#mmd0-223469 .cluster-label span{color:#1f3a5f;}#mmd0-223469 .cluster-label span p{background-color:transparent;}#mmd0-223469 .label text,#mmd0-223469 span{fill:#1d2530;color:#1d2530;}#mmd0-223469 .node rect,#mmd0-223469 .node circle,#mmd0-223469 .node ellipse,#mmd0-223469 .node polygon,#mmd0-223469 .node path{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1px;}#mmd0-223469 .rough-node .label text,#mmd0-223469 .node .label text,#mmd0-223469 .image-shape .label,#mmd0-223469 .icon-shape .label{text-anchor:middle;}#mmd0-223469 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd0-223469 .rough-node .label,#mmd0-223469 .node .label,#mmd0-223469 .image-shape .label,#mmd0-223469 .icon-shape .label{text-align:center;}#mmd0-223469 .node.clickable{cursor:pointer;}#mmd0-223469 .root .anchor path{fill:#4a5563!important;stroke-width:0;stroke:#4a5563;}#mmd0-223469 .arrowheadPath{fill:#000000;}#mmd0-223469 .edgePath .path{stroke:#4a5563;stroke-width:1px;}#mmd0-223469 .flowchart-link{stroke:#4a5563;fill:none;}#mmd0-223469 .edgeLabel{background-color:#ffffff;text-align:center;}#mmd0-223469 .edgeLabel p{background-color:#ffffff;}#mmd0-223469 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-223469 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd0-223469 .cluster rect{fill:#f5f6f8;stroke:#9aa5b4;stroke-width:1px;}#mmd0-223469 .cluster text{fill:#1f3a5f;}#mmd0-223469 .cluster span{color:#1f3a5f;}#mmd0-223469 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:12px;background:#f5f6f8;border:1px solid #9aa5b4;border-radius:2px;pointer-events:none;z-index:100;}#mmd0-223469 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1d2530;}#mmd0-223469 rect.text{fill:none;stroke-width:0;}#mmd0-223469 .icon-shape,#mmd0-223469 .image-shape{background-color:#ffffff;text-align:center;}#mmd0-223469 .icon-shape p,#mmd0-223469 .image-shape p{background-color:#ffffff;padding:2px;}#mmd0-223469 .icon-shape .label rect,#mmd0-223469 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mmd0-223469 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd0-223469 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd0-223469 .node .neo-node{stroke:#1f3a5f;}#mmd0-223469 [data-look="neo"].node rect,#mmd0-223469 [data-look="neo"].cluster rect,#mmd0-223469 [data-look="neo"].node polygon{stroke:url(#mmd0-223469-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd0-223469 [data-look="neo"].node path{stroke:url(#mmd0-223469-gradient);stroke-width:1px;}#mmd0-223469 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 [data-look="neo"].node .neo-line path{stroke:#1f3a5f;filter:none;}#mmd0-223469 [data-look="neo"].node circle{stroke:url(#mmd0-223469-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd0-223469 [data-look="neo"].icon-shape .icon{fill:url(#mmd0-223469-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd0-223469-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd0-223469 :root{--mermaid-font-family:Arial,'Liberation Sans','DejaVu Sans',sans-serif;}</style><g><marker id="mmd0-223469_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd0-223469_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-223469_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-223469_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-223469_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd0-223469_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd0-223469_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd0-223469_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M339.523,842.266L526.969,842.266L579.875,842.266" id="mmd0-223469-L_PC_D_0" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_PC_D_0" data-points="W3sieCI6MzM5LjUyMzQzNzUsInkiOjg0Mi4yNjU2ODYwMzUxNTYyfSx7IngiOjUyNi45Njg3NSwieSI6ODQyLjI2NTY4NjAzNTE1NjJ9LHsieCI6NTgzLjg3NSwieSI6ODQyLjI2NTY4NjAzNTE1NjJ9XQ==" data-look="classic" marker-end="url(#mmd0-223469_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(526.96875, 842.2656860351562)"><g class="label" data-id="L_PC_D_0" transform="translate(-31.90625, -10.5)"><foreignObject width="63.8125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>estimation</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="root" transform="translate(0, 0)"><g class="clusters"><g class="cluster " id="mmd0-223469-CTL" data-look="classic"><rect style="" x="8" y="8" width="462.0625" height="749.2656860351562"></rect><g class="cluster-label " transform="translate(194.6796875, 8)"><foreignObject width="88.703125" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>ctl-lnx-01 · .50</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M144.828,115.5L144.828,153L154.908,186.668" id="mmd0-223469-L_CLI_F_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CLI_F_0" data-points="W3sieCI6MTQ0LjgyODEyNSwieSI6MTE1LjV9LHsieCI6MTQ0LjgyODEyNSwieSI6MTUzfSx7IngiOjE1Ni4wNTQ5NDg3ODI2MTg4NSwieSI6MTkwLjV9XQ==" data-look="classic" marker-end="url(#mmd0-223469_flowchart-v2-pointEnd)"></path><path d="M325.734,115.5L325.734,153L315.655,186.668" id="mmd0-223469-L_TOFU_F_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TOFU_F_0" data-points="W3sieCI6MzI1LjczNDM3NSwieSI6MTE1LjV9LHsieCI6MzI1LjczNDM3NSwieSI6MTUzfSx7IngiOjMxNC41MDc1NTEyMTczODExNSwieSI6MTkwLjV9XQ==" data-look="classic" marker-end="url(#mmd0-223469_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_CLI_F_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_TOFU_F_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="root" transform="translate(81.578125, 182.5)"><g class="clusters"><g class="cluster " id="mmd0-223469-F" data-look="classic"><rect style="" x="8" y="8" width="291.40625" height="529.2657165527344"></rect><g class="cluster-label " transform="translate(96.7734375, 8)"><foreignObject width="113.859375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Floci : AWS émulé<br>127.0.0.1:4566</p></span></div></foreignObject></g></g></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g class="node default  " id="mmd0-223469-flowchart-S3-4" data-look="classic" transform="translate(153.703125, 92.63285827636719)"><path d="M0,14.42190723012641 a85.2109375,14.42190723012641 0,0,0 170.421875,0 a85.2109375,14.42190723012641 0,0,0 -170.421875,0 l0,70.42190723012641 a85.2109375,14.42190723012641 0,0,0 170.421875,0 l0,-70.42190723012641" class="basic label-container outer-path" style="" label-offset-y="14.42190723012641" transform="translate(-85.2109375, -49.63286084518961)"></path><g class="label" style="" transform="translate(-78.2109375, -11.666666666666666)"><rect></rect><foreignObject width="156.421875" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>S3<br>hexalog-documents-etuN</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-IAM-5" data-look="classic" transform="translate(153.703125, 227.26571655273438)"><rect class="basic label-container" style="" x="-80.9140625" y="-35" width="161.828125" height="70"></rect><g class="label" style="" transform="translate(-52.9140625, -21)"><rect></rect><foreignObject width="105.828125" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>IAM<br>utilisateur lecteur</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-VPC-6" data-look="classic" transform="translate(153.703125, 347.2657165527344)"><rect class="basic label-container" style="" x="-95.703125" y="-35" width="191.40625" height="70"></rect><g class="label" style="" transform="translate(-67.703125, -21)"><rect></rect><foreignObject width="135.40625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>VPC hexalog<br>2 zones, public / privé</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-EC2-7" data-look="classic" transform="translate(153.703125, 467.2657165527344)"><rect class="basic label-container" style="" x="-73.53125" y="-35" width="147.0625" height="70"></rect><g class="label" style="" transform="translate(-45.53125, -21)"><rect></rect><foreignObject width="91.0625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>EC2<br>(un conteneur)</p></span></div></foreignObject></g></g></g></g><g class="node default  " id="mmd0-223469-flowchart-CLI-0" data-look="classic" transform="translate(144.828125, 80.5)"><rect class="basic label-container" style="" x="-57.953125" y="-35" width="115.90625" height="70"></rect><g class="label" style="" transform="translate(-29.953125, -21)"><rect></rect><foreignObject width="59.90625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>aws (CLI)<br>profil floci</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-TOFU-2" data-look="classic" transform="translate(325.734375, 80.5)"><rect class="basic label-container" style="" x="-72.953125" y="-35" width="145.90625" height="70"></rect><g class="label" style="" transform="translate(-44.953125, -21)"><rect></rect><foreignObject width="89.90625" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>tofu<br>~/hexalog/aws</p></span></div></foreignObject></g></g></g></g><g class="node default  " id="mmd0-223469-flowchart-PC-8" data-look="classic" transform="translate(239.03125, 842.2656860351562)"><rect class="basic label-container" style="" x="-100.4921875" y="-35" width="200.984375" height="70"></rect><g class="label" style="" transform="translate(-72.4921875, -21)"><rect></rect><foreignObject width="144.984375" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Votre PC<br>simulateur de prix AWS</p></span></div></foreignObject></g></g><g class="node default  " id="mmd0-223469-flowchart-D-9" data-look="classic" transform="translate(686.9609375, 842.2656860351562)"><rect class="basic label-container" style="" x="-103.0859375" y="-24.5" width="206.171875" height="49"></rect><g class="label" style="" transform="translate(-75.0859375, -10.5)"><rect></rect><foreignObject width="150.171875" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>docs/estimation-aws.md</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd0-223469-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd0-223469-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd0-223469-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f3a5f" stop-opacity="1"></stop><stop offset="100%" stop-color="#2d6a3e" stop-opacity="1"></stop></linearGradient></svg></div></div>
-<h2 id="partie-a.-installer-la-ligne-de-commande-aws-15-min">Partie A. Installer la ligne de commande AWS (15 min)</h2>
+<!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Traduire : du lab à AWS</summary><div class="corps"><p>Vous connaissez déjà presque tout, sous d’autres noms.</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Dans votre lab</th>
+<th>Chez AWS</th>
+<th>Différence importante</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>le réseau <code>10.20.N.0/24</code></td>
+<td>un <strong>VPC</strong> et ses sous-réseaux</td>
+<td>un sous-réseau appartient à <strong>une</strong> zone</td>
+</tr>
+<tr class="even">
+<td>une VM Proxmox</td>
+<td>une instance <strong>EC2</strong></td>
+<td>payée à la seconde, même si elle ne fait rien</td>
+</tr>
+<tr class="odd">
+<td><code>ufw</code> sur chaque serveur</td>
+<td>un <strong>groupe de sécurité</strong></td>
+<td>attaché à la ressource, pas dans le système</td>
+</tr>
+<tr class="even">
+<td>un compte et <code>sudo</code></td>
+<td>un utilisateur et une politique <strong>IAM</strong></td>
+<td>les droits portent sur l’API</td>
+</tr>
+<tr class="odd">
+<td>un dossier partagé</td>
+<td>un seau <strong>S3</strong></td>
+<td>pas un disque : des objets, par HTTP</td>
+</tr>
+<tr class="even">
+<td>MariaDB sur <code>app-02</code></td>
+<td>une instance <strong>RDS</strong></td>
+<td>vous n’avez pas accès au système</td>
+</tr>
+<tr class="odd">
+<td>un site de secours</td>
+<td>une autre <strong>zone de disponibilité</strong></td>
+<td>un autre bâtiment, à quelques kilomètres</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<!--/aide--><h2 id="partie-a.-installer-la-ligne-de-commande-aws-15-min">Partie A. Installer la ligne de commande AWS (15 min)</h2>
 <p>L’AWS CLI s’installe avec le programme d’installation officiel d’AWS :</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> unzip mariadb-client jq</span>
 <span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="bu">cd</span> /tmp</span>
@@ -105,7 +153,25 @@
 <span id="cb8-4"><a aria-hidden="true" href="#cb8-4" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'export AWS_PROFILE=floci'</span> <span class="op">&gt;&gt;</span> ~/.bashrc <span class="kw">&amp;&amp;</span> <span class="bu">source</span> ~/.bashrc</span>
 <span id="cb8-5"><a aria-hidden="true" href="#cb8-5" tabindex="-1"></a><span class="ex">aws</span> sts get-caller-identity</span>
 <span id="cb8-6"><a aria-hidden="true" href="#cb8-6" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-regions <span class="at">--query</span> <span class="st">'Regions[?starts_with(RegionName, `eu-`)].RegionName'</span></span>
-<span id="cb8-7"><a aria-hidden="true" href="#cb8-7" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-availability-zones <span class="at">--query</span> <span class="st">'AvailabilityZones[].ZoneName'</span></span></code></pre></div></div>
+<span id="cb8-7"><a aria-hidden="true" href="#cb8-7" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-availability-zones <span class="at">--query</span> <span class="st">'AvailabilityZones[].ZoneName'</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>émulateur</i></div><pre><span class="cmd">$ aws sts get-caller-identity --output json</span>
+{
+    "UserId": "000000000000",
+    "Account": "000000000000",<span class="rep">1</span>
+    "Arn": "arn:aws:iam::000000000000:root"<span class="rep">2</span>
+}</pre></div>
+<div class="legende"><ol type="1">
+<li>Le compte de l’émulateur. Un vrai compte a douze chiffres différents : <strong>le premier réflexe</strong> avant toute commande est de vérifier dans quel compte on est.</li>
+<li><code>root</code> : le propriétaire du compte. Dans le vrai AWS, on ne travaille jamais avec lui.</li>
+</ol></div>
+<details class="volet comprendre"><summary><span class="genre">Comprendre</span>Lire un ARN, le nom complet de toute ressource AWS</summary><div class="corps"><p><code>arn:aws:iam::000000000000:user/compta-lecteur</code></p>
+<p><code>arn</code> : <code>aws</code> : <strong>service</strong> : <strong>région</strong> (vide, IAM est mondial) : <strong>compte</strong> : <strong>ressource</strong></p>
+<p>Pour S3, région et compte sont vides, car le nom d’un seau est unique au monde : <code>arn:aws:s3:::hexalog-documents-etuN</code>. Avec <code>/*</code> au bout, on parle <strong>des objets</strong> du seau, sans, du seau lui-même. Oublier l’un des deux est l’erreur classique.</p></div></details>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Un tableau vide, avec seulement un titre ?</strong></p>
+<pre><code>------------------
+|CreateDBSnapshot|
++----------------+</code></pre>
+<p>La commande a <strong>réussi</strong>. Quand la réponse est un seul mot, l’affichage en tableau ne le montre pas. Ajoutez <code>--output text</code> pour le lire.</p></div></div>
+<!--/aide-->
 <p>Résultat attendu : le compte <code>000000000000</code> (celui de l’émulateur), les régions européennes, et trois zones à Paris.</p>
 <h2 id="partie-c.-le-stockage-objet-s3-25-min">Partie C. Le stockage objet : S3 (25 min)</h2>
 <ol type="1">
@@ -120,7 +186,14 @@
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"version 1"</span> <span class="op">&gt;</span> /tmp/note.txt <span class="kw">&amp;&amp;</span> <span class="ex">aws</span> s3 cp /tmp/note.txt s3://hexalog-documents-etuN/note.txt</span>
 <span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"version 2, écrasée par erreur"</span> <span class="op">&gt;</span> /tmp/note.txt <span class="kw">&amp;&amp;</span> <span class="ex">aws</span> s3 cp /tmp/note.txt s3://hexalog-documents-etuN/note.txt</span>
-<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="ex">aws</span> s3api list-object-versions <span class="at">--bucket</span> hexalog-documents-etuN <span class="at">--prefix</span> note.txt <span class="at">--query</span> <span class="st">'Versions[].[VersionId,IsLatest,LastModified]'</span></span></code></pre></div></div>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="ex">aws</span> s3api list-object-versions <span class="at">--bucket</span> hexalog-documents-etuN <span class="at">--prefix</span> note.txt <span class="at">--query</span> <span class="st">'Versions[].[VersionId,IsLatest,LastModified]'</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre>|                              ListObjectVersions                              |
+|  c3561a37-1f1b-4a40-8d0e-8c989171b392 |  True  |  2026-12-23T07:26:06+00:00  |<span class="rep">1</span>
+|  a6a5d8b5-f872-41d0-8f8b-442bd1ac0a2c |  False |  2026-12-23T07:26:05+00:00  |<span class="rep">2</span></pre></div>
+<div class="legende"><ol type="1">
+<li>La version courante (celle que l’on obtient sans rien préciser).</li>
+<li>La version écrasée. Son identifiant est celui à copier dans <code>--version-id</code>.</li>
+</ol></div>
+<!--/aide-->
 <p>Récupérez la première version avec <code>aws s3api get-object --bucket hexalog-documents-etuN --key note.txt --version-id ID /tmp/recuperee.txt</code> (remplacez <code>ID</code>), puis affichez-la.</p>
 <ol start="3" type="1">
 <li>Un seau n’est <strong>jamais</strong> public par défaut. Vérifiez-le, et laissez-le ainsi :</li>
@@ -160,7 +233,22 @@
 <span id="cb14-2"><a aria-hidden="true" href="#cb14-2" tabindex="-1"></a>  <span class="at">--policy-source-arn</span> arn:aws:iam::000000000000:user/compta-lecteur <span class="dt">\</span></span>
 <span id="cb14-3"><a aria-hidden="true" href="#cb14-3" tabindex="-1"></a>  <span class="at">--action-names</span> s3:GetObject s3:PutObject s3:DeleteObject s3:DeleteBucket ec2:RunInstances <span class="dt">\</span></span>
 <span id="cb14-4"><a aria-hidden="true" href="#cb14-4" tabindex="-1"></a>  <span class="at">--resource-arns</span> <span class="st">"arn:aws:s3:::hexalog-documents-etuN/docs/recette-socle.md"</span> <span class="dt">\</span></span>
-<span id="cb14-5"><a aria-hidden="true" href="#cb14-5" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'EvaluationResults[].[EvalActionName,EvalDecision]'</span></span></code></pre></div></div>
+<span id="cb14-5"><a aria-hidden="true" href="#cb14-5" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'EvaluationResults[].[EvalActionName,EvalDecision]'</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre>|       SimulatePrincipalPolicy      |
+|  s3:GetObject     |  allowed       |
+|  s3:PutObject     |  implicitDeny  |<span class="rep">1</span>
+|  s3:DeleteObject  |  implicitDeny  |
+|  s3:DeleteBucket  |  implicitDeny  |
+|  ec2:RunInstances |  implicitDeny  |</pre></div>
+<div class="legende"><ol type="1">
+<li>Personne n’a écrit « interdit » : c’est interdit parce que personne n’a écrit « autorisé ».</li>
+</ol></div>
+<details class="volet comprendre"><summary><span class="genre">Comprendre</span>Comment AWS décide, en trois questions</summary><div class="corps"><ol type="1">
+<li>Une règle dit-elle <code>Deny</code> ? <strong>Refusé</strong>, quoi que disent toutes les autres (<code>explicitDeny</code>).</li>
+<li>Sinon, une règle dit-elle <code>Allow</code> ? <strong>Autorisé</strong>.</li>
+<li>Sinon : <strong>refusé</strong> (<code>implicitDeny</code>).</li>
+</ol>
+<p>Exemple : Paul est dans deux groupes, <em>comptabilité</em> (lecture) et <em>administration</em> (tout). Un <code>Deny</code> sur la suppression, posé sur <em>comptabilité</em>, l’empêche de supprimer <strong>même s’il est administrateur</strong>.</p></div></details>
+<!--/aide-->
 <p>Résultat attendu : <code>allowed</code> pour la seule lecture, <code>implicitDeny</code> pour tout le reste.</p>
 <ol start="3" type="1">
 <li>Ajoutez à la politique une seconde déclaration qui <strong>interdit explicitement</strong> <code>s3:DeleteObject</code> sur ce seau (<code>"Effect": "Deny"</code>), remettez-la avec <code>put-group-policy</code>, et relancez la simulation. Notez le résultat (<code>explicitDeny</code>) et expliquez la différence avec <code>implicitDeny</code>.</li>
@@ -352,7 +440,17 @@ output "sous_reseaux_prives" {
 <span id="cb22-2"><a aria-hidden="true" href="#cb22-2" tabindex="-1"></a><span class="ex">tofu</span> init <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> fmt <span class="kw">&amp;&amp;</span> <span class="ex">tofu</span> validate</span>
 <span id="cb22-3"><a aria-hidden="true" href="#cb22-3" tabindex="-1"></a><span class="ex">tofu</span> plan <span class="at">-out</span><span class="op">=</span>plan.tfplan</span>
 <span id="cb22-4"><a aria-hidden="true" href="#cb22-4" tabindex="-1"></a><span class="ex">tofu</span> apply plan.tfplan</span>
-<span id="cb22-5"><a aria-hidden="true" href="#cb22-5" tabindex="-1"></a><span class="ex">tofu</span> plan</span></code></pre></div></div>
+<span id="cb22-5"><a aria-hidden="true" href="#cb22-5" tabindex="-1"></a><span class="ex">tofu</span> plan</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre>Apply complete! Resources: 11 added, 0 changed, 0 destroyed.
+Outputs:
+sous_reseaux_prives = [
+  "subnet-81a87020",
+  "subnet-6bbe5a47",
+]
+…
+<span class="cmd">$ tofu plan</span>
+No changes. Your infrastructure matches the configuration.</pre></div>
+<div class="legende"><p>Onze : 1 VPC, 4 sous-réseaux, 1 passerelle, 1 table de routage, 2 associations, 2 groupes de sécurité. Refaites l’addition avec votre code sous les yeux.</p></div>
+<!--/aide-->
 <p>Résultat attendu : 11 ressources créées, puis aucun changement.</p>
 <ol start="4" type="1">
 <li>Vérifiez avec la CLI ce qu’OpenTofu a créé, et les étiquettes posées automatiquement :</li>
@@ -361,7 +459,19 @@ output "sous_reseaux_prives" {
 <span id="cb23-2"><a aria-hidden="true" href="#cb23-2" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'Subnets[].[Tags[?Key==`Name`]|[0].Value,CidrBlock,AvailabilityZone,MapPublicIpOnLaunch]'</span></span>
 <span id="cb23-3"><a aria-hidden="true" href="#cb23-3" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-route-tables <span class="at">--filters</span> Name=vpc-id,Values=<span class="va">$(</span><span class="ex">tofu</span> output <span class="at">-raw</span> vpc<span class="va">)</span> <span class="dt">\</span></span>
 <span id="cb23-4"><a aria-hidden="true" href="#cb23-4" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'RouteTables[].[Tags[?Key==`Name`]|[0].Value,Routes[].DestinationCidrBlock|join(`, `,@)]'</span></span>
-<span id="cb23-5"><a aria-hidden="true" href="#cb23-5" tabindex="-1"></a><span class="ex">aws</span> resourcegroupstaggingapi get-resources <span class="at">--tag-filters</span> Key=proprietaire,Values=etuN <span class="at">--query</span> <span class="st">'ResourceTagMappingList[].ResourceARN'</span> <span class="at">--output</span> text <span class="kw">|</span> <span class="fu">tr</span> <span class="st">'\t'</span> <span class="st">'\n'</span></span></code></pre></div></div>
+<span id="cb23-5"><a aria-hidden="true" href="#cb23-5" tabindex="-1"></a><span class="ex">aws</span> resourcegroupstaggingapi get-resources <span class="at">--tag-filters</span> Key=proprietaire,Values=etuN <span class="at">--query</span> <span class="st">'ResourceTagMappingList[].ResourceARN'</span> <span class="at">--output</span> text <span class="kw">|</span> <span class="fu">tr</span> <span class="st">'\t'</span> <span class="st">'\n'</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre>|                   DescribeSubnets                   |
+|  prive-a |  10.100.11.0/24  |  eu-west-3a  |  False |
+|  public-a|  10.100.1.0/24   |  eu-west-3a  |  True  |<span class="rep">1</span>
+…
+|              DescribeRouteTables             |
+|  None           |  10.100.0.0/16             |<span class="rep">2</span>
+|  hexalog-public |  10.100.0.0/16, 0.0.0.0/0  |<span class="rep">3</span></pre></div>
+<div class="legende"><ol type="1">
+<li><code>True</code> : une machine placée ici recevrait une adresse publique.</li>
+<li>La table par défaut, celle des sous-réseaux privés : on ne sort pas du VPC.</li>
+<li><code>0.0.0.0/0</code> : « tout le reste » part vers Internet. <strong>C’est cette route, et rien d’autre, qui rend un sous-réseau « public ».</strong></li>
+</ol></div>
+<!--/aide-->
 <p>Dessinez le schéma de ce réseau dans <code>~/hexalog/docs/reseau-aws.md</code> (un diagramme Mermaid, comme ceux du cours) : VPC, zones, sous-réseaux avec leurs plages, passerelle, table de routage, groupes de sécurité.</p>
 <h2 id="partie-g.-combien-cela-coûterait-il-30-min">Partie G. Combien cela coûterait-il ? (30 min)</h2>
 <p>Sur <strong>votre PC</strong>, ouvrez le simulateur de prix d’AWS, <a href="https://calculator.aws/" rel="noopener" target="_blank">calculator.aws</a> (aucun compte n’est nécessaire). Estimez le coût <strong>mensuel</strong>, dans la région <strong>Europe (Paris)</strong>, de l’architecture visée pour l’intranet :</p>
@@ -397,7 +507,11 @@ output "sous_reseaux_prives" {
 </tbody>
 </table></div>
 <p>Exportez l’estimation (bouton <strong>Exporter</strong>, format PDF ou CSV) et reportez les montants dans <code>~/hexalog/docs/estimation-aws.md</code>, avec le lien de partage de l’estimation. Notez la différence entre base simple et Multi-AZ : qu’achète-t-on avec ce supplément ? Ces chiffres serviront au calcul du coût total de possession à la séance 9.</p>
-<h2 id="partie-h.-enregistrer-10-min">Partie H. Enregistrer (10 min)</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>Une estimation que l’on peut défendre</summary><div class="corps"><blockquote>
+<p><strong>Base RDS db.t4g.micro, une zone, Paris</strong> : … € par mois (simulateur AWS, consulté le …). Hypothèses : 730 heures par mois, 20 Go, sauvegardes 7 jours, hors taxes, sans engagement. <strong>La même en Multi-AZ</strong> : … € par mois, soit … € de plus. Ce supplément achète une copie dans un autre bâtiment et une reprise automatique en une à deux minutes.</p>
+</blockquote>
+<p>Sans la date, la région et les hypothèses, un prix ne veut rien dire : personne ne peut le vérifier.</p></div></details>
+<!--/aide--><h2 id="partie-h.-enregistrer-10-min">Partie H. Enregistrer (10 min)</h2>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a aria-hidden="true" href="#cb24-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> status <span class="at">--short</span></span>
 <span id="cb24-2"><a aria-hidden="true" href="#cb24-2" tabindex="-1"></a><span class="fu">git</span> add aws/<span class="pp">*</span>.tf aws/.terraform.lock.hcl aws/iam docs/reseau-aws.md docs/estimation-aws.md</span>
 <span id="cb24-3"><a aria-hidden="true" href="#cb24-3" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Prend en main AWS : S3, IAM, réseau en OpenTofu, estimation des coûts"</span></span></code></pre></div></div>
@@ -422,7 +536,15 @@ output "sous_reseaux_prives" {
 <li>Dans votre VPC, que manque-t-il pour que des ressources des sous-réseaux privés puissent télécharger des mises à jour ? Combien cela coûterait-il (simulateur) ?</li>
 <li>Combien coûte par mois la version Multi-AZ de la base, par rapport à la version simple ? Pour Hexalog, ce supplément vous semble-t-il justifié ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Comparez les deux fichiers, ligne à ligne. Et voudriez-vous des clés permanentes sur un poste, ou des identifiants temporaires ?</li>
+<li>Qui peut commander l’API ? Qui doit pouvoir voir l’intranet ?</li>
+<li>Que se passe-t-il si quelqu’un a le droit <code>s3:DeleteBucket</code>, ou si le compte entier est compromis ? Pensez à une copie <strong>ailleurs</strong>.</li>
+<li>Relisez l’exemple de Paul.</li>
+<li>Un sous-réseau privé n’a pas de route vers Internet. Cherchez « NAT gateway » dans le cours, puis dans le simulateur : le prix surprend.</li>
+<li>Combien d’heures de coupure par an le supplément évite-t-il ? Combien coûte une heure sans intranet à Hexalog ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -467,7 +589,15 @@ output "sous_reseaux_prives" {
 </tbody>
 </table></div>
 
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : le stagiaire qui en sait trop</div><div class="corps"><p>Un stagiaire doit pouvoir <strong>déposer</strong> des documents dans <code>docs/depot/</code>, et rien d’autre : pas lire les autres dossiers, pas supprimer, pas écraser les anciens sans trace. Écrivez la politique, puis démontrez-la.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>une simulation d’au moins six actions donne exactement ce que vous aviez <strong>prévu par écrit</strong> avant de la lancer ;</li>
+<li>le dossier est limité par la ressource (<code>arn:…/docs/depot/*</code>), pas par la bonne volonté du stagiaire ;</li>
+<li>vous savez dire ce que devient un fichier déposé deux fois sous le même nom ;</li>
+<li>tout est supprimé à la fin : utilisateur, groupe, politique.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>utiliser la ligne de commande AWS (S3, EC2, IAM) <span class="cp"></span></td><td class="niveaux" data-comp="tp08-1" data-cp="CP4">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>écrire une politique IAM de moindre privilège et la vérifier par simulation <span class="cp"></span></td><td class="niveaux" data-comp="tp08-2" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>décrire un réseau cloud en code (VPC, sous-réseaux, routes) <span class="cp"></span></td><td class="niveaux" data-comp="tp08-3" data-cp="CP4">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>estimer un coût mensuel et dire ce qui pèse le plus <span class="cp"></span></td><td class="niveaux" data-comp="tp08-4" data-cp="CP5">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--></article>

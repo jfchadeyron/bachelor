@@ -74,7 +74,23 @@
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="fu">nano</span> ansible.cfg</span>
 <span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="fu">nano</span> inventaire.yml</span>
 <span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="ex">ansible-inventory</span> <span class="at">--graph</span></span>
-<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="ex">ansible</span> all <span class="at">-m</span> ping</span></code></pre></div></div>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="ex">ansible</span> all <span class="at">-m</span> ping</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9</i></div><pre><span class="cmd">$ ansible-inventory --graph</span>
+@all:
+  |--@ungrouped:
+  |--@web:
+  |  |--app-01
+  |--@bdd:
+  |  |--app-02
+<span class="cmd">$ ansible all -m ping</span>
+app-01 | SUCCESS =&gt;
+    changed: false
+    ping: pong<span class="rep">1</span></pre></div>
+<div class="legende"><ol type="1">
+<li>Ce <code>ping</code> n’est pas la commande réseau. Ansible s’est connecté en SSH, a lancé un petit programme Python et a lu sa réponse. <code>pong</code> prouve donc trois choses : l’adresse, la clé et Python.</li>
+</ol></div>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Si vous obtenez « Host key verification failed »</strong></p>
+<p>Ansible refuse un serveur dont il ne connaît pas l’empreinte, et il ne pose pas la question. Connectez-vous une fois à la main : <code>ssh -o StrictHostKeyChecking=accept-new sysadmin@10.20.N.81 hostname</code> (et <code>.82</code>).</p></div></div>
+<!--/aide-->
 <p>Résultat attendu : l’arbre des groupes, puis <code>"ping": "pong"</code> pour les deux serveurs. La clé du poste de contrôle a été déposée par cloud-init au TP 5 : aucun mot de passe n’est demandé.</p>
 <ol start="2" type="1">
 <li>Quelques commandes ponctuelles. Pour chacune, notez dans votre journal l’état rendu (<code>CHANGED</code>, <code>SUCCESS</code>…) à la première et à la seconde exécution :</li>
@@ -85,7 +101,35 @@
 <span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a><span class="ex">ansible</span> web <span class="at">-m</span> apt <span class="at">-a</span> <span class="st">"name=tree state=present"</span> <span class="at">-b</span></span>
 <span id="cb6-5"><a aria-hidden="true" href="#cb6-5" tabindex="-1"></a><span class="ex">ansible</span> all <span class="at">-m</span> shell <span class="at">-a</span> <span class="st">"echo essai &gt;&gt; /tmp/essai.txt"</span></span>
 <span id="cb6-6"><a aria-hidden="true" href="#cb6-6" tabindex="-1"></a><span class="ex">ansible</span> all <span class="at">-m</span> shell <span class="at">-a</span> <span class="st">"echo essai &gt;&gt; /tmp/essai.txt"</span></span>
-<span id="cb6-7"><a aria-hidden="true" href="#cb6-7" tabindex="-1"></a><span class="ex">ansible</span> all <span class="at">-a</span> <span class="st">"cat /tmp/essai.txt"</span></span></code></pre></div></div>
+<span id="cb6-7"><a aria-hidden="true" href="#cb6-7" tabindex="-1"></a><span class="ex">ansible</span> all <span class="at">-a</span> <span class="st">"cat /tmp/essai.txt"</span></span></code></pre></div></div><!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Ce que disent les trois mots, et ce qu’ils ne disent pas</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Réponse</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CHANGED</code></td>
+<td>la machine <strong>a été modifiée</strong>, ou le module ne sait pas (cas de <code>command</code> et <code>shell</code>)</td>
+</tr>
+<tr class="even">
+<td><code>SUCCESS</code> (ou <code>ok</code>)</td>
+<td>c’était déjà dans l’état voulu, rien n’a été fait</td>
+</tr>
+<tr class="odd">
+<td><code>FAILED</code></td>
+<td>la tâche a échoué</td>
+</tr>
+<tr class="even">
+<td><code>UNREACHABLE</code></td>
+<td>Ansible n’a même pas pu se connecter</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>uptime</code> répond <code>CHANGED</code> alors qu’il ne modifie rien : Ansible ne peut pas deviner ce que fait une commande. Le module <code>apt</code>, lui, <strong>compare</strong> avant d’agir. C’est cela, l’idempotence : on décrit un <strong>état</strong> (« <code>tree</code> est installé »), pas une <strong>action</strong> (« installe <code>tree</code> »).</p></div></details>
+<!--/aide-->
 <p>Le module <code>apt</code> dit <code>CHANGED</code> puis <code>SUCCESS</code> (rien à faire) ; la commande <code>shell</code> dit <code>CHANGED</code> à chaque fois et ajoute une ligne de plus : elle n’est pas idempotente.</p>
 <ol start="3" type="1">
 <li>Les faits que collecte Ansible :</li>
@@ -124,7 +168,38 @@ MaxAuthTries 3
 LoginGraceTime 30
 X11Forwarding no
 AllowUsers {{ admins_ssh | join(' ') }}
-Banner /etc/issue.net</code></pre></div>
+Banner /etc/issue.net</code></pre></div><!--aide--><details class="volet comprendre"><summary><span class="genre">Comprendre</span>Le durcissement SSH : chaque ligne contre quoi ?</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Réglage</th>
+<th>Ce qu’il empêche</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PermitRootLogin no</code></td>
+<td>l’attaque du seul compte dont le nom est connu d’avance</td>
+</tr>
+<tr class="even">
+<td><code>PasswordAuthentication no</code></td>
+<td>les milliers d’essais de mots de passe par jour (vus au BLOC 2)</td>
+</tr>
+<tr class="odd">
+<td><code>MaxAuthTries 3</code>, <code>LoginGraceTime 30</code></td>
+<td>les essais en rafale, les connexions laissées ouvertes</td>
+</tr>
+<tr class="even">
+<td><code>X11Forwarding no</code></td>
+<td>une fonction inutile sur un serveur</td>
+</tr>
+<tr class="odd">
+<td><code>AllowUsers …</code></td>
+<td>qu’un compte créé pour un service puisse se connecter</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<!--/aide-->
 <ol start="3" type="1">
 <li>Le playbook. Lisez chaque tâche avant de la recopier ; repérez l’ordre des deux tâches du pare-feu :</li>
 </ol>
@@ -198,7 +273,33 @@ Banner /etc/issue.net</code></pre></div>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a><span class="ex">ansible-playbook</span> socle.yml <span class="at">--syntax-check</span></span>
 <span id="cb12-2"><a aria-hidden="true" href="#cb12-2" tabindex="-1"></a><span class="ex">ansible-playbook</span> socle.yml <span class="at">--check</span> <span class="at">--limit</span> app-01</span>
 <span id="cb12-3"><a aria-hidden="true" href="#cb12-3" tabindex="-1"></a><span class="ex">ansible-playbook</span> socle.yml <span class="at">--limit</span> app-01</span>
-<span id="cb12-4"><a aria-hidden="true" href="#cb12-4" tabindex="-1"></a><span class="fu">ssh</span> sysadmin@10.20.N.81 hostname</span></code></pre></div></div>
+<span id="cb12-4"><a aria-hidden="true" href="#cb12-4" tabindex="-1"></a><span class="fu">ssh</span> sysadmin@10.20.N.81 hostname</span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9, la simulation</i></div><pre><span class="cmd">$ ansible-playbook socle.yml --check --limit app-01</span>
+TASK [Fuseau horaire] ************
+changed: [app-01]
+…
+TASK [Pare-feu : SSH autorisé depuis le poste de contrôle] ************
+fatal: [app-01]: FAILED! =&gt;
+    msg: 'Failed to find required executable "ufw" in paths: …'<span class="rep">1</span>
+PLAY RECAP ************
+app-01     : ok=6    changed=5    unreachable=0    failed=1</pre></div>
+<div class="legende"><ol type="1">
+<li>Attendu : en simulation, le paquet <code>ufw</code> n’a pas été installé, donc la tâche suivante ne le trouve pas. Tout le reste est une vraie prévision.</li>
+</ol></div>
+<div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9, l’application</i></div><pre><span class="cmd">$ ansible-playbook socle.yml --limit app-01</span>
+…
+RUNNING HANDLER [Recharger SSH] ************<span class="rep">1</span>
+changed: [app-01]
+PLAY RECAP ************
+app-01     : ok=9    changed=7    unreachable=0    failed=0
+<span class="cmd">$ ssh sysadmin@10.20.9.81 hostname</span>
+Hexalog - app-01 (web)
+Accès réservé aux administrateurs d'Hexalog. Toute connexion est journalisée.<span class="rep">2</span>
+app-01</pre></div>
+<div class="legende"><ol type="1">
+<li>Le gestionnaire passe <strong>à la fin</strong>, une seule fois, et seulement parce qu’une tâche l’a prévenu (<code>notify</code>).</li>
+<li>La bannière, avec le nom et le groupe remplis par le modèle Jinja.</li>
+</ol></div>
+<!--/aide-->
 <p>En mode <code>--check</code>, certaines tâches échouent ou sont sautées parce qu’elles dépendent d’une tâche précédente qui n’a pas réellement eu lieu (UFW n’est pas encore installé) : c’est normal. Après l’application, la connexion SSH affiche la bannière et fonctionne toujours : l’ordre des tâches du pare-feu a évité de vous enfermer dehors.</p>
 <ol start="5" type="1">
 <li>Généralisez :</li>
@@ -215,7 +316,23 @@ Banner /etc/issue.net</code></pre></div>
 <li>Un collègue « dépanne » app-02 à la main et réautorise les mots de passe :</li>
 </ol>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a><span class="fu">ssh</span> sysadmin@10.20.N.82 <span class="st">"sudo sed -i 's/^PasswordAuthentication no/PasswordAuthentication yes/' /etc/ssh/sshd_config.d/10-hexalog.conf &amp;&amp; sudo systemctl reload ssh"</span></span>
-<span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a><span class="ex">ansible-playbook</span> socle.yml <span class="at">--check</span> <span class="at">--diff</span></span></code></pre></div></div>
+<span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a><span class="ex">ansible-playbook</span> socle.yml <span class="at">--check</span> <span class="at">--diff</span></span></code></pre></div></div><!--aide--><div class="terminal"><div class="barre"><b>Ce que vous devez voir</b><span>ctl-lnx-01</span><i>lab 9, l’audit (<code>--check --diff</code>)</i></div><pre>TASK [Durcissement de SSH] ************
+ PermitRootLogin no
+-PasswordAuthentication yes<span class="rep">1</span>
++PasswordAuthentication no<span class="rep">2</span>
+ KbdInteractiveAuthentication no
+changed: [app-02]
+PLAY RECAP ************
+app-01     : ok=8    changed=0
+app-02     : ok=9    changed=2<span class="rep">3</span></pre></div>
+<div class="legende"><ol type="1">
+<li><code>-</code> : ce qui est sur le serveur (la modification du collègue).</li>
+<li><code>+</code> : ce que dit le code.</li>
+<li>Deux changements : le fichier, et le rechargement de SSH qui en découle.</li>
+</ol></div>
+<div class="callout tip"><div class="callout-body"><p class="callout-titre"><strong>Un audit de sécurité en une ligne</strong></p>
+<p><code>ansible-playbook socle.yml --check --diff</code>, lancé chaque matin, dit quels serveurs se sont écartés de la politique, et sur quelle ligne. Sur 2 serveurs ou sur 200, c’est la même commande.</p></div></div>
+<!--/aide-->
 <p>Le mode <code>--check --diff</code> montre l’écart, ligne à ligne, <strong>sans</strong> le corriger : c’est un audit de conformité. Corrigez-le :</p>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="ex">ansible-playbook</span> socle.yml</span>
 <span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a><span class="ex">ansible</span> bdd <span class="at">-b</span> <span class="at">-a</span> <span class="st">"sshd -T"</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-i</span> passwordauthentication</span></code></pre></div></div>
@@ -264,7 +381,33 @@ Banner /etc/issue.net</code></pre></div>
 <div class="callout tip"><div class="callout-body"><p class="callout-titre"><strong>Vous vous êtes enfermé dehors ?</strong></p>
 <p>Ces VM sont du « bétail », pas des « animaux de compagnie » : on ne les répare pas, on les reconstruit depuis le code. <code>cd ~/hexalog/proxmox &amp;&amp; tofu apply -replace='proxmox_virtual_environment_vm.app["app-01"]'</code>, puis <code>ssh-keygen -R 10.20.N.81</code>, corrigez le playbook et relancez-le.</p>
 </div></div>
-<h2 id="partie-f.-enregistrer-10-min">Partie F. Enregistrer (10 min)</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>Deux lignes d’une bonne recette</summary><div class="corps"><div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Exigence</th>
+<th>Commande</th>
+<th>Attendu</th>
+<th>Obtenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pas de mot de passe en SSH</td>
+<td><code>ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password sysadmin@10.20.9.81</code></td>
+<td>refus</td>
+<td><code>Permission denied (publickey).</code></td>
+</tr>
+<tr class="even">
+<td>SSH fermé hors du poste de contrôle</td>
+<td>depuis <code>pve-01</code> : <code>timeout 5 bash -c '&lt;/dev/tcp/10.20.9.81/22'</code></td>
+<td>fermé</td>
+<td><code>fermé</code>, après 5 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>La colonne <em>Obtenu</em> contient ce qui s’est <strong>affiché</strong>, copié tel quel. « OK » ne prouve rien.</p></div></details>
+<!--/aide--><h2 id="partie-f.-enregistrer-10-min">Partie F. Enregistrer (10 min)</h2>
 <div class="code-block"><div class="code-header"><span class="code-machine">Machine : ctl-lnx-01 (sysadmin)</span><button class="copy" type="button">Copier</button></div><div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a aria-hidden="true" href="#cb18-1" tabindex="-1"></a><span class="bu">cd</span> ~/hexalog <span class="kw">&amp;&amp;</span> <span class="fu">git</span> status <span class="at">--short</span></span>
 <span id="cb18-2"><a aria-hidden="true" href="#cb18-2" tabindex="-1"></a><span class="fu">git</span> add ansible docs/recette-socle.md</span>
 <span id="cb18-3"><a aria-hidden="true" href="#cb18-3" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Ajoute le socle de sécurité Ansible"</span></span></code></pre></div></div>
@@ -319,7 +462,15 @@ Généré par Ansible le {{ now(fmt='%d/%m/%Y à %H:%M') }}. Ne pas modifier à 
 <li>Quelle exigence de la politique de sécurité ce socle ne couvre-t-il pas encore ? Proposez la tâche correspondante (par exemple : journaux envoyés au serveur de supervision du BLOC 2, comptes nominatifs).</li>
 <li>Ansible ou OpenTofu : lequel utiliseriez-vous pour ajouter de la mémoire à app-02 ? Pour changer le fuseau horaire ? Pourquoi ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Par où passe Ansible pour appliquer la tâche suivante ?</li>
+<li>Qui prévient le gestionnaire ? Cette tâche-là a-t-elle changé quelque chose, quand vous n’avez modifié que la bannière ?</li>
+<li>Regardez la ligne <code>validate:</code> de la tâche. À quel moment la vérification a-t-elle lieu : avant ou après la mise en place du fichier ? Votre message ressemblera à <code>Bad configuration option: PermitRootLogn</code>.</li>
+<li>Comptez les fichiers à modifier. (Un seul.)</li>
+<li>Reprenez la liste du contexte, puis ce que le BLOC 2 exigeait : journaux, supervision, heure, comptes.</li>
+<li>Lequel des deux outils connaît la VM vue <strong>de l’extérieur</strong> ? Lequel voit <strong>l’intérieur</strong> ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -364,7 +515,15 @@ Généré par Ansible le {{ now(fmt='%d/%m/%Y à %H:%M') }}. Ne pas modifier à 
 </tbody>
 </table></div>
 
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : le troisième serveur en dix minutes</div><div class="corps"><p>Demandez une VM de plus à OpenTofu (<code>app-03</code>, adresse <code>.83</code>), ajoutez-la à l’inventaire dans un nouveau groupe, et rendez-la conforme. Puis prolongez le socle d’une exigence de votre choix (par exemple : interdire à tout compte de service d’ouvrir une session, ou envoyer les journaux à <code>sup-lnx-01</code>).</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>le premier passage donne des <code>changed</code>, le second <code>changed=0</code> sur les trois serveurs ;</li>
+<li>votre nouvelle tâche a un nom en français qui dit l’<strong>état</strong> voulu, pas l’action ;</li>
+<li>la recette contient une ligne qui prouve la nouvelle exigence ;</li>
+<li><code>app-03</code> est retirée par OpenTofu à la fin, et l’inventaire est à jour.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>écrire un inventaire et lancer une commande sur plusieurs serveurs <span class="cp"></span></td><td class="niveaux" data-comp="tp06-1" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>écrire un playbook idempotent et le prouver (changed=0) <span class="cp"></span></td><td class="niveaux" data-comp="tp06-2" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>détecter une dérive avec –check –diff <span class="cp"></span></td><td class="niveaux" data-comp="tp06-3" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>appliquer un socle de sécurité et le vérifier par des tests <span class="cp"></span></td><td class="niveaux" data-comp="tp06-4" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--></article>
