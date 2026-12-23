@@ -58,3 +58,15 @@ Vous avez écrit et testé la fiche de l'intranet. Écrivez celle de **srv-win-0
 
 **C'est réussi si** un camarade peut répondre, en lisant seulement votre fiche : quelle sauvegarde prendre, dans quel ordre redémarrer les autres machines, comment vérifier que l'annuaire **et** le DNS fonctionnent, et ce que les utilisateurs doivent faire si leur mot de passe a changé depuis la sauvegarde.
 :::
+
+@@ fin questions
+
+:::indices Un coup de pouce par question
+1. Deux heures à soustraire : celle de la dernière sauvegarde **saine**, et celle de l'attaque. Qu'est-ce qui décide de l'heure de la première ?
+2. Qu'est-ce qui disparaît quand on coupe le courant ? Et que peut encore faire l'attaquant quand on coupe seulement le réseau ?
+3. Que contenait le disque à cet instant ? Une sauvegarde parfaite d'un serveur abîmé, qu'est-ce que c'est ?
+4. Listez tout ce qu'un attaquant peut laisser **en dehors** de l'application : comptes, clés, tâches planifiées, services.
+5. Qui était `root` sur la machine attaquée, et que peut-il faire de ses propres journaux ?
+6. Reprenez la chronologie de l'attaque. À chaque ligne, posez deux questions : qu'est-ce qui l'aurait **empêchée** ? qu'est-ce qui nous aurait **prévenus** ?
+7. Cherchez les moments où vous vous êtes arrêté pour réfléchir, alors que le plan aurait dû répondre.
+:::

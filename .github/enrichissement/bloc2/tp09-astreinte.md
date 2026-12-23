@@ -66,3 +66,13 @@ Une moyenne cache des choses : ici, l'incident B pèse à lui seul plus de la mo
 
 Une bonne action est **vérifiable** : dans un mois, on saura dire si elle a été faite.
 :::
+
+@@ fin questions
+
+:::indices Un coup de pouce par question
+1. Dans votre main courante, cherchez les incidents dont la colonne « vu par » ne contient qu'un appel. Que regardait la supervision à ce moment : la machine, le service, ou ce que l'utilisateur voulait **faire** ?
+2. Comparez, pour cet incident, trois choses dans les deux outils : est-ce surveillé ? avec quel seuil ? à quel intervalle ?
+3. Reprenez impact et urgence, avec ce que vous saviez **à ce moment-là**, pas avec ce que vous avez appris ensuite.
+4. Qu'avez-vous dû chercher ailleurs pendant que vous la suiviez ? C'est la ligne qui manque.
+5. Additionnez les minutes par activité : comprendre, chercher un accès, attendre, réparer, écrire. La plus longue désigne l'amélioration.
+:::

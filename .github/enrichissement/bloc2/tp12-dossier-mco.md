@@ -35,6 +35,13 @@ Taisez-vous vraiment pendant cinq minutes. C'est difficile, et c'est tout l'int�
 
 @@ fin questions
 
+:::indices Un coup de pouce par question
+1. Relisez ce qui s'est passé pendant le test du remplaçant : quelle page a-t-il ouverte en premier ? Où s'est-il arrêté ?
+2. Combien de personnes liront ce dossier en deux ans, et combien de copies en circuleront ? Pour l'accès : pensez à un coffre partagé, et à la trace de qui l'a ouvert.
+3. Qui l'ouvre, à quelle occasion, et qu'est-ce qui **oblige** à le modifier ? Accrochez la mise à jour à un geste qui existe déjà (un changement, une revue mensuelle).
+:::
+
+
 :::defi Défi : la nuit du remplaçant (20 min)
 Votre voisin joue le remplaçant. Il tire au sort **une** des trois situations : *l'intranet affiche « Base de données indisponible »* ; *un salarié a supprimé un fichier de l'intranet* ; *Zabbix signale un correctif de sécurité en attente depuis deux jours*.
 
