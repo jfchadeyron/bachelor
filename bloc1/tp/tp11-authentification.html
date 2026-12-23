@@ -175,7 +175,12 @@
 <li>Pourquoi la GPO de domaine ne suffit-elle pas pour avoir des règles différentes pour les administrateurs ?</li>
 <li><code>sudo passwd cdubois</code> accepte-t-il un mot de passe faible ? Pourquoi l’option <code>enforce_for_root</code> ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Cherchez dans l’événement le champ <em>Nom de l’ordinateur appelant</em>. Que feriez-vous ensuite sur ce poste ? Pensez aux mots de passe enregistrés et aux lecteurs réseau.</li>
+<li>À quoi s’applique une stratégie de mots de passe posée sur le domaine : à une OU, ou à tous ? Quel objet avez-vous créé en A.3 ?</li>
+<li>Essayez avec et sans l’option. Qui tape la commande, et qui portera le mot de passe faible ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -211,7 +216,14 @@
 </tr>
 </tbody>
 </table></div>
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : « mon compte est encore bloqué »</div><div class="corps"><p>Un camarade joue un utilisateur exaspéré : son compte se verrouille toutes les heures. Il a préparé la cause (un ancien mot de passe utilisé par un poste). Trouvez-la avec les journaux, <strong>sans</strong> relever le seuil de verrouillage.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>vous donnez l’heure et le poste d’origine, preuve à l’appui ;</li>
+<li>vous expliquez à l’utilisateur, sans jargon, ce qui se passait ;</li>
+<li>vous dites pourquoi désactiver le verrouillage aurait été une mauvaise idée.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>appliquer une politique de mots de passe adaptée aux utilisateurs et aux administrateurs <span class="cp"></span></td><td class="niveaux" data-comp="tp11-1" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>expliquer un verrouillage de compte avec les journaux <span class="cp"></span></td><td class="niveaux" data-comp="tp11-2" data-cp="CP10">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>réinitialiser un mot de passe de façon sûre et tracée <span class="cp"></span></td><td class="niveaux" data-comp="tp11-3" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--><h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>

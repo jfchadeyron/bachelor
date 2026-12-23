@@ -364,7 +364,14 @@ hostname</code></pre></div>
 <li>Ranger <code>a.martin</code> dans l’OU <code>Utilisateurs</code> lui donne-t-il des droits ? Qu’est-ce qui lui en donnera au TP 7 ?</li>
 <li>Vous avez désactivé <code>j.moreau</code> sur le serveur. Pourquoi le poste a-t-il refusé sa connexion sans que vous touchiez au poste ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Quel serveur DNS connaît <code>hexalog.local</code> ? Demandez-le à celui de la box : <code>nslookup hexalog.local ADRESSE</code>.</li>
+<li>L’un est dans l’annuaire, l’autre dans un fichier du poste. Que devient chacun si l’on réinstalle le poste ?</li>
+<li>Regardez dans <em>Computers</em>, et l’heure de création. Quelle étape faisiez-vous à ce moment ?</li>
+<li>Une OU sert à <strong>ranger</strong> et à appliquer des stratégies. Qu’est-ce qui, au TP 7, ouvre un dossier ?</li>
+<li>Qui vérifie le mot de passe quand on ouvre une session du domaine ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -424,7 +431,14 @@ hostname</code></pre></div>
 </tr>
 </tbody>
 </table></div>
-<h2 id="livrables">Livrables</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : l’arrivée d’une salariée, sans la fiche</div><div class="corps"><p>Les RH écrivent : « Léa Fabre commence demain à la comptabilité ». Faites tout ce qu’il faut pour qu’elle ouvre sa session, sans rouvrir cette page.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>elle ouvre sa session sur CLI-WIN-01 et doit changer son mot de passe ;</li>
+<li>elle est dans la bonne OU et le bon groupe, comme ses collègues ;</li>
+<li>vous avez noté ce que vous avez dû demander aux RH, parce que le message ne le disait pas.</li>
+</ul></div></div>
+<!--/aide--><h2 id="livrables">Livrables</h2>
 <ul>
 <li>Journal de bord et inventaire à jour.</li>
 <li>Captures : arborescence des OU dans <code>dsa.msc</code>, onglet Membres d’un groupe <code>GG_…</code>, onglet Membre de d’<code>adm.nfournier</code>, message « Bienvenue dans le domaine », résultat de <code>whoami /groups</code> dans la session de <code>a.martin</code>, refus de connexion de <code>j.moreau</code> désactivé.</li>

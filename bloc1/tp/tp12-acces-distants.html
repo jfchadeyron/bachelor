@@ -286,7 +286,16 @@ Host srv-lnx-01
 <li>Le DHCP du téléphone donne au bastion une adresse, mais aussi une passerelle et des DNS. Pourquoi les refuse-t-on (<code>nogateway</code>, <code>nohook resolv.conf</code>) ? Que se passerait-il sans ces lignes ?</li>
 <li>Qui peut joindre le port 22 de votre bastion ? Pour le vérifier, ouvrez quelques minutes votre partage de connexion à un voisin : depuis son PC, il essaie <code>ssh sysadmin@ADRESSE-BASTION</code> (votre adresse). Que se passe-t-il ? Qu’est-ce qui protège le bastion ? Comment réduire encore cette exposition ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li><code>ProxyJump</code> ouvre un tuyau <strong>à travers</strong> le bastion. À quelle machine votre PC prouve-t-il son identité, la seconde fois ?</li>
+<li>Regardez les journaux des deux côtés. Qui, vu du serveur, ouvre la connexion ?</li>
+<li>Qu’est-ce qui reste possible sans réseau, dans VirtualBox ? Qui a le droit de le faire, et comment en garder la trace ?</li>
+<li>Quel vol le MFA rend-il inutile ? À quelle étape de la connexion se place-t-il ?</li>
+<li>S’il routait, un paquet aurait-il encore besoin de <strong>s’arrêter</strong> sur le bastion ?</li>
+<li>Combien de passerelles par défaut une machine peut-elle utiliser à la fois ? Qui résoudrait <code>srv-win-01.hexalog.local</code> ?</li>
+<li>Faites l’essai. La réponse à « est-ce joignable ? » et la réponse à « peut-on entrer ? » sont différentes.</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -362,7 +371,14 @@ Host srv-lnx-01
 </tr>
 </tbody>
 </table></div>
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : raconter une intervention à partir des journaux</div><div class="corps"><p>Un camarade se connecte à un serveur par votre bastion et fait <strong>une</strong> action de son choix. Vous reconstituez son passage : qui, quand, d’où, vers où, quoi.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>votre chronologie cite une ligne de journal pour chaque affirmation ;</li>
+<li>vous distinguez ce qui est prouvé de ce que vous supposez ;</li>
+<li>vous dites ce que les journaux ne montrent <strong>pas</strong>, et ce qu’il faudrait activer.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>faire passer l’administration par un bastion <span class="cp"></span></td><td class="niveaux" data-comp="tp12-1" data-cp="CP2">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>utiliser ProxyJump sans copier sa clé privée <span class="cp"></span></td><td class="niveaux" data-comp="tp12-2" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>ouvrir un bureau à distance dans un tunnel SSH <span class="cp"></span></td><td class="niveaux" data-comp="tp12-3" data-cp="CP2">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>rédiger une procédure d’accès pour un prestataire <span class="cp"></span></td><td class="niveaux" data-comp="tp12-4" data-cp="CP1">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--><h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>

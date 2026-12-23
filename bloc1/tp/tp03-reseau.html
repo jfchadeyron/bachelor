@@ -233,7 +233,12 @@
 <li>Quelle adresse source voit nginx pour les requêtes venues de votre PC ? Pourquoi ?</li>
 <li>À quoi sert chacune des deux redirections ? Quelle règle faudrait-il pour publier un deuxième site sur le port 80 d’une autre machine ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Que se passerait-il si l’adresse de l’intranet changeait cette nuit ? Et celle d’un portable ?</li>
+<li>Regardez la première colonne de <code>/var/log/nginx/access.log</code>. Est-ce l’adresse de votre PC ? Qui a réécrit le paquet en chemin ?</li>
+<li>Lisez une règle comme une phrase : « ce qui arrive sur … du PC est envoyé à … ». Deux sites peuvent-ils occuper le même port du PC ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -269,7 +274,14 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="livrables">Livrables</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : la panne en couches</div><div class="corps"><p>Un camarade casse <strong>une</strong> chose sur votre lab (adresse, passerelle, DNS, service arrêté, redirection). Vous diagnostiquez en suivant l’ordre du cours : lien, adresse, passerelle, nom, service.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>vous annoncez la couche en cause <strong>avant</strong> d’avoir trouvé la faute exacte ;</li>
+<li>chaque étape est écrite avec la commande et son résultat ;</li>
+<li>vous corrigez une seule chose, et le test qui échouait réussit.</li>
+</ul></div></div>
+<!--/aide--><h2 id="livrables">Livrables</h2>
 <ul>
 <li>Journal de bord, plan d’adressage et inventaire à jour.</li>
 <li>Captures : <code>ip -br a</code> et <code>ip route</code> des deux VM, intranet affiché depuis l’hôte, règles de redirection.</li>

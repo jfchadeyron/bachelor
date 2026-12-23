@@ -437,7 +437,16 @@
 <li>À l’étape 9, pourquoi a-t-on ajouté Julien à <code>GG_RH</code>, et pas directement à <code>DL_RH_RW</code> ? Pourquoi n’avait-il pas l’accès tant qu’il ne s’était pas reconnecté ?</li>
 <li>Une nouvelle comptable arrive. Que faites-vous pour qu’elle ait tous les accès de la comptabilité ? Touchez-vous aux dossiers ou aux groupes <code>DL_…</code> ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Tout compte du domaine est membre de <em>Utilisateurs</em> sur le serveur. Refaites en pensée le test d’un dossier interdit.</li>
+<li>Peut-on traverser un couloir sans entrer dans les bureaux ? Que se passe-t-il si cette ligne s’applique aussi aux sous-dossiers ?</li>
+<li>Pour la première : les membres d’<strong>un</strong> groupe. Pour la seconde : <em>Membre de</em>, sur <strong>un</strong> autre groupe.</li>
+<li>Que contient l’autorisation <em>Modification</em> ? Le TP 7 bis répond à la fin de la question.</li>
+<li>Laquelle des deux listes était la plus courte ? On entre par deux portes, l’une après l’autre.</li>
+<li>Que faudrait-il défaire si l’on avait mis Julien directement partout ? Et à quel moment Windows lit-il la liste de vos groupes ?</li>
+<li>Comptez les clics : un seul endroit suffit.</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -489,7 +498,14 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="livrables">Livrables</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : la demande par téléphone</div><div class="corps"><p>« Il nous faut un dossier Projets : la direction y écrit, la comptabilité le lit, personne d’autre ne le voit. » Réalisez-le en AGDLP, puis faites-le vérifier par un camarade avec de vrais comptes.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>aucun utilisateur et aucun groupe global n’apparaît directement dans les permissions du dossier ;</li>
+<li>quatre tests, dont <strong>deux refus</strong>, donnent le résultat annoncé à l’avance ;</li>
+<li>la matrice des droits est à jour.</li>
+</ul></div></div>
+<!--/aide--><h2 id="livrables">Livrables</h2>
 <ul>
 <li>La matrice des droits, le tableau des groupes de domaine local et la matrice de tests complétée.</li>
 <li>Captures : onglet Membres de deux groupes <code>DL_…</code>, onglet Membre de de <code>GG_Direction</code>, permissions avancées de <code>C:\Partages</code> et de <code>RH</code>, les autorisations du partage, l’accès effectif de trois comptes, un refus et une réussite depuis <code>CLI-WIN-01</code>, le blocage de l’étape 8.</li>

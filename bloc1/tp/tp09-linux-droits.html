@@ -364,7 +364,13 @@
 <li>Pourquoi <code>sudo systemctl stop nginx</code> est-il refusé à Nicolas alors que <code>restart</code> est autorisé ?</li>
 <li>Que se passerait-il si on avait autorisé <code>/usr/bin/systemctl *</code> pour le groupe <code>web-ops</code> ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Refaites <code>ls -l</code> sur un fichier créé dans un dossier <strong>sans</strong> setgid. Quel est le groupe principal d’Alice ?</li>
+<li>Regardez les droits du groupe sur le fichier d’Alice, avec le umask de l’étape 2.</li>
+<li>Lisez la ligne sudoers comme une liste blanche : tout ce qui n’y est pas est refusé.</li>
+<li>Combien de services <code>*</code> recouvre-t-il ? Et <code>systemctl edit</code>, que permet-il d’écrire, avec les droits de root ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -401,7 +407,14 @@
 </tbody>
 </table></div>
 
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : le dossier qui résiste à ses utilisateurs</div><div class="corps"><p>Créez un dossier <em>Projets</em> où deux services travaillent ensemble : chacun modifie les fichiers de l’autre, personne d’autre n’entre, et un fichier créé demain aura automatiquement les bons droits.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>le test est fait avec deux vrais comptes, dans les <strong>deux</strong> sens ;</li>
+<li>un troisième compte est refusé ;</li>
+<li><code>getfacl</code> montre vos lignes <code>default:</code>, et vous savez dire à quoi sert chacune.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>créer des comptes et des groupes, choisir le bon groupe principal <span class="cp"></span></td><td class="niveaux" data-comp="tp09-1" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>préparer un dossier partagé avec setgid et ACL <span class="cp"></span></td><td class="niveaux" data-comp="tp09-2" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>déléguer une commande précise avec sudo <span class="cp"></span></td><td class="niveaux" data-comp="tp09-3" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>comparer les droits Windows et Linux <span class="cp"></span></td><td class="niveaux" data-comp="tp09-4" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--></article>

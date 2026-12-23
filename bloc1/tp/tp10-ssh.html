@@ -396,7 +396,20 @@
 <li>D’après le tableau B, sur quelle(s) machine(s) se trouve la clé privée de <code>sysadmin@cli-lnx-01</code> ? Et sa clé publique ? Même question pour la clé d’hôte de SRV-LNX-01.</li>
 <li>À l’étape 6, la connexion avec <code>-o PubkeyAuthentication=no</code> est refusée. Le refus a-t-il lieu pendant la mise en place du tuyau chiffré, ou quand vous devez prouver qui vous êtes ? Comment le voyez-vous ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>C’est la seule fois où personne ne peut vous dire si c’est la bonne machine. Par quel <strong>autre</strong> chemin pouvez-vous le savoir ?</li>
+<li>Quelle méthode restait-il pour entrer ? Et par où passer, sinon ?</li>
+<li>Combien de serveurs faudrait-il modifier à chaque arrivée, et à chaque départ ?</li>
+<li>Le portable est volé. Combien de clés retirez-vous, et qui d’autre est gêné ?</li>
+<li>Relisez le tableau B. Dans chaque sens, celui qui <strong>prouve</strong> a la clé privée, celui qui <strong>vérifie</strong> a la publique.</li>
+<li>Que protège cette phrase : un fichier, ou une connexion ? Le client envoie-t-il un secret, ou une signature ?</li>
+<li>Seule la preuve d’identité change. Le tuyau, lui, est mis en place <strong>avant</strong>, par un échange qui ne transmet jamais la clé obtenue.</li>
+<li>Reprenez la question 4 : quelles paires de clés étaient sur le PC volé ?</li>
+<li>Dans la sortie de <code>ssh -v</code>, cherchez laquelle vient en premier : la ligne qui parle de <code>kex</code>, ou celle qui parle d’<code>Authentications</code> ?</li>
+<li>Une clé privée n’existe qu’à <strong>un</strong> endroit. Faites la liste des fichiers, machine par machine.</li>
+<li>Quel mot affiche le message de refus ? S’agit-il de la connexion, ou de l’autorisation ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -436,7 +449,14 @@
 </tr>
 </tbody>
 </table></div>
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : enseigner SSH en trois minutes</div><div class="corps"><p>Expliquez à un camarade ce qui se passe entre la frappe de <code>ssh sysadmin@srv-lnx-01</code> et l’invite du serveur, avec une feuille et un crayon. Il a le droit de demander « et cette clé-là, elle est où ? » autant de fois qu’il veut.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>vous avez distingué la clé du <strong>serveur</strong>, la vôtre, et celle de la session ;</li>
+<li>vous n’avez jamais dit que votre clé « chiffre la connexion » ;</li>
+<li>votre dessin est juste, vérifié avec les tableaux A et B.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>se connecter par clé et expliquer qui possède quelle clé <span class="cp"></span></td><td class="niveaux" data-comp="tp10-1" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>vérifier l’empreinte d’un serveur avant de lui faire confiance <span class="cp"></span></td><td class="niveaux" data-comp="tp10-2" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>durcir un serveur SSH sans se couper l’accès <span class="cp"></span></td><td class="niveaux" data-comp="tp10-3" data-cp="CP9">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>prouver qui s’est connecté, d’où et avec quelle clé <span class="cp"></span></td><td class="niveaux" data-comp="tp10-4" data-cp="CP10">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--><h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>

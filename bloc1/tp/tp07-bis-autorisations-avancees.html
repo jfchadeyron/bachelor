@@ -499,7 +499,19 @@
 <li>Comparez la fenêtre <strong>Avancé</strong> d’un dossier NTFS et celle de l’OU <code>Utilisateurs</code> : quels éléments retrouvez-vous des deux côtés ?</li>
 <li>Pourquoi la délégation est-elle plus sûre que l’ajout de Nicolas à Admins du domaine ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Comparez deux cases dont les noms se ressemblent : l’une porte sur le fichier, l’autre sur <strong>le dossier qui le contient</strong>.</li>
+<li>Quel principal spécial devient « celui qui a créé le fichier » ?</li>
+<li>Renommer, c’est supprimer puis recréer. Qui a le droit de supprimer ce fichier-là ?</li>
+<li>Appliquez la même règle, mais au dossier <strong>parent</strong>. Quelles lignes Alice a-t-elle à cet endroit ?</li>
+<li>Les permissions du partage sont un plafond. Quel est-il sur <em>Partages</em> ? Contient-il « modifier les autorisations » ?</li>
+<li>Que montre l’onglet <em>Propriétaire</em> ? Et quel nom y est écrit <strong>après</strong> la reprise ?</li>
+<li>Dans combien d’endroits faudrait-il intervenir pour le second technicien, dans chacun des deux cas ?</li>
+<li>Dans quelle OU se trouve chacun des deux comptes ? Sur laquelle avez-vous délégué ?</li>
+<li>Cherchez : principal, type, accès, héritage, « s’applique à ».</li>
+<li>Listez ce qu’un membre d’<em>Admins du domaine</em> peut faire, et comparez avec le besoin.</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -567,7 +579,14 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="livrables">Livrables</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : lire une fenêtre <em>Avancé</em> à voix haute</div><div class="corps"><p>Un camarade prépare un dossier avec trois lignes d’autorisations, dont une piégée. Sans rien tester, vous annoncez ce que peuvent faire Alice, Julien et la direction : lire, créer, renommer, supprimer.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>vos douze réponses sont vérifiées par <em>Accès effectif</em> ;</li>
+<li>vous nommez la ligne qui décide dans chaque cas ;</li>
+<li>vous avez repéré le piège <strong>avant</strong> la vérification.</li>
+</ul></div></div>
+<!--/aide--><h2 id="livrables">Livrables</h2>
 <ul>
 <li>Les deux matrices de tests complétées (étapes 5 et 7).</li>
 <li>Captures : fenêtre <strong>Avancé</strong> de <code>Commun</code> avec les deux lignes <code>DL_Commun_RW</code>, autorisations avancées de la ligne <em>Spéciale</em>, propriétaire de <code>idee-alice-v2.txt</code>, accès effectif d’<code>a.martin</code> sur <code>Comptabilite</code> (case <em>Suppression</em>), refus d’accès puis changement de propriétaire de <code>paie-octobre.txt</code>, lignes <code>DL_AD_ResetMdp</code> dans la sécurité de l’OU <code>Utilisateurs</code>, réinitialisation réussie et un refus dans la session <code>n.fournier</code>.</li>

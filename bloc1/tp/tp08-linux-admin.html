@@ -213,7 +213,13 @@
 <li>Pourquoi l’option <code>nofail</code> dans <code>/etc/fstab</code> ?</li>
 <li>Que se passerait-il au redémarrage si vous aviez fait une faute de frappe dans l’UUID sans <code>nofail</code> ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Que répondait <code>is-active</code> juste après <code>disable</code> ? Et après le redémarrage ? L’une agit maintenant, l’autre au prochain démarrage.</li>
+<li>Que se serait-il passé pour les utilisateurs si vous aviez redémarré sans tester ? Cherchez dans <code>man sshd</code> l’option <code>-t</code>.</li>
+<li>Quel mot anglais y reconnaissez-vous ? Imaginez le disque débranché.</li>
+<li>Le système attend un disque qui n’arrivera jamais. Où devrez-vous aller pour corriger, si SSH n’a pas encore démarré ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -246,7 +252,14 @@
 </tbody>
 </table></div>
 
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : trois pannes, une méthode</div><div class="corps"><p>Un camarade provoque trois pannes sur <code>SRV-LNX-01</code>, l’une après l’autre : une faute de syntaxe, un port occupé, un disque plein <strong>de test</strong> (sur <code>/srv/partages</code>). Pour chacune : <code>status</code>, puis <code>journalctl</code>, puis l’hypothèse, puis la correction.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>vous citez, pour chaque panne, la ligne de journal qui vous a mis sur la voie ;</li>
+<li>aucune n’est « réparée » par un redémarrage de la machine ;</li>
+<li>votre journal de bord permettrait à un autre de refaire le diagnostic.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>comparer des distributions et en recommander une pour un serveur <span class="cp"></span></td><td class="niveaux" data-comp="tp08-1" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>gérer un service avec systemctl et lire ses journaux <span class="cp"></span></td><td class="niveaux" data-comp="tp08-2" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>monter un disque de façon permanente par UUID <span class="cp"></span></td><td class="niveaux" data-comp="tp08-3" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>diagnostiquer une panne de service à partir du message d’erreur <span class="cp"></span></td><td class="niveaux" data-comp="tp08-4" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--></article>

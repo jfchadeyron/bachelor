@@ -263,7 +263,14 @@
 <li>Pourquoi le fichier <code>.vdi</code> est-il beaucoup plus petit que 20 Go ?</li>
 <li>Quelle différence faites-vous entre un snapshot et une sauvegarde ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Relisez <code>ip -br a</code>. L’adresse commence-t-elle comme celle de votre PC ? Qui la distribue, dans le mode NAT de VirtualBox ?</li>
+<li>Cherchez la ligne <code>default</code> de <code>ip route</code>. Que se passe-t-il pour un paquet destiné à une machine qui n’est pas dans votre réseau ?</li>
+<li>Essayez d’abord, puis demandez-vous : votre PC connaît-il un chemin vers <code>10.0.2.0/24</code> ?</li>
+<li>Comparez <code>df -h</code> dans la VM et la taille du fichier. Quel type de disque avez-vous choisi à la création ?</li>
+<li>Supprimez en pensée le fichier <code>.vdi</code> de votre PC. Que devient le snapshot ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -311,7 +318,14 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="livrables">Livrables</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : la VM de quelqu’un d’autre</div><div class="corps"><p>Asseyez-vous devant la VM d’un camarade, sans qu’il vous parle. En cinq commandes au plus, écrivez sa carte d’identité : distribution et version, adresse, passerelle, mémoire, place libre.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>vos cinq réponses sont exactes, unités comprises ;</li>
+<li>vous dites, pour chacune, quelle commande vous l’a donnée ;</li>
+<li>vous n’avez rien modifié sur sa machine.</li>
+</ul></div></div>
+<!--/aide--><h2 id="livrables">Livrables</h2>
 <ul>
 <li>Votre journal de bord de la séance (modèle sur <a href="../modeles.html">Modèles de livrables</a>).</li>
 <li>Captures : récapitulatif de la configuration de la VM, <code>cat /etc/os-release</code>, <code>ip -br a</code> et <code>ip route</code>, liste des snapshots.</li>

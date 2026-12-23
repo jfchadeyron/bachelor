@@ -85,7 +85,47 @@
 <li><strong>Cahier de recette</strong> : au moins 15 tests, dont au moins 6 tests négatifs, couvrant les quatre axes du bloc, avec résultats et preuves.</li>
 <li><strong>Journal des modifications</strong> de la séance (au moins les corrections de la partie A).</li>
 </ol>
-<h2 id="partie-c.-recette-croisée-30-min">Partie C. Recette croisée (30 min)</h2>
+<!--aide--><details class="volet exemple-corrige"><summary><span class="genre">Exemple corrigé</span>La même procédure, avant et après</summary><div class="corps"><p><strong>Avant :</strong> « Relancer nginx si le site ne marche pas. »</p>
+<p><strong>Après :</strong></p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Étape</th>
+<th>Commande</th>
+<th>Ce que l’on doit voir</th>
+<th>Sinon</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>curl -I http://srv-lnx-01</code></td>
+<td><code>200 OK</code> : ce n’est pas nginx, <strong>arrêtez-vous</strong></td>
+<td>étape 2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>sudo nginx -t</code></td>
+<td><code>test is successful</code></td>
+<td>corriger le fichier et la ligne indiqués</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>sudo systemctl restart nginx</code></td>
+<td>aucun message</td>
+<td><code>journalctl -u nginx -n 20</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>refaire l’étape 1</td>
+<td><code>200 OK</code></td>
+<td>prévenir le responsable</td>
+</tr>
+</tbody>
+</table></div>
+<p>La colonne <em>Sinon</em> fait la différence : une procédure sert surtout le jour où elle ne se passe pas comme prévu.</p></div></details>
+<!--/aide--><h2 id="partie-c.-recette-croisée-30-min">Partie C. Recette croisée (30 min)</h2>
 <p>Échangez de poste avec votre binôme. Chacun exécute <strong>cinq tests</strong> choisis dans le cahier de recette de l’autre, <strong>sans aide</strong>, en suivant uniquement ce qui est écrit, et note :</p>
 <ul>
 <li>les tests qui passent ;</li>
@@ -93,7 +133,14 @@
 <li>les endroits où la procédure ou le test n’était pas assez clair pour être exécuté.</li>
 </ul>
 <p>Revenez à votre poste, corrigez le dossier ou le lab, et notez ces corrections dans le journal des modifications.</p>
-<h2 id="fin-de-séance">Fin de séance</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : la panne de 3 h du matin</div><div class="corps"><p>Un camarade n’a que votre dossier d’exploitation. Vous arrêtez un service de votre choix ; il doit rétablir la situation. Vous n’avez <strong>pas le droit de parler</strong>.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>le service est rétabli en moins de dix minutes ;</li>
+<li>vous avez noté chaque moment où il a hésité, et corrigé le dossier à cet endroit ;</li>
+<li>il a trouvé tout seul qui prévenir, et comment.</li>
+</ul></div></div>
+<!--/aide--><h2 id="fin-de-séance">Fin de séance</h2>
 <p>Prenez un snapshot <code>14-lab-final</code> sur <strong>toutes</strong> les VM : c’est le point de départ de l’évaluation finale.</p>
 <h2 id="livrables">Livrables</h2>
 <ul>

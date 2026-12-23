@@ -230,7 +230,14 @@
 <li>Pourquoi a-t-on besoin de régénérer les clés d’hôte SSH d’un clone ?</li>
 <li>Un fichier OVA stocké sur le même disque que les VM est-il une vraie sauvegarde ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>L’un est un clone intégral, l’autre un clone lié. Lequel contient tout le système ?</li>
+<li>Où sont les fichiers communs aux clones liés ?</li>
+<li>Essayez un <code>ping</code> depuis le PC, puis pensez à la box de la maison : comment un appareil de l’extérieur atteint-il un PC de chez vous ?</li>
+<li>Deux serveurs ont la même « carte d’identité ». Que croit un client SSH qui passe de l’un à l’autre ?</li>
+<li>Quel accident détruit les deux en même temps ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -278,7 +285,14 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="livrables">Livrables</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : prédire avant de tester</div><div class="corps"><p>Un camarade choisit un mode réseau pour chacune des deux VM (pas forcément le même). <strong>Avant</strong> tout test, vous écrivez les réponses attendues : VM vers VM, VM vers Internet, PC vers VM.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>vos trois prédictions sont justes pour deux combinaisons différentes ;</li>
+<li>vous expliquez chaque « non » en une phrase ;</li>
+<li>le lab est revenu sur <code>LAB-HEXALOG</code> à la fin.</li>
+</ul></div></div>
+<!--/aide--><h2 id="livrables">Livrables</h2>
 <ul>
 <li>Journal de bord de la séance.</li>
 <li>Tableau de résultats des modes réseau complété et commenté.</li>

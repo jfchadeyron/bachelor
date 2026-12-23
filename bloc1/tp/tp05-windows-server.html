@@ -169,7 +169,14 @@
 <li>Quel DNS le serveur utilise-t-il après la promotion ? Comment trouve-t-il encore les noms d’Internet ?</li>
 <li>Que contient la zone DNS <code>hexalog.local</code> juste après la promotion ?</li>
 </ol>
-<h2 id="dépannage">Dépannage</h2>
+<!--aide--><details class="volet indices"><summary><span class="genre">Indices</span>Un coup de pouce par question</summary><div class="corps"><ol type="1">
+<li>Relisez ce que vous avez noté à l’étape 3.1. Quel serveur distribue ces adresses dans le lab ?</li>
+<li>À quelle adresse les postes iront-ils chercher l’annuaire et le DNS, demain matin ?</li>
+<li>Après la première opération, y avait-il déjà un domaine ? Qu’a créé la seconde ?</li>
+<li><code>ipconfig /all</code>, ligne <em>Serveurs DNS</em>. Et dans le Gestionnaire DNS : clic droit sur le serveur, <em>Propriétés</em>, onglet <em>Redirecteurs</em>.</li>
+<li>Ouvrez la zone : il y a un enregistrement <code>A</code> pour le serveur, et des dossiers qui commencent par un trait bas. À qui servent-ils ?</li>
+</ol></div></details>
+<!--/aide--><h2 id="dépannage">Dépannage</h2>
 <div class="table-wrap"><table>
 
 <thead>
@@ -209,7 +216,14 @@
 </tr>
 </tbody>
 </table></div>
-<!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
+<!--aide--><div class="defi"><div class="titre">Défi : le contrôle technique du serveur</div><div class="corps"><p>Donnez à un camarade l’accès à votre serveur et une feuille blanche. Il doit vérifier que le domaine est prêt à accueillir un poste, sans que vous lui disiez quoi regarder.</p>
+<p><strong>C’est réussi si :</strong></p>
+<ul>
+<li>sa liste contient au moins l’adresse, le DNS, le nom du domaine et l’état des services ;</li>
+<li>chaque ligne a une preuve (une commande ou une fenêtre) ;</li>
+<li>vous comparez avec la liste du TP et vous ajoutez ce qui manquait.</li>
+</ul></div></div>
+<!--/aide--><!--aide--><h2 id="bilan">Mon bilan de compétences</h2>
 <p>Soyez honnête : ce bilan est pour vous, il reste dans votre navigateur. « Seul » veut dire : je pourrais le refaire demain, sur une autre machine, sans relire la fiche. Tout est regroupé dans la page <a href="../competences.html">Mes compétences</a>.</p>
 <div class="table-wrap"><table class="bilan"><thead><tr><th>Je suis capable de…</th><th class="niveaux">Aujourd’hui</th></tr></thead><tbody><tr><td>installer Windows Server et le nommer avant de lui donner un rôle <span class="cp"></span></td><td class="niveaux" data-comp="tp05-1" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>créer un domaine Active Directory <span class="cp"></span></td><td class="niveaux" data-comp="tp05-2" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr><tr><td>vérifier un domaine : DNS, ouverture de session, consoles <span class="cp"></span></td><td class="niveaux" data-comp="tp05-3" data-cp="CP3">Pas encore / Avec la fiche / Seul / Je sais l’expliquer</td></tr></tbody></table></div>
 <!--/aide--><h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
